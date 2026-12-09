@@ -5,6 +5,10 @@ only from the output files named, never estimated. Outputs that contain third-pa
 (SigmaHQ rule text, AMIDES commands, ArgFuscator models) stay out of the repository; only
 summaries are committed.
 
+**Raw outputs.** Some entries below name the branches `results/t25` and `results/winval` as the
+location of raw run outputs. Those branches are not part of the public repository. The committed
+summaries are the published results; raw records are available from the author on request.
+
 **Pinned inputs** (same as OMEGA):
 
 | Input | Commit |
@@ -2941,29 +2945,6 @@ private, SHA-256 prefix `acc3fedfc1f2f1d0`).
 - Wall-clock per unit: median 5.5 s, max 328 s.
 - Prediction met. L31 is closed for scope (ii), trimmed domain, PCC 1 and PCC 2, on D4.
 
-
-## WS-D4: D's headline reproduction (recorded 2026-12-08 by the coordinator from D's report, `coordination/D/WS_D4_REPRODUCTION.md`, D's commit d3d2edd; aggregates only)
-
-- *What D is.* A clean-room re-implementation, written separately and blind: its own
-  generator model, Sigma matcher, decision procedure and an independently built certificate
-  checker (from `pcc/driver.ml` and the Coq-extracted checker). RuleProof's model, producer and
-  cohort code were not read. Not independent human peer review.
-- *Population.* A 450-unit subset per domain (900 decisions): every ROBUST unit (257 trimmed, 254
-  all), a 150-unit sample of the 457 trimmed EVADABLE units, 42 UNDETERMINED, 1 TIMEOUT, 0 ERROR.
-- *Results.* 0 contradictions in 900 decisions (no unit ROBUST on one side and EVADABLE on the
-  other). Of the 257 trimmed ROBUST units D proves 232 (the trivial ones, no `CommandLine` atom)
-  and returns NO_EVASION_FOUND for the 25 non-trivial ones. 278 of 278 scope-(i) certificates
-  VERIFIED by D's checker build. Of the 150 sampled EVADABLE units D confirms an evasion for 89;
-  for the rest D found none within its budget. (D's prose gives 47 for that remainder; its
-  cross-tabulation gives 61 = 150 − 89. The cross-tabulation is used.)
-- *Boundaries, as D states them.* Non-trivial robustness rests on certificate re-checking plus
-  non-refutation, not on an independent proof; D did not re-derive τ (L21); D decided scope (i)
-  only, so the scope-(ii) survivors were not re-decided blind; ERROR and TIMEOUT dispositions
-  were not exercised.
-- *Traceability items D raised.* "406 rules" is the E0 cohort (this registry, E0 population).
-  "5 units from 3 rules": the 237 trimmed STILL_ROBUST units of E10 include 5 whose rule has a
-  `CommandLine` atom, from 3 rules (computed by the coordinator from E10's records; the
-  all-domain count is 1 unit from 1 rule).
 
 ## E16: which evasions use a transformation Windows executed equivalently (E15 × E9; registered 2026-12-08 08:24 UTC, commit 2988d68, before any E16 code or computation)
 
