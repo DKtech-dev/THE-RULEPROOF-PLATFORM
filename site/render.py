@@ -677,14 +677,14 @@ def comparison_cards(c):
     return "".join([
         card("Rules decided: can the rule fire?",
              f'{c["total"]:,} SigmaHQ rules, a Sysmon configuration that logs every event. sigma-blindspot skips {c["skipped"]:,} rules outside its scope; on the other {c["total"] - c["skipped"]:,}, it decided {100 * c["blindspot"] / (c["total"] - c["skipped"]):.1f}% and RuleProof {100 * c["rp_unskipped"] / (c["total"] - c["skipped"]):.1f}%. Both found no dead rule and agreed on all {c["both"]:,} rules both decided.',
-             a, 'Experiment E17, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/evidence/e17-sigma-blindspot.json">recorded output</a>'),
+             a, 'Experiment E17, <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/evidence/e17-sigma-blindspot.json">recorded output</a>'),
         card("Planted semantic defects found",
              "Five rules with a defect in what they match: a dead rule, a swallowed selection, an evadable exclusion, an ambiguous scalar, inert selections.",
-             b, '<a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmarks.md#conventional-checkers">Conventional checkers</a>, same five files'),
+             b, '<a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/benchmarks.md#conventional-checkers">Conventional checkers</a>, same five files'),
         card("Direction of a rule edit",
              f'{c["edits"]:,} SigmaHQ history edits RuleProof decided, each with a replayed event or a refutation that no cross-check contradicted. Cheaper signals, scored against those verdicts:',
              s + '<p class="cmp-legend"><span><i class="cmp-right"></i>right</span><span><i class="cmp-wrong"></i>wrong</span><span><i class="cmp-none"></i>no direction</span></p>',
-             'Confirmatory run, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/validation-confirmatory.md">proxy tables</a>'),
+             'Confirmatory run, <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/validation-confirmatory.md">proxy tables</a>'),
     ])
 
 

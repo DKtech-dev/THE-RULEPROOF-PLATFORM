@@ -34,7 +34,7 @@
 - Evidence-guided repair checks the supplied confirmed benign suppressions. Unseen benign
   variants can still alert. Measured coverage, scope and release gates are recorded in the
   [release scope](../release.md).
-- The [browser playground](https://dktech-dev.github.io/RuleProof/playground.html) runs the
+- The [browser playground](https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/playground.html) runs the
   released wheel on Pyodide 0.27.7: CPython 3.12.7 with Unicode 15.0.0 and a 32-bit address space.
   On all 9,979 single-document SigmaHQ history edits it gave the native verdict on 9,952 and left
   27 undetermined on one side within the shared 5-second budget, with no contradiction

@@ -12,7 +12,7 @@ scripts: assets/relation.js, assets/home.js
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{h_decided_pct}} of {{h_detection_edits}} SigmaHQ rule edits decided</p>
       <h1 id="hero-h">Semantic diff <span class="rp-h1-accent">for Sigma detection rules</span></h1>
       <p class="hero__lead">Paste two versions of a rule. RuleProof proves whether the edit lost detections, added matches or changed nothing, and shows the event that proves it.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="playground.html">Compare two rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/DKtech-dev/RuleProof">Read the source</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="playground.html">Compare two rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM">Read the source</a></div>
     </div>
     {{hero_window}}
   </div></div>
@@ -38,7 +38,7 @@ scripts: assets/relation.js, assets/home.js
 <section class="section ground-surface" id="features" aria-labelledby="features-h">
   <div class="wrap">
     <div class="group">
-      <div class="section-head"><h2 id="features-h">Five more RuleProof reports</h2><p>The same engine answers five more questions a reviewer asks, captured from the command line. <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/reference/cli.md">Read the CLI reference</a></p></div>
+      <div class="section-head"><h2 id="features-h">Five more RuleProof reports</h2><p>The same engine answers five more questions a reviewer asks, captured from the command line. <a class="rp-more" href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/reference/cli.md">Read the CLI reference</a></p></div>
       <div class="grid">{{bento_row1}}</div>
     </div>
     <div class="grid">{{bento_row2}}</div>
@@ -64,7 +64,7 @@ scripts: assets/relation.js, assets/home.js
     <div class="section-head"><h2 id="compare-h">RuleProof against 6 other Sigma tools</h2><p>sigma-blindspot and the validators were run on the same rules; the edit-direction signals are baselines rebuilt from each method's rule, scored against RuleProof's verdicts; the capabilities come from each tool's source or documentation. Where another tool is stronger, the table says so.</p></div>
     <div class="grid cmp-grid">{{compare_cards}}</div>
     {{capability_table}}
-    <p class="cmp-foot">sigma-blindspot decides Sysmon rules only. RuleProof's repair is experimental, and its certificates cover the supported fragments. Versions and sources: <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/competitive-analysis.md">Read the competitive analysis</a></p>
+    <p class="cmp-foot">sigma-blindspot decides Sysmon rules only. RuleProof's repair is experimental, and its certificates cover the supported fragments. Versions and sources: <a class="rp-more" href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/competitive-analysis.md">Read the competitive analysis</a></p>
   </div>
 </section>
 
@@ -75,7 +75,7 @@ scripts: assets/relation.js, assets/home.js
         <h2 id="ci-h">Rule checks on every pull request</h2>
         <p class="t-lead">RuleProof compares each changed rule with its base version and writes SARIF annotations with the example events.</p>
         <ul class="rp-facts"><li>A GitHub Action and pre-commit hooks</li><li>Exit 1 for a finding, 3 when undecided</li><li>Python 3.10 or newer, one dependency</li></ul>
-        <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/guides/ci.md">Read the CI guide</a>
+        <a class="rp-more" href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/guides/ci.md">Read the CI guide</a>
       </div>
       <div class="frame frame--split rp-frame span-6 start-7">{{ci_panel}}</div>
     </div>

@@ -15,12 +15,12 @@
     {
       "guid": "ruleproof",
       "name": "RuleProof",
-      "description": "RuleProof is an MIT-licensed tool for reviewing changes to Sigma cybersecurity detection rules. It distinguishes equivalent, broadened, narrowed and bidirectionally changed rules under explicit reference semantics. It returns replay-checked counterexample events or independently checkable certificates for supported claims, and abstains when analysis cannot decide. Its scalar certificate checker has mechanized Coq soundness proofs and an extracted OCaml implementation. In a frozen SigmaHQ historical evaluation, 8,392 of 10,415 detection-changing edits received definitive relations. Existing lint and log replay tools do not generally establish these directional match-set relations over the modeled event domain. The project offers a Python CLI, CI review workflow, documentation and browser playground (https://dktech-dev.github.io/RuleProof/). Intended users include open-source detection rule maintainers, SOC detection engineers and security researchers. Early upstream contributions include a merged SigmaHQ correction (https://github.com/SigmaHQ/sigma/pull/6702). External adoption remains to be established; results do not guarantee equivalence across deployed SIEM backends.",
+      "description": "RuleProof is an MIT-licensed tool for reviewing changes to Sigma cybersecurity detection rules. It distinguishes equivalent, broadened, narrowed and bidirectionally changed rules under explicit reference semantics. It returns replay-checked counterexample events or independently checkable certificates for supported claims, and abstains when analysis cannot decide. Its scalar certificate checker has mechanized Coq soundness proofs and an extracted OCaml implementation. In a frozen SigmaHQ historical evaluation, 8,392 of 10,415 detection-changing edits received definitive relations. Existing lint and log replay tools do not generally establish these directional match-set relations over the modeled event domain. The project offers a Python CLI, CI review workflow, documentation and browser playground (https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/). Intended users include open-source detection rule maintainers, SOC detection engineers and security researchers. Early upstream contributions include a merged SigmaHQ correction (https://github.com/SigmaHQ/sigma/pull/6702). External adoption remains to be established; results do not guarantee equivalence across deployed SIEM backends.",
       "webpageUrl": {
-        "url": "https://github.com/DKtech-dev/RuleProof"
+        "url": "https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM"
       },
       "repositoryUrl": {
-        "url": "https://github.com/DKtech-dev/RuleProof"
+        "url": "https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM"
       },
       "licenses": [
         "spdx:MIT"

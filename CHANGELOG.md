@@ -3,7 +3,7 @@
 ## Unreleased
 
 **New**
-- Project website (https://dktech-dev.github.io/RuleProof/) with an in-browser playground that runs
+- Project website (https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/) with an in-browser playground that runs
   the released wheel on Pyodide, interactive evidence charts and a research page. The browser
   engine gave the native verdict on 9,952 of 9,979 SigmaHQ history edits, left 27 undetermined on
   one side within the time budget, and contradicted none (`site/tests`).

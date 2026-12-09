@@ -74,7 +74,7 @@ def social(version):
             text(80, 412, "Sigma rules compared over every event they could match,", 24, fs.INK_2),
             text(80, 446, "with a replayed event or a checked certificate.", 24, fs.INK_2),
             swatches(80, 530, 17, 30),
-            text(80, 588, f"dktech-dev.github.io/RuleProof        Release {version}        MIT licence", 18, fs.MUTED),
+            text(80, 588, f"dktech-dev.github.io/THE-RULEPROOF-PLATFORM        Release {version}        MIT licence", 18, fs.MUTED),
             relation_card(800, 150, 400, 330, 0.95)]
     return svg(w, h, "".join(body), "RuleProof: what did this rule edit change?", radius=0, border=False)
 

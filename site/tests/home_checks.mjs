@@ -1,9 +1,9 @@
 // Browser checks of the home page (not run in CI: needs Chrome and Playwright): every example in the
 // app frame shows its own build-time verdict, arrow keys move the selection, and live editing loads
 // the engine in the browser and recomputes. CSP is bypassed only so the test can poll the page.
-//     CHROME=/usr/bin/google-chrome node site/tests/home_checks.mjs http://127.0.0.1:8000/RuleProof/
+//     CHROME=/usr/bin/google-chrome node site/tests/home_checks.mjs http://127.0.0.1:8000/THE-RULEPROOF-PLATFORM/
 import { chromium } from "playwright-core";
-const base = process.argv[2] || "http://127.0.0.1:8765/RuleProof/";
+const base = process.argv[2] || "http://127.0.0.1:8765/THE-RULEPROOF-PLATFORM/";
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true })).newPage();
 const errs = []; p.on("pageerror", (e) => errs.push(e.message));

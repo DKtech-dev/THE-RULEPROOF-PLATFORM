@@ -25,12 +25,12 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 SRC = SITE / "src"
-SITE_URL = "https://dktech-dev.github.io/RuleProof/"
+SITE_URL = "https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/"
 PYODIDE_VERSION = "0.27.7"
 PYODIDE_FILES = ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json")
 PYODIDE_CDN = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
 DOC_IMAGES = ("social-preview.png", "architecture.svg")
-BASE_PATH = "/RuleProof/"
+BASE_PATH = "/THE-RULEPROOF-PLATFORM/"
 
 
 def sha256(path: Path) -> str:
@@ -324,7 +324,7 @@ def main() -> int:
         if re.search(r"""<[^>]*\sstyle\s*=""", rendered):   # the CSP would silently drop it
             raise SystemExit(f"{page.name}: an inline style attribute survived the build")
         if page.name == "404.html":   # served for missing paths at any depth: anchor relative links
-            rendered = rendered.replace("<head>\n", '<head>\n<base href="/RuleProof/">\n', 1)
+            rendered = rendered.replace("<head>\n", f'<head>\n<base href="{BASE_PATH}">\n', 1)
         if re.search(r"\{\{\w+\}\}", rendered):
             raise SystemExit(f"build: unfilled placeholder in {page.name}")
         (out / page.name).write_text(rendered, encoding="utf-8")
