@@ -30,7 +30,7 @@ sitemap: no
     </section>
     <section aria-labelledby="engine">
       <h2 id="engine">The engine file</h2>
-      <p>The playground loads <code>engine/ruleproof-{{version}}-py3-none-any.whl</code>, the wheel published with the <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/releases/tag/v{{version}}">v{{version}} release</a>, and refuses to start if its SHA-256 differs from <code>{{wheel_sha256}}</code>. The release wheel carries a GitHub build attestation: <code>gh attestation verify ruleproof-{{version}}-py3-none-any.whl --repo DKtech-dev/THE-RULEPROOF-PLATFORM</code>.</p>
+      <p>The playground loads <code>engine/ruleproof-{{version}}-py3-none-any.whl</code>, the wheel published with the <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/releases/tag/v{{version}}">v{{version}} release</a>, and refuses to start if its SHA-256 differs from <code>{{wheel_sha256}}</code>. The same hash is listed in the release's <code>SHA256SUMS</code>, and <code>scripts/release.py</code> rebuilds the wheel from the tagged commit.</p>
     </section>
   </div>
 </div>
