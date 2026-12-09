@@ -1,11 +1,11 @@
 // Browser checks of the built or deployed site (not run in CI: needs Chrome and Playwright).
 //     npm i playwright-core   # once
-//     CHROME=/usr/bin/google-chrome node site/tests/browser_checks.mjs http://127.0.0.1:8000/RuleProof/
+//     CHROME=/usr/bin/google-chrome node site/tests/browser_checks.mjs http://127.0.0.1:8000/THE-RULEPROOF-PLATFORM/
 // Runs every playground example and certificate, then the security checks: rule text and example
 // events are rendered as text, the 64 KiB cap, the 12-second hard stop and restart (with a worker
 // that never answers), and no request to any other origin.
 import { chromium } from "playwright-core";
-const base = process.argv[2] || "http://127.0.0.1:8765/RuleProof/";
+const base = process.argv[2] || "http://127.0.0.1:8765/THE-RULEPROOF-PLATFORM/";
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const results = [];
 // 0. every example, with certificates where offered

@@ -73,10 +73,10 @@ On SigmaHQ's own history, no answer was contradicted by Z3, by a separately writ
 second certificate checker or by the RSigma engine, in a confirmatory run at a frozen commit
 ([results](docs/validation-confirmatory.md)).
 
-**[Try it in your browser](https://dktech-dev.github.io/RuleProof/playground.html)**: the
+**[Try it in your browser](https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/playground.html)**: the
 playground runs the released engine locally through WebAssembly, and rules never leave your
-machine. The [website](https://dktech-dev.github.io/RuleProof/) also has the
-[interactive evidence](https://dktech-dev.github.io/RuleProof/evidence.html).
+machine. The [website](https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/) also has the
+[interactive evidence](https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/evidence.html).
 
 ## How it compares
 

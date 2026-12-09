@@ -9,7 +9,7 @@ scripts: assets/evidence.js, assets/toc.js
 <div class="wrap">
   <header class="page-head">
     <h1>The evidence, number by number</h1>
-    <p>One frozen commit of RuleProof (<code>ff6de2e</code>), SigmaHQ at <code>ddf1d4f8</code>, and a <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmark-protocol.md#100rc3-confirmatory-protocol">protocol written before the runs</a>. Every chart reads the file that also generates the <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/validation-confirmatory.md">validation report</a>.</p>
+    <p>One frozen commit of RuleProof (<code>ff6de2e</code>), SigmaHQ at <code>ddf1d4f8</code>, and a <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/benchmark-protocol.md#100rc3-confirmatory-protocol">protocol written before the runs</a>. Every chart reads the file that also generates the <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/validation-confirmatory.md">validation report</a>.</p>
   </header>
 
   <div class="report">
@@ -44,7 +44,7 @@ scripts: assets/evidence.js, assets/toc.js
         </header>
         {{disclosure_chart}}
         <p class="note">Messages are classified with two published keyword patterns, without git trailers, not by intent; edits that changed nothing are the base rate. For more than half of the edits that removed detections, the message alone gives a reviewer no sign of it.</p>
-        <p class="source">From experiment E19, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/evidence/e19-commit-disclosure.json">e19-commit-disclosure.json</a>, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmarks.md#commit-messages-and-detection-loss-e19">method and limits</a></p>
+        <p class="source">From experiment E19, <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/evidence/e19-commit-disclosure.json">e19-commit-disclosure.json</a>, <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/benchmarks.md#commit-messages-and-detection-loss-e19">method and limits</a></p>
       </section>
 
       <section class="report-section" id="checks" aria-labelledby="h-checks">
@@ -100,11 +100,11 @@ scripts: assets/evidence.js, assets/toc.js
           <h2 id="h-limits">What this evidence does not show</h2>
         </header>
         <ul class="limits-list">
-          <li>Results hold for RuleProof’s <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/semantics.md">reference semantics</a>: flat events, one value per field, the documented modifiers. A SIEM backend can differ; the repository measures agreement with SQLite, OpenSearch and pySigma’s own matcher.</li>
+          <li>Results hold for RuleProof’s <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/concepts/semantics.md">reference semantics</a>: flat events, one value per field, the documented modifiers. A SIEM backend can differ; the repository measures agreement with SQLite, OpenSearch and pySigma’s own matcher.</li>
           <li>No external human review of the method or the code has taken place yet.</li>
           <li>Coverage depends on how edits are counted: {{h_decided_pct}} under the 1.0.0rc3 partition, {{h_alt_range}} under the three definitions 1.0.0rc2 used.</li>
           <li>All runs were on one laptop, so the times are indicative only.</li>
-          <li>The <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/limitations.md">limitations page</a> lists every refused construct and known gap.</li>
+          <li>The <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/concepts/limitations.md">limitations page</a> lists every refused construct and known gap.</li>
         </ul>
       </section>
 
@@ -115,7 +115,7 @@ scripts: assets/evidence.js, assets/toc.js
         </header>
         <div class="codeblock">
           <p class="codeblock-name">Terminal</p>
-          <pre><code>git clone --branch v{{version}} https://github.com/DKtech-dev/RuleProof &amp;&amp; cd RuleProof
+          <pre><code>git clone --branch v{{version}} https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM &amp;&amp; cd THE-RULEPROOF-PLATFORM
 gh release download v{{version}} -p 'ruleproof-{{version}}-evidence.tar.xz' -p SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 tar -xf ruleproof-{{version}}-evidence.tar.xz

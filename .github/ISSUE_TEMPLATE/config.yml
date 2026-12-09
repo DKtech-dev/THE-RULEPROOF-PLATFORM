@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a vulnerability privately
-    url: https://github.com/DKtech-dev/RuleProof/security/advisories/new
+    url: https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/security/advisories/new
     about: Crashes on crafted input, output escapes, or a wrong proof you prefer not to disclose publicly.

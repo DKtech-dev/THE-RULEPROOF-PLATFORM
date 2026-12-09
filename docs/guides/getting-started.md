@@ -11,7 +11,7 @@ Linux with Python 3.10 to 3.15 and on Windows and macOS (CPython 3.13). The opti
 Python 3.15 build yet.
 
 ```bash
-git clone https://github.com/DKtech-dev/RuleProof.git && cd RuleProof
+git clone https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM.git && cd THE-RULEPROOF-PLATFORM
 python -m venv .venv && .venv/bin/pip install -e .
 ```
 
