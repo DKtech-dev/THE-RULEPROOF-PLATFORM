@@ -1,5 +1,9 @@
 # Correction record: obfuscation-robustness figures on the research branch
 
+> **Note (2026-12-09).** The manuscript COSE-D-26-07858 mentioned below has been withdrawn. This
+> document records earlier research-branch work and is kept for the record. The current
+> article's experiments and results are in [docs/infinity](infinity/EXPERIMENT_REGISTRY.md).
+
 > Research branch only. Nothing here concerns the submitted manuscript (COSE-D-26-07858): the
 > obfuscation-robustness work is an extension beyond the submission's scope, and the submitted
 > manuscript, `main`, the release artifacts and their evidence are untouched. This record exists

@@ -1,5 +1,9 @@
 # Provable obfuscation-robustness and certified hardening of Sigma rules
 
+> **Note (2026-12-09).** The manuscript COSE-D-26-07858 mentioned below has been withdrawn. This
+> document records earlier research-branch work and is kept for the record. The current
+> article's experiments and results are in [docs/infinity](infinity/EXPERIMENT_REGISTRY.md).
+
 > Research extension on an isolated branch. Not part of the Computers & Security submission
 > (COSE-D-26-07858); the submitted manuscript, `main`, release artifacts and their evidence are
 > untouched. Earlier figures on this branch were wrong and are corrected in

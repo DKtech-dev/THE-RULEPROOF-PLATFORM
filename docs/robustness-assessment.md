@@ -1,5 +1,9 @@
 # Obfuscation-robustness: final research assessment
 
+> **Note (2026-12-09).** The manuscript COSE-D-26-07858 mentioned below has been withdrawn. This
+> document records earlier research-branch work and is kept for the record. The current
+> article's experiments and results are in [docs/infinity](infinity/EXPERIMENT_REGISTRY.md).
+
 > **Superseded figures.** The numbers and witnesses in this document come from an obfuscation
 > model that did not match ArgFuscator's generator: 220 of its 229 reported witnesses are not
 > generator outputs. See [the correction record](robustness-correction.md) for the audit and the

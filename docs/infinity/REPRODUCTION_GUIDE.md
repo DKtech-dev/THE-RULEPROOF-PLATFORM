@@ -139,19 +139,18 @@ python e12o_order.py --v3 $OUT/universal/universal_records.jsonl --v4r $OUT/v4r/
 
 ## 8. Runs on GitHub-hosted runners (E9, E12, E6-A2, E0-R, E2-v4)
 
-Each workflow in `.github/workflows/` starts only when its `RUN_REQUEST` file changes on the
-integration branch:
+These experiments ran on GitHub-hosted runners, driven by workflows that start when a
+`RUN_REQUEST` file changes. Those workflows, and the results branch they pushed to, are not part
+of the public snapshot; the run scripts they called are:
 
-| Experiment | Workflow | Trigger file |
-|---|---|---|
-| E9 | `windows-validation.yml` | `experiments/infinity/windows_validation/RUN_REQUEST` |
-| E12 | `t25-conformance.yml` | `experiments/infinity/t25_conformance/RUN_REQUEST` |
-| E6-A2 | `e6-decide.yml` | `experiments/infinity/e6_actions/RUN_REQUEST` |
-| E0-R | `e0r.yml` | `experiments/infinity/e0r_actions/RUN_REQUEST` |
-| E2-v4 | `e2v4.yml` | `experiments/infinity/e2v4_actions/RUN_REQUEST` |
+| Experiment | Run scripts |
+|---|---|
+| E9 | `experiments/infinity/windows_validation/` (see `LOCAL_RUN_E17.md` for a local Windows run) |
+| E12 | `experiments/infinity/t25_conformance/` |
+| E6-A2 | `experiments/infinity/e6_actions/` |
+| E0-R | `experiments/infinity/e0r_actions/` |
+| E2-v4 | `experiments/infinity/e2v4_actions/` |
 
-- Each workflow clones the pinned sources itself and pushes its results to
-  `results/t25`, under a directory named after the run id.
 - Every shard script runs the same way on any Linux host:
   `bash experiments/infinity/<exp>_actions/run_shard.sh SHARD RULES MODELS OUT`.
 - The records of E6-A2, E0-R and E2-v4 hold rule-level verdicts. They are encrypted on the
@@ -186,7 +185,6 @@ python experiments/infinity/e13/e13_check.py check --capture capture.jsonl --out
 
 ## 10. From a number in the paper to its evidence
 
-`coordination/TRACEABILITY.md` lists, for every number:
-- the registry entry;
-- the record file and its SHA-256;
-- the code version and the analysis script.
+`docs/infinity/EXPERIMENT_REGISTRY.md` gives, for each experiment, its specification, amendments
+and result, and `docs/infinity/RESULT_PROVENANCE.md` gives the code version and fixes behind each
+result set. Unit-level records are available on request (see the article's data statement).

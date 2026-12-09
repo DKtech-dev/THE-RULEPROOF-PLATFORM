@@ -109,7 +109,7 @@ def main():
       "input/output hardening; rerunning E1 and E11–E14 on the release gives the same answers (last section). "
       f"SigmaHQ `{runs[0]['sigma_commit'][:8] if runs else '?'}`, CPython 3.13 on one laptop "
       "(Intel Core i5-12450H, 12 threads, 15 GiB). The 1.0.0rc2 results stay in "
-      "[validation results](validation-results.md) as the earlier pre-registered record.\n")
+      "[validation results](validation-results.md) as the earlier record.\n")
 
     # ---------------------------------------------------------------- E10
     w("## SigmaHQ history (E10)\n")

@@ -1,4 +1,4 @@
-"""E2 sharding: run a fixed, pre-registered subset of E2 units (least repairs) on one machine.
+"""E2 sharding: run a fixed, specified subset of E2 units (least repairs) on one machine.
 
 E2 (`exp_certify.py --mode least --order small --timeout 900 --closure --save-least`) runs its
 457 units one after another. On one machine the rest of the run would take about 80 hours, so its
