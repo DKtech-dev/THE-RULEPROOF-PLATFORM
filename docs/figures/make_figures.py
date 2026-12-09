@@ -102,7 +102,7 @@ def fig_pipeline():
     box(72.5, 18, 27, 10.5, "ROBUST, or least\nrepair ρ(L)", "certificate producer (§6)")
     box(72.5, 1.5, 27, 12, "pcc-check\n(extracted from Coq)", "VERIFIED, REJECTED or\nMALFORMED; trust base (§6.4)",
         fill="#eefaf6", edge=SLOT[2], lw=2.0)
-    box(44, 1.5, 18, 11, "Clean-room\nbinder", "certificate ↔ rule (E8)", fill="#f7f7f7", edge=INK2)
+    box(44, 1.5, 18, 11, "Separate\nbinder", "certificate ↔ rule (E8)", fill="#f7f7f7", edge=INK2)
     arrow(17.5, 36.5, 22, 36.5)
     arrow(17.5, 14.5, 22, 14.5)
     arrow(39.5, 36.5, 44, 30)
