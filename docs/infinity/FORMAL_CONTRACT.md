@@ -185,7 +185,7 @@ that τ maps to u.
 2. M ∩ M_w ⊇ ρ(L), and M ∩ M_w ⊆ M. By minimality, M ∩ M_w = M, so M ⊆ M_w.
 3. Hence M ⊆ ⋂_w M_w = ρ(L) ⊆ M, so M = ρ(L) ∈ W⁺, contradicting (b). ∎
 
-**Relation to known theory (internal review finding 8; citations UNVERIFIED, to be checked).**
+**Relation to known theory (internal review finding 8; citations checked, see THEOREM_LEDGER, T18).**
 Over a finite alphabet, whole-string wildcard patterns denote finite unions of languages
 u₀Σ*u₁⋯Σ*u_k ('?' is a finite union of letters). Positive Boolean combinations of these are
 the polynomial-closure level often called dot-depth (or Straubing–Thérien) level 1/2. That

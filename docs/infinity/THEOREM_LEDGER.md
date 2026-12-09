@@ -37,7 +37,7 @@ both were left untouched.
 | T18c | Theorem W_N: relative to a length bound N, every W⁺ formula agreeing with ρ(L) on words of length ≤ N has size ≥ (K′+1)(K′+4)/2 (2K′+3 ≤ N; also case-insensitively), and an explicit formula of size Σ_{k<N/2}(k+4) + 2(N/2+3) agrees with ρ(L); both N²/8 + O(N) | **Coq** (`BoundedW.v`: `bounded_lower_bound`, `bounded_lower_bound_ci`, `U_agrees`, `size_U`, `W_N`; no axioms) | Part of `make -C formal` since 2026-12-08 (previously compiled separately from an audit folder) | |
 | T19 | Proposition A: class-level image equals character-level image for class-saturated languages | **Coq** (`ClassAbs.v`: `reflects_img`, `reflects_chain`, `robust_chars`, `repair_chars`, `least_chars`; axiom-free); differential test | FORMAL_CONTRACT §3.5; `tests/test_pcert.py::test_class_abstraction_differential`; `formal/build-infinity.log` | That the producer meets `wf` stays in the TCB for PCC 1 certificates (decided by the checker for PCC 2, T19a). **Corrected**: the first statement ("fixed class word") was false for multi-character flips |
 | T19a | Verified decision of Proposition A's conditions for character-level stages carried by the certificate (PCC 2); the class transducers are computed by the checker as alpha of them | **Coq** (`CharStage.v`: `kind_wf`, `cstage_wf`, `robust_c_ok`, `repair_c_ok`, `least_c_ok`; axiom-free); extracted into `pcc-check` | FORMAL_CONTRACT §3.5; `tests/test_pcc2.py`; `formal/build-infinity.log` | Added 2026-12-05. Applies to PCC 2 certificates only; every E1/E2/E3 result before E1c is PCC 1. Still trusted: that the certificate's character stages and flip table are the model's |
-| T20 | Certificate completeness: every true robust or least claim over these chains has a certificate | Coq (2026-12-08; written by B, compiled by A, no axioms) | `formal/theories/InclComplete.v` (`incl_complete`, `check_incl_iff`, `eclose_exact`), `StageComplete.v` (`stage_complete`, `chain_complete`, `robust_complete`, `repair_complete`, `least_complete`) | for the class-level checker of `Pcc.v` |
+| T20 | Certificate completeness: every true robust or least claim over these chains has a certificate | Coq (2026-12-08, no axioms) | `formal/theories/InclComplete.v` (`incl_complete`, `check_incl_iff`, `eclose_exact`), `StageComplete.v` (`stage_complete`, `chain_complete`, `robust_complete`, `repair_complete`, `least_complete`) | for the class-level checker of `Pcc.v` |
 | T21 | Robustness ∈ PSPACE, for labels evaluable in polynomial space (code-point intervals) | Paper | FORMAL_CONTRACT §4 | Standard construction. The label hypothesis was added after internal review CH-B-2: without it the statement is false |
 | T22 | Robustness is PSPACE-hard (regex rule, one insertion transducer) | Paper | FORMAL_CONTRACT §4 | Reduction from regex universality (Known: Meyer–Stockmeyer) |
 | T23 | Polynomial certificates for all robust instances would imply PSPACE ⊆ NP | Paper | FORMAL_CONTRACT §4 | Corollary of T22 |
@@ -58,16 +58,15 @@ both were left untouched.
 - Whether the regular expressions for least repairs are exponentially large on real rules.
   This is open; sizes are reported empirically.
 
-Added 2026-12-08: negated atoms (Theorem W parts (c), (d) over the Boolean closure of wildcard languages) are mechanised in `formal/theories/BooleanW.v` (`R_not_BW`, `no_least_BW`, `no_minimal_BW`, `no_least_BW1`, `no_minimal_BW1`; no axioms; written by B, compiled by A). The Ω(√N) size bound for negated atoms stays a paper argument.
+Added 2026-12-08: negated atoms (Theorem W parts (c), (d) over the Boolean closure of wildcard languages) are mechanised in `formal/theories/BooleanW.v` (`R_not_BW`, `no_least_BW`, `no_minimal_BW`, `no_least_BW1`, `no_minimal_BW1`; no axioms). The Ω(√N) size bound for negated atoms stays a paper argument.
 
-## Status update 2026-12-08 (C; appended, rows above unchanged)
+## Status update 2026-12-08 (appended, rows above unchanged)
 
 - T18: the Pin–Weil (Theory Comput. Syst. 1997) and Place–Zeitoun (Theory Comput. Syst. 2019)
-  citations were checked against the publisher records in `docs/infinity/manuscript/CITATION_CHECK.md`;
+  citations were checked against the publisher records (DOIs in the article's reference list);
   the "UNVERIFIED" note above is superseded. The author's own reading of the sources (L18) is still open.
 - T20 (certificate completeness for the PCC 1 claim checkers) and the negated-atom variants of
-  Theorem W (`BooleanW.v`) are built by `formal/Makefile` since 85103d2; they were compiled
-  single-file and checked axiom-free in `coordination/C/COQ_CHECK_BooleanW_T20.txt`.
+  Theorem W (`BooleanW.v`) are built by `formal/Makefile`, and `make -C formal check` confirms they use no axioms.
 - T24 (correction): robustness of L itself against τ\* is decidable for rational τ and regular L
   (Proposition 4(b): it is the closure check τ(L) ⊆ L). What is undecidable in general is whether a
   given language covers τ\*(L), or robustness against τ\* on a restricted domain (reachability).

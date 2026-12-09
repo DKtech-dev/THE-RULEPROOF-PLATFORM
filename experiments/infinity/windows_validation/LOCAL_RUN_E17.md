@@ -1,6 +1,6 @@
 # E17: running the Windows validation on your own machine
 
-E17 is registered in `docs/infinity/EXPERIMENT_REGISTRY.md` (section "E17"). It repeats E9 on a
+E17 is specified in `docs/infinity/EXPERIMENT_REGISTRY.md` (section "E17"). It repeats E9 on a
 Windows 10/11 client build and extends it to the tools E9 did not cover. Everything it runs is
 harmless: no witness, no attack command, no network. Read the "Safety design" section of
 `README.md` in this folder first.
