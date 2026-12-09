@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ruleproof"
-version = "1.0.0rc3"
+version = "1.0.0rc4"
 description = "Witnessed and certified assurance for Sigma detection content: dead rules, change impact, exclusion evasion, certified refutations and evidence-scored repairs."
 readme = "README.md"
 requires-python = ">=3.10"

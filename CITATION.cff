@@ -5,8 +5,8 @@ type: software
 authors:
   - given-names: "Dinesh karthick"
     family-names: "B"
-version: "1.0.0rc3"
-date-released: 2026-12-01
+version: "1.0.0rc4"
+date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM"
 keywords:
@@ -20,3 +20,6 @@ abstract: >-
   and whether an exclusion can be satisfied by a low-capability attacker. Satisfiable answers
   carry a replayed witness event, refutations in the supported fragment can be exported as
   certificates checked by a separate verifier, and anything else is reported as undetermined.
+  It also decides whether command-line rules are robust against a symbolic model of ArgFuscator
+  obfuscation and computes least repairs, accepted only with certificates checked by a
+  Coq-extracted checker.

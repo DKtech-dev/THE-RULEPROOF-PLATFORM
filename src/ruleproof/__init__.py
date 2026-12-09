@@ -1,5 +1,5 @@
 """RuleProof: exact, witness-backed static analysis of Sigma detection rules."""
-__version__ = "1.0.0rc3"
+__version__ = "1.0.0rc4"
 
 
 def clear_caches(*, matcher_patterns=True):

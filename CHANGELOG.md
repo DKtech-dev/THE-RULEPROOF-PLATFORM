@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.0.0rc4 (2026-12-09)
+
+The release that accompanies the article "Certified Robustness and Optimal Repair of Detection
+Rules against Command-Line Obfuscation".
+
+**New: certified robustness against command-line obfuscation**
+- Decides whether a rule detects every obfuscation of every command line it matches, against a
+  symbolic-transducer model of ArgFuscator (10 modifiers, 71 profiles), and computes the least
+  repair (`src/ruleproof/universal.py`, `robustness.py`, `obf_repair.py`, `sfa.py`).
+- ROBUST verdicts and least repairs are accepted only with a certificate verified by a checker
+  extracted from Coq (`src/ruleproof/pcert.py`, `pcc/`, `formal/`; no axioms).
+- Experiment drivers, the experiment registry, the theorem ledger and the reproduction guide for
+  the article are in `experiments/infinity/` and `docs/infinity/`.
 
 **New**
 - Project website (https://dktech-dev.github.io/THE-RULEPROOF-PLATFORM/) with an in-browser playground that runs
