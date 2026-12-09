@@ -1,0 +1,87 @@
+{
+ "_redaction": "Rule names are replaced by stable anonymous IDs and evasion strings are withheld, so that no evadable rule is named publicly; the full records are available to rule maintainers on request.",
+ "summary": {
+  "windash_rules": 81,
+  "windash_rules_modeled_tool": 39,
+  "evadable_by_inner_quote": 10,
+  "evadable_by_option_lead_outside_windash": 3,
+  "evadable_by_both": 3,
+  "windash_set": [
+   "0x2d",
+   "0x2f",
+   "0x2013",
+   "0x2014",
+   "0x2015"
+  ],
+  "non_windash_leads_tested": [
+   "0x2212",
+   "0x2010",
+   "0x2043",
+   "0x2d7",
+   "0x2012",
+   "0x2011"
+  ]
+ },
+ "records": [
+  {
+   "rule": "rule-164915bfd5",
+   "exe": "findstr.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": "[withheld for publication; available to rule maintainers on request]"
+  },
+  {
+   "rule": "rule-7326f8334c",
+   "exe": "findstr.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": "[withheld for publication; available to rule maintainers on request]"
+  },
+  {
+   "rule": "rule-9854d4d5f2",
+   "exe": "powershell.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-c43ecec65c",
+   "exe": "reg.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": "[withheld for publication; available to rule maintainers on request]"
+  },
+  {
+   "rule": "rule-06e7916ac7",
+   "exe": "regedit.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-062e008633",
+   "exe": "schtasks.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-88950346e2",
+   "exe": "schtasks.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-fae41d2256",
+   "exe": "schtasks.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-e2c99150fe",
+   "exe": "schtasks.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  },
+  {
+   "rule": "rule-18ff972b09",
+   "exe": "powershell.exe",
+   "quote_evasion": "[withheld for publication; available to rule maintainers on request]",
+   "lead_gap_evasion": null
+  }
+ ]
+}

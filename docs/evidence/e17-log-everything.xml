@@ -1,0 +1,26 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <RuleGroup groupRelation="or"><ProcessCreate onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileCreateTime onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><NetworkConnect onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><ProcessTerminate onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><DriverLoad onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><ImageLoad onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><CreateRemoteThread onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><RawAccessRead onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><ProcessAccess onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileCreate onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><RegistryEvent onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileCreateStreamHash onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><PipeEvent onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><WmiEvent onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><DnsQuery onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileDelete onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><ClipboardChange onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><ProcessTampering onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileDeleteDetected onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileBlockExecutable onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileBlockShredding onmatch="exclude"/></RuleGroup>
+    <RuleGroup groupRelation="or"><FileExecutableDetected onmatch="exclude"/></RuleGroup>
+  </EventFiltering>
+</Sysmon>

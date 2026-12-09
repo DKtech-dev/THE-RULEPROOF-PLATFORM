@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.bench-data/
+release/
+site/_site/
+site/node_modules/
+# research extension: per-record outputs containing third-party corpus data are not redistributed
+experiments/robustness/data/*.records.json
+experiments/robustness/data/*_records.jsonl
+experiments/robustness/data/recall_records.json
+# built certificate checker binary (make -C pcc)
+pcc/pcc-check
+# Coq build by-products
+formal/theories/*.vo
+formal/theories/*.vok
+formal/theories/*.vos
+formal/theories/*.glob
+formal/theories/.*.aux
+formal/.*.cache

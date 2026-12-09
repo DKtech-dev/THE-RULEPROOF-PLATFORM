@@ -1,0 +1,7 @@
+# External-corpus-derived bulk data is not redistributed (AMIDES GPL-3.0, SigmaHQ DRL,
+# ArgFuscator GPL-3.0). Regenerate from the pinned sources with the scripts here.
+data/amides_matches.json
+data/amides_evasions.json
+data/robustness_corpus.jsonl
+data/sound_attack_pairs.json
+data/sound_target_recs.json

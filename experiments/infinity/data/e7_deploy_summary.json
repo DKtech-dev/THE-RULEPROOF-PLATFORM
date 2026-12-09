@@ -1,0 +1,116 @@
+{
+ "code_version": "94c2a68",
+ "experiment": "E7 (e7_parts.py)",
+ "engine": "pySigma sqlite backend, SQLite with REGEXP = Python re",
+ "detectors": {
+  "B0": 406,
+  "H": 274
+ },
+ "skipped": {},
+ "events": {
+  "attack": 451,
+  "benign": 516039,
+  "evasion": 5
+ },
+ "days": [
+  {
+   "day": "2019-09-16",
+   "md5_ok": true,
+   "distinct_events": 33832,
+   "process_create": 227230,
+   "without_command_line": 1679,
+   "clients": 350,
+   "reconnects": 1
+  },
+  {
+   "day": "2019-09-17",
+   "md5_ok": true,
+   "distinct_events": 141881,
+   "process_create": 1381718,
+   "without_command_line": 783,
+   "clients": 350,
+   "reconnects": 4
+  },
+  {
+   "day": "2019-09-18",
+   "md5_ok": true,
+   "distinct_events": 121761,
+   "process_create": 1144102,
+   "without_command_line": 1963,
+   "clients": 595,
+   "reconnects": 2
+  },
+  {
+   "day": "2019-09-19",
+   "md5_ok": true,
+   "distinct_events": 141945,
+   "process_create": 2743943,
+   "without_command_line": 36,
+   "clients": 475,
+   "reconnects": 3
+  },
+  {
+   "day": "2019-09-20",
+   "md5_ok": true,
+   "distinct_events": 71510,
+   "process_create": 2009665,
+   "without_command_line": 1427,
+   "clients": 475,
+   "reconnects": 4
+  },
+  {
+   "day": "2019-09-21",
+   "md5_ok": true,
+   "distinct_events": 136070,
+   "process_create": 2900006,
+   "without_command_line": null,
+   "clients": 475,
+   "reconnects": 4
+  },
+  {
+   "day": "2019-09-22",
+   "md5_ok": true,
+   "distinct_events": 139000,
+   "process_create": 2915550,
+   "without_command_line": null,
+   "clients": 475,
+   "reconnects": 4
+  }
+ ],
+ "counts": {
+  "B0 | attack | detectors_agreeing_on_all_events": 405,
+  "B0 | attack | engine_matches": 323,
+  "B0 | attack | events_compared": 183106,
+  "B0 | attack | matcher_matches": 327,
+  "B0 | attack | matcher_only | other": 4,
+  "B0 | attack | undecided_by_matcher": 0,
+  "B0 | benign | detectors_agreeing_on_all_events": 406,
+  "B0 | benign | engine_matches": 1953,
+  "B0 | benign | events_compared": 209511834,
+  "B0 | benign | matcher_matches": 1953,
+  "B0 | benign | undecided_by_matcher": 0,
+  "B0 | converted": 406,
+  "B0 | evasion | detectors_agreeing_on_all_events": 405,
+  "B0 | evasion | engine_matches": 1,
+  "B0 | evasion | events_compared": 2030,
+  "B0 | evasion | matcher_matches": 2,
+  "B0 | evasion | matcher_only | other": 1,
+  "B0 | evasion | undecided_by_matcher": 0,
+  "H | attack | detectors_agreeing_on_all_events": 274,
+  "H | attack | engine_matches": 91,
+  "H | attack | events_compared": 123574,
+  "H | attack | matcher_matches": 91,
+  "H | attack | undecided_by_matcher": 0,
+  "H | benign | detectors_agreeing_on_all_events": 274,
+  "H | benign | engine_matches": 6,
+  "H | benign | events_compared": 141394686,
+  "H | benign | matcher_matches": 6,
+  "H | benign | undecided_by_matcher": 0,
+  "H | converted": 274,
+  "H | evasion | detectors_agreeing_on_all_events": 274,
+  "H | evasion | engine_matches": 0,
+  "H | evasion | events_compared": 1370,
+  "H | evasion | matcher_matches": 0,
+  "H | evasion | undecided_by_matcher": 0
+ }
+}

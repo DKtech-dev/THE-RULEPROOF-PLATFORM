@@ -1,0 +1,24 @@
+- id: ruleproof-check
+  name: RuleProof satisfiability
+  description: Dead rules and dead search identifiers, with replayed witnesses.
+  entry: ruleproof check
+  language: python
+  types: [yaml]
+  require_serial: true
+- id: ruleproof-exclusions
+  name: RuleProof exclusion evasion
+  description: Fails on exclusions with a catalogued low-capability evasion witness.
+  entry: ruleproof exclusions
+  language: python
+  types: [yaml]
+  require_serial: true
+- id: ruleproof-overlap
+  name: RuleProof duplicate and redundant rules
+  description: >-
+    Fails when a rule semantically duplicates, or is subsumed by, a rule of equal or higher
+    level. Compares the whole rule directory, so set args to it, for example args: [rules].
+  entry: ruleproof overlap
+  language: python
+  pass_filenames: false
+  files: \.ya?ml$
+  require_serial: true

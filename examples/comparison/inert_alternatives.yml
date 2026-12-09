@@ -1,0 +1,20 @@
+title: Script launched from a user-writable folder (illustrative)
+id: 7d2b9f3e-0000-4000-8000-000000000010
+status: experimental
+description: >
+  Illustrates a defect class found in a public rule: the pattern 'selection_parent_*' also
+  matches 'selection_parent_ext', which the condition requires anyway. The two folder
+  selections therefore never change the result, and the rule fires for these extensions in
+  any folder.
+logsource: {category: process_creation, product: windows}
+detection:
+  selection_parent_ext:
+    ParentCommandLine|contains: ['.bat', '.vbs', '.ps1']
+  selection_parent_temp:
+    ParentCommandLine|contains: ['\AppData\Local\Temp\', ':\Windows\Temp\']
+  selection_parent_public:
+    ParentCommandLine|contains: ':\Users\Public\'
+  selection_tool:
+    Image|endswith: '\example-tool.exe'
+  condition: 1 of selection_parent_* and selection_parent_ext and selection_tool
+level: medium

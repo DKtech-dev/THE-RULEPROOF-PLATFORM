@@ -1,0 +1,13 @@
+title: Raw disk access by uncommon tools (synthetic example)
+id: 7b6c2e1a-5a1b-4c7e-9f3a-000000000001
+status: test
+logsource: {product: windows, category: raw_access_thread}
+detection:
+  selection:
+    Device|contains: Harddisk
+  filter_main_generic:
+    Image|startswith:
+      - 'C:\\Windows\\System32\\'
+      - 'C:\\Program Files\\'
+  condition: selection and not filter_main_generic
+level: low

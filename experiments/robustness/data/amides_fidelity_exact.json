@@ -1,0 +1,56 @@
+{
+  "components": 6,
+  "in_support": 1,
+  "cases_with_a_component_in_support": 1,
+  "cases": 5,
+  "records": [
+    {
+      "case": "win_susp_schtask_creation",
+      "tool": "schtasks",
+      "component": "quote insertion (/create -> /\"create\")",
+      "verdict": "IN_SUPPORT",
+      "profile": 0,
+      "replay": "CONFIRMED"
+    },
+    {
+      "case": "win_susp_schtask_creation",
+      "tool": "schtasks",
+      "component": "executable written with .exe",
+      "verdict": "NOT_IN_SUPPORT",
+      "profile": null,
+      "replay": null
+    },
+    {
+      "case": "win_mal_adwind",
+      "tool": "cscript",
+      "component": "executable-extension drop (cscript.exe -> cscript)",
+      "verdict": "NOT_IN_SUPPORT",
+      "profile": null,
+      "replay": null
+    },
+    {
+      "case": "win_susp_curl_download",
+      "tool": "curl",
+      "component": "option alias (-O -> --remote-name)",
+      "verdict": "NOT_IN_SUPPORT",
+      "profile": null,
+      "replay": null
+    },
+    {
+      "case": "win_susp_procdump",
+      "tool": "procdump",
+      "component": "argument reordering (-ma lsass -> lsass -ma)",
+      "verdict": "NOT_IN_SUPPORT",
+      "profile": null,
+      "replay": null
+    },
+    {
+      "case": "win_vul_java_remote_debugging",
+      "tool": "java",
+      "component": "numeric address (127.0.0.1 -> 2130706433)",
+      "verdict": "NO_MODEL",
+      "profile": null,
+      "replay": null
+    }
+  ]
+}

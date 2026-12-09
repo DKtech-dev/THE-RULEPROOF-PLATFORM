@@ -1,0 +1,99 @@
+{
+ "cases": {
+  "win_susp_schtask_creation": {
+   "components": [
+    {
+     "transform": "quote insertion into /create (/\"create\")",
+     "class": "in_model",
+     "model": "quote_insertion"
+    },
+    {
+     "transform": "image written with .exe (schtasks -> schtasks.exe)",
+     "class": "in_model",
+     "model": "exe_add"
+    },
+    {
+     "transform": "payload change (/tr cmd.exe -> notepad.exe)",
+     "class": "benign_content",
+     "model": null
+    }
+   ],
+   "surface_mechanism_in_regular_model": true,
+   "reproduction": {
+    "reproduced": true,
+    "verdict": "EVADABLE",
+    "witness": "schtasks /creat\"e /sc daily /tn <name> /tr cmd.exe",
+    "class": "quote_insertion"
+   }
+  },
+  "win_mal_adwind": {
+   "components": [
+    {
+     "transform": "executable-extension drop (cscript.exe -> cscript)",
+     "class": "in_model",
+     "model": "exe_drop"
+    },
+    {
+     "transform": "file-name nonce change",
+     "class": "benign_content",
+     "model": null
+    }
+   ],
+   "surface_mechanism_in_regular_model": true,
+   "note": "exe_drop evades only command-line-token rules; an Image-field rule is robust because Sysmon logs the OS-resolved image path (always ...\\cscript.exe).",
+   "reproduction": {
+    "reproduced": true,
+    "verdict": "EVADABLE",
+    "witness": "cscript %TEMP%\\Retrive2670234531104625201.vbs ",
+    "class": "exe_drop"
+   }
+  },
+  "win_susp_curl_download": {
+   "components": [
+    {
+     "transform": "option alias (-O -> --remote-name)",
+     "class": "richer_equivalence",
+     "model": "option_alias"
+    }
+   ],
+   "surface_mechanism_in_regular_model": false
+  },
+  "win_susp_procdump": {
+   "components": [
+    {
+     "transform": "argument reordering with dummy token (-ma lsass -> ls -ma)",
+     "class": "richer_equivalence",
+     "model": "argument_reorder"
+    }
+   ],
+   "surface_mechanism_in_regular_model": false
+  },
+  "win_vul_java_remote_debugging": {
+   "components": [
+    {
+     "transform": "numeric value representation (127.0.0.1 -> 2130706433)",
+     "class": "richer_equivalence",
+     "model": "value_representation"
+    },
+    {
+     "transform": "extra equivalent flags (server=y, suspend=n)",
+     "class": "richer_equivalence",
+     "model": "flag_padding"
+    }
+   ],
+   "surface_mechanism_in_regular_model": false
+  }
+ },
+ "summary": {
+  "public_evasions": 5,
+  "surface_mechanism_in_regular_model": 2,
+  "requires_richer_equivalence_only": 3,
+  "in_model_mechanisms_reproduced_by_ruleproof": 2,
+  "out_of_model_classes": [
+   "argument_reorder",
+   "flag_padding",
+   "option_alias",
+   "value_representation"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "experiment": "E16",
+ "population": 457,
+ "rules": 306,
+ "units_per_category": {
+  "A": 322,
+  "B": 81,
+  "C": 1,
+  "D": 53
+ },
+ "rules_per_category": {
+  "A": 236,
+  "B": 64,
+  "C": 1,
+  "D": 41
+ },
+ "D_by_all_cell": {
+  "all-cell equivalent": 43,
+  "all-cell non-equivalent": 1,
+  "untested": 9
+ },
+ "e9_source": "E9 run 1 (GitHub Actions run 47665991878), winval/run-47665991878-1/analysis.json",
+ "secondary_echo_as_equivalent": "unchanged: the only non-equivalent cells involved (reg CharacterInsertion, extrac32 QuoteInsertion) are BEHAVIOUR, not echo, in the E9 post-hoc classification"
+}

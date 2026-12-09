@@ -1,0 +1,63 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Dinesh Karthick B",
+    "email": "dk.vectrosync@gmail.com",
+    "description": "I am a third-year undergraduate Information Technology student and independent open-source security researcher based in Tamil Nadu, India. I created and maintain RuleProof and NHI-BLAST, an offline cloud identity security tool. I have contributed a merged rule correction to SigmaHQ and submitted a single-author RuleProof manuscript to Computers & Security. I seek part-time maintainer support alongside my studies to improve RuleProof's reliability, reproducibility and adoption by the open-source detection engineering community.",
+    "webpageUrl": {
+      "url": "https://github.com/DKtech-dev"
+    }
+  },
+  "projects": [
+    {
+      "guid": "ruleproof",
+      "name": "RuleProof",
+      "description": "RuleProof is an MIT-licensed tool for reviewing changes to Sigma cybersecurity detection rules. It distinguishes equivalent, broadened, narrowed and bidirectionally changed rules under explicit reference semantics. It returns replay-checked counterexample events or independently checkable certificates for supported claims, and abstains when analysis cannot decide. Its scalar certificate checker has mechanized Coq soundness proofs and an extracted OCaml implementation. In a frozen SigmaHQ historical evaluation, 8,392 of 10,415 detection-changing edits received definitive relations. Existing lint and log replay tools do not generally establish these directional match-set relations over the modeled event domain. The project offers a Python CLI, CI review workflow, documentation and browser playground (https://dktech-dev.github.io/RuleProof/). Intended users include open-source detection rule maintainers, SOC detection engineers and security researchers. Early upstream contributions include a merged SigmaHQ correction (https://github.com/SigmaHQ/sigma/pull/6702). External adoption remains to be established; results do not guarantee equivalence across deployed SIEM backends.",
+      "webpageUrl": {
+        "url": "https://github.com/DKtech-dev/RuleProof"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/DKtech-dev/RuleProof"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "cybersecurity",
+        "developer-tools",
+        "formal-verification",
+        "detection-engineering",
+        "python",
+        "automated-reasoning",
+        "sigma",
+        "ci-cd"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "grant-contact",
+        "type": "other",
+        "description": "Contact the maintainer at the public email address to arrange grant disbursement and required documentation privately."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "ruleproof-maintainer-grant",
+        "status": "active",
+        "name": "RuleProof reproducibility, backend validation and community adoption",
+        "description": "Three-month part-time grant (INR 75,000): maintainer time 45,000; CI/testing 15,000; independent validation 10,000; documentation/outreach 5,000. Month 1: pinned reproducibility workflow and verifier tests. Month 2: SQLite/OpenSearch validation and certificate coverage improvements where feasible. Month 3: release candidate, CI examples, public results and external feedback. Outputs remain open source; progress and spending reported monthly. No journal fees.",
+        "amount": 75000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "grant-contact"
+        ]
+      }
+    ]
+  }
+}

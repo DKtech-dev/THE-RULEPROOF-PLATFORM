@@ -1,0 +1,179 @@
+{
+  "_source": "docs/benchmarks.md; every value is copied from a recorded run on the i5-12450H laptop",
+  "corpus": {
+    "label": "Pinned SigmaHQ corpus (3,164 rules, 5 workers, 3 s per rule)",
+    "runs": [
+      {
+        "name": "Prototype engine (0.1)",
+        "wall_s": 204.1,
+        "timeouts": 218,
+        "witnesses": 755,
+        "peak_mb": 239
+      },
+      {
+        "name": "After solver optimisation",
+        "wall_s": 69.5,
+        "timeouts": 22,
+        "witnesses": 1411,
+        "peak_mb": 68
+      },
+      {
+        "name": "1.0.0rc1",
+        "wall_s": 70.4,
+        "timeouts": 22,
+        "witnesses": 1417,
+        "peak_mb": 69
+      },
+      {
+        "name": "1.0.0rc2",
+        "wall_s": 37.6,
+        "timeouts": 10,
+        "witnesses": 1595,
+        "peak_mb": 216
+      }
+    ]
+  },
+  "repair": {
+    "label": "New benign alerts on events neither workflow saw: each host's held-out slice, and repairs moved to another host (A\u2192B). Under each group: repairs deployed, automatic vs reviewed.",
+    "groups": [
+      {
+        "name": "Win7 test*",
+        "legacy": 161,
+        "reviewed": 0,
+        "legacy_n": 26,
+        "reviewed_n": 1
+      },
+      {
+        "name": "Win10 test",
+        "legacy": 127,
+        "reviewed": 0,
+        "legacy_n": 59,
+        "reviewed_n": 6
+      },
+      {
+        "name": "Win11 test",
+        "legacy": 137,
+        "reviewed": 36,
+        "legacy_n": 53,
+        "reviewed_n": 9
+      },
+      {
+        "name": "Server test",
+        "legacy": 96,
+        "reviewed": 9,
+        "legacy_n": 51,
+        "reviewed_n": 5
+      },
+      {
+        "name": "Win10\u2192Win7",
+        "legacy": 306,
+        "reviewed": 5,
+        "legacy_n": 59,
+        "reviewed_n": 6
+      },
+      {
+        "name": "Win7\u2192Win10",
+        "legacy": 4862,
+        "reviewed": 1,
+        "legacy_n": 26,
+        "reviewed_n": 1
+      },
+      {
+        "name": "Win11\u2192Win10",
+        "legacy": 1851,
+        "reviewed": 15,
+        "legacy_n": 53,
+        "reviewed_n": 9
+      },
+      {
+        "name": "Server\u2192Win10",
+        "legacy": 2098,
+        "reviewed": 54,
+        "legacy_n": 51,
+        "reviewed_n": 5
+      }
+    ]
+  },
+  "certificates": {
+    "before_pct": 9.1,
+    "after_pct": 90.5,
+    "before": 289,
+    "after": 2865,
+    "rules": 3164,
+    "verify_p50_ms": 6,
+    "generate_p50_ms": 12,
+    "size_p50_b": 303
+  },
+  "backend": {
+    "label": "pySigma queries executed in real engines on 20,404\u201320,407 solver-generated boundary events (3,046\u20133,047 rules)",
+    "runs": [
+      {
+        "name": "SQLite, text columns",
+        "rules": 396,
+        "tested": 3047,
+        "cause": "integer values compared as numbers (393), ASCII-only case folding (3)"
+      },
+      {
+        "name": "SQLite, numeric affinity",
+        "rules": 8,
+        "tested": 3047,
+        "cause": "affinity rewrites numeric-looking text (4), ASCII-only case folding (4)"
+      },
+      {
+        "name": "OpenSearch, keyword",
+        "rules": 2935,
+        "tested": 3046,
+        "cause": "keyword fields are case-sensitive; Sigma values are not"
+      },
+      {
+        "name": "OpenSearch, keyword + lowercase",
+        "rules": 75,
+        "tested": 3046,
+        "cause": "regex anchoring and case (72), Unicode folding (2), CIDR on keyword (1)"
+      }
+    ]
+  },
+  "attack": {
+    "rules": 128,
+    "firing": 125,
+    "candidates": 70,
+    "proven": 69,
+    "lost": 0,
+    "events": 130
+  },
+  "detection": {
+    "label": "Do SigmaHQ Windows rules fire on public attack recordings, and do proven repairs keep firing?",
+    "datasets": [
+      {
+        "name": "EVTX-ATTACK-SAMPLES",
+        "recordings": 267,
+        "detected": 209,
+        "rules_fired": 368,
+        "alerts": 1446,
+        "repair_checks": 169,
+        "repair_missed": 0,
+        "events_rechecked": 350
+      },
+      {
+        "name": "OTRF Security-Datasets",
+        "recordings": 117,
+        "detected": 111,
+        "rules_fired": 267,
+        "alerts": 9908,
+        "repair_checks": 258,
+        "repair_missed": 0,
+        "events_rechecked": 3679
+      }
+    ]
+  },
+  "tools": {
+    "planted_defects": 4,
+    "pysigma_validators": 0,
+    "sigma_cli_check": 0,
+    "ruleproof": 4,
+    "corpus_seconds": {
+      "sigma check": 88.1,
+      "ruleproof (check + exclusions)": 70.4
+    }
+  }
+}

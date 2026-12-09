@@ -1,0 +1,582 @@
+{
+ "note": "E6 amendment A3, aggregates only (per-pair rows are kept in the private evidence repository)",
+ "summary": {
+  "code_version": "0edae67",
+  "totals": {
+   "pairs": 68,
+   "events": 260,
+   "replayed": 12945
+  },
+  "detection": {
+   "B0": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 8203,
+    "undecided": 0,
+    "recall": 0.6337,
+    "pairs_with_a_miss": 51
+   },
+   "B1": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 8424,
+    "undecided": 0,
+    "recall": 0.6508,
+    "pairs_with_a_miss": 50
+   },
+   "B2": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 10840,
+    "undecided": 0,
+    "recall": 0.8374,
+    "pairs_with_a_miss": 24
+   },
+   "B3": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 10503,
+    "undecided": 0,
+    "recall": 0.8114,
+    "pairs_with_a_miss": 25
+   },
+   "H": {
+    "pairs": 29,
+    "replayed": 3993,
+    "detected": 3993,
+    "undecided": 0,
+    "recall": 1.0,
+    "pairs_with_a_miss": 0
+   },
+   "B4@0.5": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 11415,
+    "undecided": 0,
+    "recall": 0.8818,
+    "pairs_with_a_miss": 22
+   },
+   "B4@zeroFP": {
+    "pairs": 68,
+    "replayed": 12945,
+    "detected": 11596,
+    "undecided": 0,
+    "recall": 0.8958,
+    "pairs_with_a_miss": 14
+   }
+  },
+  "detection_on_pairs_with_H": {
+   "B0": {
+    "replayed": 3993,
+    "detected": 1489,
+    "recall": 0.3729
+   },
+   "B1": {
+    "replayed": 3993,
+    "detected": 1565,
+    "recall": 0.3919
+   },
+   "B2": {
+    "replayed": 3993,
+    "detected": 3105,
+    "recall": 0.7776
+   },
+   "B3": {
+    "replayed": 3993,
+    "detected": 3027,
+    "recall": 0.7581
+   },
+   "H": {
+    "replayed": 3993,
+    "detected": 3993,
+    "recall": 1.0
+   },
+   "B4@0.5": {
+    "replayed": 3993,
+    "detected": 3602,
+    "recall": 0.9021
+   },
+   "B4@zeroFP": {
+    "replayed": 3993,
+    "detected": 3708,
+    "recall": 0.9286
+   }
+  },
+  "false_positives": {
+   "B0": {
+    "rules_or_pairs": 406,
+    "with_any_fp_validation": 2,
+    "with_any_fp_all": 3,
+    "with_any_fp_distinct": 3,
+    "fp_distinct_total": 11,
+    "fp_events_validation_total": 4,
+    "fp_events_all_total": 34
+   },
+   "B1": {
+    "rules_or_pairs": 406,
+    "with_any_fp_validation": 2,
+    "with_any_fp_all": 3,
+    "with_any_fp_distinct": 3,
+    "fp_distinct_total": 11,
+    "fp_events_validation_total": 4,
+    "fp_events_all_total": 34
+   },
+   "B2": {
+    "rules_or_pairs": 405,
+    "with_any_fp_validation": 3,
+    "with_any_fp_all": 4,
+    "with_any_fp_distinct": 4,
+    "fp_distinct_total": 16,
+    "fp_events_validation_total": 7,
+    "fp_events_all_total": 39
+   },
+   "B3": {
+    "rules_or_pairs": 767,
+    "with_any_fp_validation": 2,
+    "with_any_fp_all": 15,
+    "with_any_fp_distinct": 15,
+    "fp_distinct_total": 23,
+    "fp_events_validation_total": 4,
+    "fp_events_all_total": 322
+   },
+   "H": {
+    "rules_or_pairs": 274,
+    "with_any_fp_validation": 0,
+    "with_any_fp_all": 0,
+    "with_any_fp_distinct": 0,
+    "fp_distinct_total": 0,
+    "fp_events_validation_total": 0,
+    "fp_events_all_total": 0
+   },
+   "B4@0.5": {
+    "fp_events_validation": 0,
+    "threshold": 0.5,
+    "benign_validation": 351,
+    "fp_validation_forms_not_in_training": 0,
+    "validation_forms_not_in_training": 17,
+    "fp_events_all": 0,
+    "fp_distinct_all": 0,
+    "distinct_all": 102,
+    "note": "the classifier was trained on the training split, so 'all' includes its training data"
+   },
+   "B4@zeroFP": {
+    "fp_events_validation": 0,
+    "threshold": 0.40720718402063566,
+    "benign_validation": 351,
+    "fp_validation_forms_not_in_training": 0,
+    "validation_forms_not_in_training": 17,
+    "fp_events_all": 0,
+    "fp_distinct_all": 0,
+    "distinct_all": 102,
+    "note": "the classifier was trained on the training split, so 'all' includes its training data"
+   }
+  },
+  "benign_events": {
+   "validation_raw_events": 16,
+   "all": 701,
+   "distinct_all": 102,
+   "validation_split_lines": 351
+  },
+  "amides_evasions_cmdline": {
+   "B4@0.5": 5,
+   "B4@zeroFP": 5,
+   "events": 5
+  },
+  "samples": 40,
+  "seed": 7,
+  "normalisers": {
+   "N1": {
+    "name": "N1-generic",
+    "deleted": 2,
+    "nontrivial_classes": 2132,
+    "dropped_multichar_mappings": 1266
+   },
+   "N2": {
+    "addinutil": {
+     "name": "N2-addinutil",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "powershell": {
+     "name": "N2-powershell",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "cscript": {
+     "name": "N2-cscript",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "reg": {
+     "name": "N2-reg",
+     "deleted": 2310,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "regsvr32": {
+     "name": "N2-regsvr32",
+     "deleted": 2602,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "wmic": {
+     "name": "N2-wmic",
+     "deleted": 0,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "aspnet_compiler": {
+     "name": "N2-aspnet_compiler",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "at": {
+     "name": "N2-at",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "auditpol": {
+     "name": "N2-auditpol",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "wscript": {
+     "name": "N2-wscript",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "bitsadmin": {
+     "name": "N2-bitsadmin",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "schtasks": {
+     "name": "N2-schtasks",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "bcdedit": {
+     "name": "N2-bcdedit",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "certutil": {
+     "name": "N2-certutil",
+     "deleted": 1754,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "certreq": {
+     "name": "N2-certreq",
+     "deleted": 2506,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "cipher": {
+     "name": "N2-cipher",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "cmdkey": {
+     "name": "N2-cmdkey",
+     "deleted": 61,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "csc": {
+     "name": "N2-csc",
+     "deleted": 0,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "curl": {
+     "name": "N2-curl",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "net": {
+     "name": "N2-net",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "nltest": {
+     "name": "N2-nltest",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "dism": {
+     "name": "N2-dism",
+     "deleted": 2470,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "driverquery": {
+     "name": "N2-driverquery",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "procdump": {
+     "name": "N2-procdump",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "expand": {
+     "name": "N2-expand",
+     "deleted": 63231,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "findstr": {
+     "name": "N2-findstr",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "fltmc": {
+     "name": "N2-fltmc",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "forfiles": {
+     "name": "N2-forfiles",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "fsutil": {
+     "name": "N2-fsutil",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "ftp": {
+     "name": "N2-ftp",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "msbuild": {
+     "name": "N2-msbuild",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "msiexec": {
+     "name": "N2-msiexec",
+     "deleted": 0,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "xcopy": {
+     "name": "N2-xcopy",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "icacls": {
+     "name": "N2-icacls",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "query": {
+     "name": "N2-query",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "whoami": {
+     "name": "N2-whoami",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "jsc": {
+     "name": "N2-jsc",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "extrac32": {
+     "name": "N2-extrac32",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "pnputil": {
+     "name": "N2-pnputil",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "arp": {
+     "name": "N2-arp",
+     "deleted": 8,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "netstat": {
+     "name": "N2-netstat",
+     "deleted": 5,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "nslookup": {
+     "name": "N2-nslookup",
+     "deleted": 62269,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "route": {
+     "name": "N2-route",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "ping": {
+     "name": "N2-ping",
+     "deleted": 1819,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "tasklist": {
+     "name": "N2-tasklist",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "netsh": {
+     "name": "N2-netsh",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "cmstp": {
+     "name": "N2-cmstp",
+     "deleted": 0,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "sc": {
+     "name": "N2-sc",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "adfind": {
+     "name": "N2-adfind",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "regedit": {
+     "name": "N2-regedit",
+     "deleted": 21,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "wevtutil": {
+     "name": "N2-wevtutil",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "w32tm": {
+     "name": "N2-w32tm",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "psexec": {
+     "name": "N2-psexec",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "rpcping": {
+     "name": "N2-rpcping",
+     "deleted": 62018,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "taskkill": {
+     "name": "N2-taskkill",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "secedit": {
+     "name": "N2-secedit",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "robocopy": {
+     "name": "N2-robocopy",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "takeown": {
+     "name": "N2-takeown",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "tar": {
+     "name": "N2-tar",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "vaultcmd": {
+     "name": "N2-vaultcmd",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    },
+    "ipconfig": {
+     "name": "N2-ipconfig",
+     "deleted": 2421,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "nbtstat": {
+     "name": "N2-nbtstat",
+     "deleted": 1,
+     "nontrivial_classes": 1,
+     "dropped_multichar_mappings": 0
+    },
+    "where": {
+     "name": "N2-where",
+     "deleted": 1,
+     "nontrivial_classes": 1165,
+     "dropped_multichar_mappings": 103
+    },
+    "winget": {
+     "name": "N2-winget",
+     "deleted": 1,
+     "nontrivial_classes": 1164,
+     "dropped_multichar_mappings": 103
+    }
+   }
+  }
+ }
+}

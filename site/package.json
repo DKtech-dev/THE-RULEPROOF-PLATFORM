@@ -1,0 +1,9 @@
+{
+  "name": "ruleproof-site",
+  "private": true,
+  "description": "Build-time dependency of the RuleProof website: the pinned Pyodide distribution that is vendored into the site.",
+  "license": "MIT",
+  "dependencies": {
+    "pyodide": "0.27.7"
+  }
+}

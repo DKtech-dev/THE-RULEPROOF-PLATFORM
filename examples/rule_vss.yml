@@ -1,0 +1,16 @@
+title: Example - suspicious vss_ps.dll load (trimmed from a SigmaHQ rule for illustration)
+id: 00000000-0000-4000-8000-000000000001
+status: test
+logsource: {product: windows, category: image_load}
+detection:
+    selection:
+        ImageLoaded|endswith: '\vss_ps.dll'
+    filter_main_legit:
+        Image|startswith: 'C:\Windows\'
+        Image|endswith: ['\svchost.exe', '\msiexec.exe', '\vssvc.exe']
+    filter_optional_programfiles:
+        Image|startswith: ['C:\Program Files\', 'C:\Program Files (x86)\']
+    filter_main_null:
+        Image: null
+    condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*
+level: high

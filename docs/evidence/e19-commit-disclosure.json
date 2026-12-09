@@ -1,0 +1,131 @@
+{
+ "experiment": "E19 commit-message disclosure of detection loss in SigmaHQ history",
+ "inputs": {
+  "history": "e18-history.jsonl",
+  "sigma_head": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df"
+ },
+ "ruleproof_version": "1.0.0rc3",
+ "unit": "rule edit (one file in one commit); a commit touching several rules counts once per rule",
+ "patterns": {
+  "discloses": "\\bfps?\\b|false[ -]?positiv|\\bfilter|\\bexclu|\\bwhitelist|\\ballow ?list|\\btighten|\\bnarrow|\\breduc|\\bnoise|\\bnoisy|too broad|\\brestrict|\\bremov|\\bdrop",
+  "cosmetic": "\\btypos?\\b|\\bformat(?:s|ting|ted)?\\b|\\brefactor|\\bclean ?up|\\bstyle\\b|\\blint|\\bindent|\\bwhitespace|\\bcosmetic|\\brenam|\\btitles?\\b|\\bdescriptions?\\b|\\breferences?\\b|\\btags?\\b|\\bmetadata\\b|\\bdates?\\b|\\bauthors?\\b|\\bspelling|\\bgrammar",
+  "ignored_trailers": "^[A-Za-z][A-Za-z-]*-by:.*$"
+ },
+ "counts": {
+  "broadened": {
+   "discloses": 357,
+   "cosmetic": 231,
+   "generic": 1987,
+   "missing": 0
+  },
+  "equivalent": {
+   "discloses": 245,
+   "cosmetic": 231,
+   "generic": 1299,
+   "missing": 0
+  },
+  "lost": {
+   "discloses": 1685,
+   "cosmetic": 316,
+   "generic": 1852,
+   "missing": 0
+  }
+ },
+ "counts_subject_line_only": {
+  "broadened": {
+   "discloses": 170,
+   "cosmetic": 183,
+   "generic": 2222
+  },
+  "equivalent": {
+   "discloses": 150,
+   "cosmetic": 246,
+   "generic": 1379
+  },
+  "lost": {
+   "discloses": 1325,
+   "cosmetic": 287,
+   "generic": 2241
+  }
+ },
+ "cosmetic_subject_losses": 275,
+ "examples": [
+  {
+   "commit": "ec2c559365013f02c19f098eb770ec2b61823c23",
+   "path": "rules-emerging-threats/2021/Malware/Small-Sieve/proxy_malware_small_sieve_telegram_communication.yml",
+   "message": "fix: typo in field name",
+   "verdict": "CHANGED",
+   "event": {
+    "cs-uri-query": "chat_id=2090761833text=com/",
+    "cs-host": "api.telegram.org",
+    "cs-method": "get"
+   }
+  },
+  {
+   "commit": "40df0d4890b71a31590d915555e2bd126da80995",
+   "path": "rules-emerging-threats/2023/Malware/SNAKE/proc_creation_win_malware_snake_service_execution.yml",
+   "message": "fix: typo in field",
+   "verdict": "CHANGED",
+   "event": {
+    "Image": "\\werfault.exe",
+    "ImagePath": "c:\\windows\\winsxs\\",
+    "ParentImage": "\\services.exe"
+   }
+  },
+  {
+   "commit": "9341930635245dfbdc628f074fcba6441f401dcb",
+   "path": "rules-emerging-threats/2024/TA/Forest-Blizzard/proc_creation_win_apt_forest_blizzard_activity.yml",
+   "message": "Merge PR #4851 from @frack113 - Fix typo in modifier usage",
+   "verdict": "NARROWED",
+   "event": {
+    "CommandLine": ".save"
+   }
+  },
+  {
+   "commit": "24f322813826f0a376880aa8a0d581366fb30a1d",
+   "path": "rules-threat-hunting/windows/process_creation/proc_creation_win_susp_event_log_query.yml",
+   "message": "Merge PR #4691 from @qasimqlf - Fix typo in wmic process name",
+   "verdict": "CHANGED",
+   "event": {
+    "CommandLine": " ntevent",
+    "Image": "\\wevtutil.exe"
+   }
+  },
+  {
+   "commit": "5938569d3e78586d7615051007018b932c3f61f5",
+   "path": "rules-unsupported/driver_load_invoke_obfuscation_via_rundll_services.yml",
+   "message": "Refactor regex",
+   "verdict": "CHANGED",
+   "event": {
+    "ImagePath": "rundll32shell32.dllshellexec_rundllpowershell\""
+   }
+  },
+  {
+   "commit": "f0253eb67dee09ca38ef809e51eaeb0ffecd96e2",
+   "path": "rules-unsupported/driver_load_invoke_obfuscation_via_use_clip_services.yml",
+   "message": "some fixes and refactoring",
+   "verdict": "CHANGED",
+   "event": {
+    "ImagePath": "echoclip&&invoke"
+   }
+  },
+  {
+   "commit": "4c2a3c3036caa65d8749ce5e3ca6296d3bcf2ff2",
+   "path": "rules/application/antivirus/av_exploiting.yml",
+   "message": "CobaltStrike typo",
+   "verdict": "NARROWED",
+   "event": {
+    "Signature": "cobaltsrike"
+   }
+  },
+  {
+   "commit": "2b8b5f62f4c504e03410b708092dafab5107cff8",
+   "path": "rules/category/antivirus/av_webshell.yml",
+   "message": "refactor: AV signature rules updated",
+   "verdict": "NARROWED",
+   "event": {
+    "Signature": "aspaagent"
+   }
+  }
+ ]
+}

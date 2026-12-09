@@ -1,0 +1,10 @@
+# Review policy. Command-line flags take precedence over these values.
+review:
+  semantic_profile: scalar-v1      # or indexed-values-v1 for multi-valued backends
+  on_findings: fail                # lost detections, dead additions, new catalogued evasions
+  on_unknown: fail                 # undetermined analysis fails the check (exit 3)
+  exclusions: true                 # exclusion-regression analysis of changed rules
+  pathspec: [rules]
+  rule_seconds: 60
+  memory_mib: 512
+  max_changes: 200

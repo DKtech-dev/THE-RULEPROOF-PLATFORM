@@ -1,0 +1,45 @@
+name: Wrong answer
+description: A verdict, witness or certificate that a real event contradicts
+labels: ["soundness"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A wrong proof is the most serious class of bug in RuleProof. If the input is sensitive,
+        report it privately through the Security tab instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `ruleproof --version`
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line, including the semantic profile if not the default
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rule file(s)
+      description: The smallest rule or pair of rules that shows the problem
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: event
+    attributes:
+      label: Contradicting event
+      description: A flat JSON event, and what RuleProof said about it versus what should hold
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: RuleProof output
+      render: text

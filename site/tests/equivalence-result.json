@@ -1,0 +1,16 @@
+{
+ "runtime": "pyodide 0.27.7, python 3.12.7 unicode 15.0.0",
+ "budget_seconds": 5.0,
+ "pairs": 9979,
+ "same_verdict": 9952,
+ "outcomes": {
+  "same verdict": 9952,
+  "one side undetermined (time budget)": 27
+ },
+ "browser_witnesses_replayed_natively": {
+  "valid": 8139
+ },
+ "contradictions": 0,
+ "contradiction_items": [],
+ "browser_seconds": 1544.3
+}

@@ -1,0 +1,102 @@
+{
+  "description": "Expected CommandLineToArgvW / CRT-2008+ argv splits for the argv_echo test command lines, computed by the reference implementation in expected_splits.py.",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw",
+    "https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments"
+  ],
+  "note": "argv_echo.exe prints argv_w (CommandLineToArgvW) and argv_crt (CRT wmain). Both should equal expected_argv[1:] for these cases; argv[0] handling can differ for exotic program-name quoting, which these cases avoid.",
+  "cases": [
+    {
+      "commandline": "argv_echo.exe whoami /user /fo list",
+      "expected_argv": [
+        "argv_echo.exe",
+        "whoami",
+        "/user",
+        "/fo",
+        "list"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe who\"am\"i /u\"se\"r",
+      "expected_argv": [
+        "argv_echo.exe",
+        "whoami",
+        "/user"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe /fo \"list\"",
+      "expected_argv": [
+        "argv_echo.exe",
+        "/fo",
+        "list"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe \"c:\\windows\\temp\\a.txt\"",
+      "expected_argv": [
+        "argv_echo.exe",
+        "c:\\windows\\temp\\a.txt"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe c:\\\\windows\\\\temp\\\\a.txt",
+      "expected_argv": [
+        "argv_echo.exe",
+        "c:\\\\windows\\\\temp\\\\a.txt"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe \"c:\\temp\\\\\" x",
+      "expected_argv": [
+        "argv_echo.exe",
+        "c:\\temp\\",
+        "x"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe \"\" a",
+      "expected_argv": [
+        "argv_echo.exe",
+        "",
+        "a"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe \"a\"\"b\" c",
+      "expected_argv": [
+        "argv_echo.exe",
+        "a\"b",
+        "c"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe a\\\\\\\"b c",
+      "expected_argv": [
+        "argv_echo.exe",
+        "a\\\"b",
+        "c"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe ping -n 1 127.0.0.1",
+      "expected_argv": [
+        "argv_echo.exe",
+        "ping",
+        "-n",
+        "1",
+        "127.0.0.1"
+      ]
+    },
+    {
+      "commandline": "argv_echo.exe fi\"nd\"str /L RULE\"PROOF\" file.txt",
+      "expected_argv": [
+        "argv_echo.exe",
+        "findstr",
+        "/L",
+        "RULEPROOF",
+        "file.txt"
+      ]
+    }
+  ]
+}

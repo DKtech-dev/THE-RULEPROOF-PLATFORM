@@ -1,0 +1,1376 @@
+{
+  "n_per_scenario": 20,
+  "seed_salt": "0",
+  "prng": "mulberry32(seed=fnv1a32(\"salt|tool|scenario|index\"))",
+  "tools": 41,
+  "total_variants": 4320,
+  "per_tool": {
+    "powershell": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "ReorderArgs",
+        "Regex",
+        "Sed",
+        "Shorthands",
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "ReorderArgs": {
+          "n": 20,
+          "changed": 0
+        },
+        "Regex": {
+          "n": 20,
+          "changed": 0
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 0
+        },
+        "Shorthands": {
+          "n": 20,
+          "changed": 19
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 180
+    },
+    "reg": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "Sed",
+        "FilePathTransformer",
+        "RandomCase",
+        "OptionCharSubstitution",
+        "CharacterInsertion",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 8
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        }
+      },
+      "total": 140
+    },
+    "schtasks": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "UrlTransformer",
+        "RandomCase",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 100
+    },
+    "cscript": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "Regex",
+        "Sed",
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "Regex": {
+          "n": 20,
+          "changed": 0
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 8
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 13
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 120
+    },
+    "net": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "Sed",
+        "Shorthands",
+        "RandomCase",
+        "FilePathTransformer",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 14
+        },
+        "Shorthands": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        }
+      },
+      "total": 120
+    },
+    "certutil": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "Sed",
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "CharacterInsertion",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 17
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 10
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 140
+    },
+    "curl": {
+      "os_tested": "Windows 11 (25H2)",
+      "modifiers": [
+        "RandomCase",
+        "UrlTransformer",
+        "FilePathTransformer",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 19
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 100
+    },
+    "bitsadmin": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase",
+        "UrlTransformer"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 17
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 100
+    },
+    "wmic": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "RandomCase",
+        "Sed",
+        "FilePathTransformer"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 100
+    },
+    "netsh": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "Shorthands",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "Shorthands": {
+          "n": 20,
+          "changed": 11
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "sc": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 14
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 60
+    },
+    "findstr": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase",
+        "Sed"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 8
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 8
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 15
+        }
+      },
+      "total": 120
+    },
+    "nltest": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase",
+        "Sed"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 10
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 13
+        }
+      },
+      "total": 100
+    },
+    "forfiles": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 16
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        }
+      },
+      "total": 100
+    },
+    "whoami": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 16
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "query": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "regedit": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "CharacterInsertion",
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 9
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 16
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 7
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 9
+        }
+      },
+      "total": 120
+    },
+    "bcdedit": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "RandomCase",
+        "UrlTransformer",
+        "FilePathTransformer",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 8
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 17
+        }
+      },
+      "total": 120
+    },
+    "fltmc": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        }
+      },
+      "total": 60
+    },
+    "fsutil": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "netstat": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "CharacterInsertion",
+        "OptionCharSubstitution",
+        "Regex",
+        "Sed",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 10
+        },
+        "Regex": {
+          "n": 20,
+          "changed": 8
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 19
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 13
+        }
+      },
+      "total": 140
+    },
+    "ping": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "UrlTransformer",
+        "Regex",
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "CharacterInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 18
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 8
+        },
+        "Regex": {
+          "n": 20,
+          "changed": 1
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 11
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 16
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 140
+    },
+    "wevtutil": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 0
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "certreq": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "Sed",
+        "UrlTransformer",
+        "FilePathTransformer",
+        "RandomCase",
+        "CharacterInsertion",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 18
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 12
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 0
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 0
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 13
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 160
+    },
+    "cipher": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 18
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "cmdkey": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "Shorthands",
+        "CharacterInsertion",
+        "OptionCharSubstitution"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Shorthands": {
+          "n": 20,
+          "changed": 10
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 13
+        }
+      },
+      "total": 100
+    },
+    "dism": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase",
+        "FilePathTransformer",
+        "CharacterInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 10
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 17
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 14
+        }
+      },
+      "total": 120
+    },
+    "driverquery": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 9
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 17
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "nslookup": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "Shorthands",
+        "RandomCase",
+        "CharacterInsertion",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "Shorthands": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 16
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 120
+    },
+    "tasklist": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 16
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 16
+        }
+      },
+      "total": 80
+    },
+    "taskkill": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 11
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "auditpol": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 12
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 100
+    },
+    "expand": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "OptionCharSubstitution",
+        "Sed",
+        "FilePathTransformer",
+        "CharacterInsertion",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 11
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 12
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 17
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 10
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 140
+    },
+    "xcopy": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 18
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 20
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "icacls": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 16
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 19
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 80
+    },
+    "extrac32": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "OptionCharSubstitution",
+        "RandomCase",
+        "Sed",
+        "FilePathTransformer",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 12
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 13
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 15
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 4
+        }
+      },
+      "total": 120
+    },
+    "pnputil": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "OptionCharSubstitution",
+        "QuoteInsertion",
+        "RandomCase"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 10
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 100
+    },
+    "arp": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "UrlTransformer",
+        "CharacterInsertion",
+        "OptionCharSubstitution",
+        "RandomCase",
+        "Regex",
+        "Sed",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "UrlTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "CharacterInsertion": {
+          "n": 20,
+          "changed": 0
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 14
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 18
+        },
+        "Regex": {
+          "n": 20,
+          "changed": 10
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 8
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 3
+        }
+      },
+      "total": 160
+    },
+    "route": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "QuoteInsertion",
+        "RandomCase",
+        "OptionCharSubstitution",
+        "Sed"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 17
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 19
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 0
+        },
+        "Sed": {
+          "n": 20,
+          "changed": 20
+        }
+      },
+      "total": 100
+    },
+    "w32tm": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "RandomCase",
+        "OptionCharSubstitution",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 19
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 14
+        },
+        "OptionCharSubstitution": {
+          "n": 20,
+          "changed": 11
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 11
+        }
+      },
+      "total": 80
+    },
+    "secedit": {
+      "os_tested": "Windows 11 (23H2)",
+      "modifiers": [
+        "FilePathTransformer",
+        "RandomCase",
+        "QuoteInsertion"
+      ],
+      "per_scenario": {
+        "all": {
+          "n": 20,
+          "changed": 18
+        },
+        "FilePathTransformer": {
+          "n": 20,
+          "changed": 0
+        },
+        "RandomCase": {
+          "n": 20,
+          "changed": 20
+        },
+        "QuoteInsertion": {
+          "n": 20,
+          "changed": 0
+        }
+      },
+      "total": 80
+    }
+  }
+}

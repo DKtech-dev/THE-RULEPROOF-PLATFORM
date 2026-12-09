@@ -1,0 +1,157 @@
+# RuleProof threat profile: Windows endpoint attacker (default).
+# Values use Sigma wildcard syntax and are matched case-insensitively. A field may also be absent.
+#
+# `levels` is a CATALOGUE of realistic values used to build witnessed evasions. LOLBIN_PATHS
+# and USER_WRITABLE are curated and deliberately incomplete: standard users can also run any
+# installed binary (C:\Program Files, per-user installs under AppData), write to world-writable
+# system subdirectories (for example C:\Windows\System32\spool\drivers\color), and use other
+# drive letters. A catalogue refutation therefore proves nothing.
+#
+# `bounds` is a CAPABILITY BOUND used for refutation. It over-approximates the events whose
+# malicious content a level's attacker controls, under these stated assumptions:
+#   B1 The attacker's own processes carry the attacker's identity (User, SourceUser), which
+#      below PRIV is never one of the exact well-known privileged principals listed here.
+#      Parent and target identities are not bounded: an unprivileged task can have a SYSTEM parent.
+#   B2 Below PRIV the attacker's processes run below High integrity.
+#   B3 The sensor always emits the fields listed under `emits` (Sysmon schema).
+#   B4 Signature and hash fields have no event model (`integrity: locked` leaves them undetermined).
+# Paths, command lines and module names are unbounded at every level.
+name: windows-default
+assumptions:
+  - "B1. Modelled lower-privilege principals describe the actor's own processes."
+  - "B2. Below PRIV, the model excludes high integrity."
+  - "B3. Applicable sensor categories emit every listed field."
+  - "B4. Integrity locks lack a concrete model for relevant hashes or signatures."
+applies_to: {product: [windows]}
+fields:
+  exec:      [Image, ParentImage, SourceImage]
+  module:    [ImageLoaded]
+  write:     [TargetFilename]
+  identity:  [User, SubjectUserName, ParentUser, SourceUser, TargetUser]
+  integrity_level: [IntegrityLevel]
+  self_identity: [User, SourceUser]
+  integrity: [Hashes, Hash, Imphash, Signature, Signed, SignatureStatus, md5, sha1, sha256]
+sets:
+  LOLBIN_PATHS:
+    - 'C:\Windows\System32\cmd.exe'
+    - 'C:\Windows\SysWOW64\cmd.exe'
+    - 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+    - 'C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
+    - 'C:\Program Files\PowerShell\7\pwsh.exe'
+    - 'C:\Windows\System32\wscript.exe'
+    - 'C:\Windows\System32\cscript.exe'
+    - 'C:\Windows\System32\mshta.exe'
+    - 'C:\Windows\SysWOW64\mshta.exe'
+    - 'C:\Windows\System32\rundll32.exe'
+    - 'C:\Windows\SysWOW64\rundll32.exe'
+    - 'C:\Windows\System32\regsvr32.exe'
+    - 'C:\Windows\SysWOW64\regsvr32.exe'
+    - 'C:\Windows\System32\certutil.exe'
+    - 'C:\Windows\System32\bitsadmin.exe'
+    - 'C:\Windows\System32\wbem\WMIC.exe'
+    - 'C:\Windows\System32\cmstp.exe'
+    - 'C:\Windows\System32\forfiles.exe'
+    - 'C:\Windows\System32\pcalua.exe'
+    - 'C:\Windows\System32\conhost.exe'
+    - 'C:\Windows\System32\msiexec.exe'
+    - 'C:\Windows\System32\schtasks.exe'
+    - 'C:\Windows\System32\reg.exe'
+    - 'C:\Windows\System32\curl.exe'
+    - 'C:\Windows\System32\tar.exe'
+    - 'C:\Windows\System32\explorer.exe'
+    - 'C:\Windows\explorer.exe'
+    - 'C:\Windows\System32\svchost.exe'
+    - 'C:\Windows\System32\dllhost.exe'
+    - 'C:\Windows\System32\wsl.exe'
+    # .NET tools listed per real framework folder: a wildcard here would let the solver invent
+    # impossible paths (e.g. 'Framework:\Program Files\...'); found in a manual witness review.
+    - 'C:\Windows\Microsoft.NET\Framework\v2.0.50727\MSBuild.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v2.0.50727\MSBuild.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v2.0.50727\InstallUtil.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\InstallUtil.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v2.0.50727\InstallUtil.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\InstallUtil.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v2.0.50727\RegAsm.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegAsm.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v2.0.50727\RegAsm.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v2.0.50727\RegSvcs.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegSvcs.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v2.0.50727\RegSvcs.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\RegSvcs.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v2.0.50727\csc.exe'
+    - 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v2.0.50727\csc.exe'
+    - 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+  SYSTEM_DLL_DIRS:
+    - 'C:\Windows\\*'
+  USER_WRITABLE:
+    - 'C:\Users\\*'
+    - 'C:\ProgramData\\*'
+    - 'C:\Windows\Temp\\*'
+    - 'C:\Windows\Tasks\\*'
+    - 'C:\Temp\\*'
+    - 'C:\Perflogs\\*'
+    - 'D:\\*'
+    - '\\\\*'
+  PRIVILEGED_IDENTITIES:
+    - '*SYSTEM*'
+    - '*AUTHORI*'
+    - '*AUTORI*'
+    - '*LOCAL SERVICE*'
+    - '*LOKALER DIENST*'
+    - '*NETWORK SERVICE*'
+    - '*NETZWERKDIENST*'
+    - '*TrustedInstaller*'
+  HIGH_INTEGRITY: ['System', 'High']
+  # Exact names only: excluding fewer values keeps the bound an over-approximation.
+  PRIVILEGED_PRINCIPALS:
+    - 'NT AUTHORITY\SYSTEM'
+    - 'NT AUTHORITY\LOCAL SERVICE'
+    - 'NT AUTHORITY\NETWORK SERVICE'
+    - 'NT SERVICE\TrustedInstaller'
+    - 'NT-AUTORITÄT\SYSTEM'
+    - 'NT-AUTORITÄT\LOKALER DIENST'
+    - 'NT-AUTORITÄT\NETZWERKDIENST'
+    - 'AUTORITE NT\Système'
+    - 'AUTORITE NT\SERVICE LOCAL'
+    - 'AUTORITE NT\SERVICE RÉSEAU'
+# Fields each Sysmon event type always carries (Sysmon schema). Measured on the bundled benign
+# Windows 11 baseline (1,725,047 events): none of these was ever absent or empty.
+# Identity (User) is NOT listed: it was empty on 37 of 1,483 network events.
+emits:
+  process_creation:     [Image, ParentImage, CommandLine]
+  process_termination:  [Image]
+  image_load:           [Image, ImageLoaded]
+  file_event:           [Image, TargetFilename]
+  file_change:          [Image, TargetFilename]
+  file_delete:          [Image, TargetFilename]
+  file_delete_detected: [Image, TargetFilename]
+  create_stream_hash:   [Image, TargetFilename]
+  registry_add:         [Image, TargetObject]
+  registry_delete:      [Image, TargetObject]
+  registry_set:         [Image, TargetObject]
+  registry_rename:      [Image, TargetObject]
+  registry_event:       [Image, TargetObject]
+  network_connection:   [Image]
+  dns_query:            [Image]
+  pipe_created:         [Image, PipeName]
+  raw_access_thread:    [Image]
+  process_access:       [SourceImage, TargetImage]
+  create_remote_thread: [SourceImage, TargetImage]
+  driver_load:          [ImageLoaded]
+# `present: true` -- below FORGE the attacker cannot make the sensor omit an emitted field.
+levels:
+  FREE:      {present: true, exec: [LOLBIN_PATHS], module: [SYSTEM_DLL_DIRS], write: [USER_WRITABLE],
+              identity_not: [PRIVILEGED_IDENTITIES], integrity_level_not: [HIGH_INTEGRITY], integrity: locked}
+  UNPRIV:    {present: true, exec: [LOLBIN_PATHS, USER_WRITABLE], module: [SYSTEM_DLL_DIRS, USER_WRITABLE], write: [USER_WRITABLE],
+              identity_not: [PRIVILEGED_IDENTITIES], integrity_level_not: [HIGH_INTEGRITY], integrity: locked}
+  PRIV:      {present: true, integrity: locked}
+  FORGE:     {}
+bounds:
+  FREE:   {present: true, self_identity_not: [PRIVILEGED_PRINCIPALS], integrity_level_not: [HIGH_INTEGRITY], integrity: locked}
+  UNPRIV: {present: true, self_identity_not: [PRIVILEGED_PRINCIPALS], integrity_level_not: [HIGH_INTEGRITY], integrity: locked}
+  PRIV:   {present: true, integrity: locked}
+  FORGE:  {}

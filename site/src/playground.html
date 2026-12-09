@@ -1,0 +1,49 @@
+---
+title: RuleProof playground
+description: Compare two versions of a Sigma rule, or check one rule, with the real RuleProof engine running locally in your browser.
+path: playground.html
+nav: playground
+scripts: assets/relation.js, assets/playground.js
+---
+<section class="section">
+<div class="wrap workbench">
+  <div class="wb-head">
+    <div>
+      <h1>Compare two versions of a rule</h1>
+      <p>The release wheel of RuleProof {{version}} runs here, in your browser, on CPython compiled to WebAssembly. Your rules stay on this machine.</p>
+    </div>
+    <p class="engine" id="engine" role="status"><svg viewBox="0 0 16 16" aria-hidden="true" id="engine-icon"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="26 12"/></svg><span id="engine-state">Engine not loaded yet</span></p>
+  </div>
+
+  <div class="wb-tools">
+    <div class="segmented" role="radiogroup" aria-label="Analysis">
+      <input type="radio" name="mode" id="mode-diff" value="diff" checked><label for="mode-diff">Compare two versions</label>
+      <input type="radio" name="mode" id="mode-check" value="check"><label for="mode-check">Check one rule</label>
+    </div>
+    <label class="select-label" for="example">Start from an example <select id="example"></select></label>
+  </div>
+
+  <div class="wb-editors" id="editors">
+    <div class="wb-editor">
+      <div class="wb-editor-bar"><label for="rule-a" id="label-a">Old version</label><span class="count" id="count-a"></span></div>
+      <div class="code-area"><pre class="gutter" id="gutter-a" aria-hidden="true"></pre><textarea id="rule-a" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="limits"></textarea></div>
+    </div>
+    <div class="wb-editor" id="editor-b">
+      <div class="wb-editor-bar"><label for="rule-b">New version</label><span class="count" id="count-b"></span></div>
+      <div class="code-area"><pre class="gutter" id="gutter-b" aria-hidden="true"></pre><textarea id="rule-b" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="limits"></textarea></div>
+    </div>
+  </div>
+
+  <div class="wb-run">
+    <button class="btn btn--primary" type="button" id="run">Compare versions</button>
+    <span class="kbd-hint">or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in an editor</span>
+    <span class="wb-status" id="status" aria-live="polite"></span>
+  </div>
+
+  <div id="result" aria-live="polite">
+    <div class="empty"><strong>The result appears here.</strong><span>Pick an example or paste your own rules, then compare them.</span></div>
+  </div>
+
+  <p class="wb-limits" id="limits">Each rule may be up to 64 KiB. The engine has the same 5-second budget as the native confirmatory runs and reports undetermined when it runs out; if an analysis is still running after 12 seconds, the page stops the engine and starts a fresh one. Results follow RuleProof’s <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/semantics.md">reference semantics</a> (flat events, one value per field), not a particular SIEM. On {{e_pairs}} SigmaHQ history edits this browser build gave the native verdict on {{e_same}}, left the rest undetermined on one side within the budget, and contradicted it on {{e_contradictions}} (<a href="evidence.html#browser">details</a>).</p>
+</div>
+</section>

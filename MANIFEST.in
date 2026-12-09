@@ -1,0 +1,10 @@
+# The source distribution carries everything needed to run the test suite and reproduce results.
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE README.md CITATION.cff .pre-commit-hooks.yaml
+graft docs
+graft examples
+graft experiments
+graft integrations
+graft scripts
+graft tests
+graft .github
+global-exclude __pycache__ *.py[cod]

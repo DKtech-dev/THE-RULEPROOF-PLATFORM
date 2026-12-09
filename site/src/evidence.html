@@ -1,0 +1,129 @@
+---
+title: RuleProof evidence
+description: The confirmatory validation of RuleProof 1.0.0rc3: SigmaHQ history, independent cross-checks, proxy error, a held-out benchmark and the browser engine, with every number traced to its source.
+path: evidence.html
+nav: evidence
+scripts: assets/evidence.js, assets/toc.js
+---
+<section class="section">
+<div class="wrap">
+  <header class="page-head">
+    <h1>The evidence, number by number</h1>
+    <p>One frozen commit of RuleProof (<code>ff6de2e</code>), SigmaHQ at <code>ddf1d4f8</code>, and a <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmark-protocol.md#100rc3-confirmatory-protocol">protocol written before the runs</a>. Every chart reads the file that also generates the <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/validation-confirmatory.md">validation report</a>.</p>
+  </header>
+
+  <div class="report">
+    <nav class="toc" aria-label="On this page">
+      <a href="#history">SigmaHQ history</a>
+      <a href="#messages">Commit messages</a>
+      <a href="#checks">Cross-checks</a>
+      <a href="#proxies">Cheaper signals</a>
+      <a href="#holdout">Unseen benchmark</a>
+      <a href="#browser">Browser engine</a>
+      <a href="#cost">Optimisations</a>
+      <a href="#limits">Limits</a>
+      <a href="#reproduce">Reproduce</a>
+    </nav>
+
+    <div>
+      <section class="report-section" id="history" aria-labelledby="h-history">
+        <header>
+          <h2 id="h-history">{{h_detection_edits}} edits that changed detection</h2>
+          <p>Every rule-file revision in SigmaHQ’s history, compared with the version before it. RuleProof decided {{h_decided_pct}}; each decided direction carries a replayed event or a refutation.</p>
+        </header>
+        <div class="chart" data-chart="verdicts"></div>
+        <div class="chart" data-chart="undetermined"></div>
+        <div class="chart" data-chart="coverage"></div>
+        <p class="source">From <code>history.verdicts</code>, <code>history.undetermined_by_class</code> and <code>history.coverage_definitions</code></p>
+      </section>
+
+      <section class="report-section" id="messages" aria-labelledby="h-messages">
+        <header>
+          <h2 id="h-messages">{{e19_silent_pct}} of detection losses name no reduction</h2>
+          <p>Of the {{e19_lost}} same-log-source edits that provably removed detections, {{e19_silent}} have a commit message with no word for a reduction, against {{e19_base}} of edits that changed nothing. Each has a lost event a separate matcher replays.</p>
+        </header>
+        {{disclosure_chart}}
+        <p class="note">Messages are classified with two published keyword patterns, without git trailers, not by intent; edits that changed nothing are the base rate. For more than half of the edits that removed detections, the message alone gives a reviewer no sign of it.</p>
+        <p class="source">From experiment E19, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/evidence/e19-commit-disclosure.json">e19-commit-disclosure.json</a>, <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmarks.md#commit-messages-and-detection-loss-e19">method and limits</a></p>
+      </section>
+
+      <section class="report-section" id="checks" aria-labelledby="h-checks">
+        <header>
+          <h2 id="h-checks">Checked by other code</h2>
+          <p>A contradiction is a check proving the opposite of an answer or rejecting one of its events. None was found. The second certificate checker did not confirm {{ck_unconfirmed}} of {{ck_sample}} certificates (its solver returned unknown, a certificate was outside its domain, or its atom count differed) and refuted none.</p>
+        </header>
+        <div class="chart" data-chart="checks"></div>
+        <p class="note">Z3 and RSigma were written by other people. The oracle, the second certificate checker and the benchmark were written separately from RuleProof’s code but from its semantics document, so agreement with them shows conformance to that specification, not that the specification matches a particular SIEM.</p>
+        <p class="source">From <code>checks</code> and <code>site/tests/equivalence-result.json</code></p>
+      </section>
+
+      <section class="report-section" id="proxies" aria-labelledby="h-proxies">
+        <header>
+          <h2 id="h-proxies">What cheaper signals said about {{p_decided}} edits</h2>
+          <p>Each row is a label a proxy gave; each bar shows what RuleProof proved those edits did. A structural diff misread the direction of {{p_structural_wrong}}.</p>
+        </header>
+        <div class="chart" data-chart="proxy"></div>
+        <p class="source">From <code>proxy.tables</code></p>
+      </section>
+
+      <section class="report-section" id="holdout" aria-labelledby="h-holdout">
+        <header>
+          <h2 id="h-holdout">{{r_n}} items RuleProof had never seen</h2>
+          <p>A held-out split generated with a secret seed, committed by hash before any tool ran on it. A strict-correct answer needs the right verdict and, where one is required, a valid event.</p>
+        </header>
+        <div class="chart" data-chart="holdout"></div>
+        <p class="note">The generated part of the holdout uses the same generator as the development split, so it is in-distribution. The hand-crafted part had its labels in the repository and is reported as exposed. The items themselves stay private so the split stays unseen; only aggregate counts are published.</p>
+        <p class="source">From <code>rsac_holdout</code></p>
+      </section>
+
+      <section class="report-section" id="browser" aria-labelledby="h-browser">
+        <header>
+          <h2 id="h-browser">The playground gives the native answers</h2>
+          <p>The release wheel on Pyodide, against the native verdicts on {{e_pairs}} SigmaHQ edits with the same 5-second budget. Every event the browser produced was replayed natively.</p>
+        </header>
+        <div class="chart" data-chart="browser"></div>
+        <p class="note">Pyodide’s Python uses Unicode 15.0.0 and a 32-bit address space; the native runs used Unicode 15.1.0. RuleProof’s case-folding table computed in the browser was identical to the native one (1,616 code points). Certificates record the Unicode version, so a checker with a different Unicode database rejects one made in the browser.</p>
+        <p class="source">From <code>site/tests/equivalence-result.json</code></p>
+      </section>
+
+      <section class="report-section" id="cost" aria-labelledby="h-cost">
+        <header>
+          <h2 id="h-cost">What each optimisation is worth</h2>
+          <p>Whole-corpus time with each optimisation turned off. They are exact rewrites: turning one off may cost time or weaken a verdict to a timeout, never change it. No verdict changed.</p>
+        </header>
+        <div class="chart" data-chart="ablation"></div>
+        <p class="source">From <code>ablation</code></p>
+      </section>
+
+      <section class="report-section" id="limits" aria-labelledby="h-limits">
+        <header>
+          <h2 id="h-limits">What this evidence does not show</h2>
+        </header>
+        <ul class="limits-list">
+          <li>Results hold for RuleProof’s <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/semantics.md">reference semantics</a>: flat events, one value per field, the documented modifiers. A SIEM backend can differ; the repository measures agreement with SQLite, OpenSearch and pySigma’s own matcher.</li>
+          <li>No external human review of the method or the code has taken place yet.</li>
+          <li>Coverage depends on how edits are counted: {{h_decided_pct}} under the 1.0.0rc3 partition, {{h_alt_range}} under the three definitions 1.0.0rc2 used.</li>
+          <li>All runs were on one laptop, so the times are indicative only.</li>
+          <li>The <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/limitations.md">limitations page</a> lists every refused construct and known gap.</li>
+        </ul>
+      </section>
+
+      <section class="report-section" id="reproduce" aria-labelledby="h-reproduce">
+        <header>
+          <h2 id="h-reproduce">Regenerate the report yourself</h2>
+          <p>The release carries every result file. From a checkout of the tag, the validation report rebuilds from them byte for byte.</p>
+        </header>
+        <div class="codeblock">
+          <p class="codeblock-name">Terminal</p>
+          <pre><code>git clone --branch v{{version}} https://github.com/DKtech-dev/RuleProof &amp;&amp; cd RuleProof
+gh release download v{{version}} -p 'ruleproof-{{version}}-evidence.tar.xz' -p SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xf ruleproof-{{version}}-evidence.tar.xz
+python scripts/summarize_confirmatory.py ruleproof-{{version}}-evidence --out regenerated.md
+diff regenerated.md docs/validation-confirmatory.md &amp;&amp; echo identical</code></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</section>

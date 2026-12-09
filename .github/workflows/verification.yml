@@ -1,0 +1,129 @@
+name: Verify RuleProof
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[test,xcheck]'
+      - run: python -m pytest -q
+      - name: Differential harness smoke runs
+        if: matrix.python == '3.13'
+        run: |
+          python experiments/harness/fuzz.py 1 120
+          python experiments/harness/rxfuzz.py 11 150
+          python experiments/harness/certfuzz.py 1 40 --wild
+          python experiments/harness/parserfuzz.py 1 300
+      - name: Review changed example rules
+        if: github.event_name == 'pull_request' && matrix.python == '3.13'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: ruleproof review --base "$BASE_SHA" --pathspec examples --sarif > ruleproof.sarif
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && github.event_name == 'pull_request' && matrix.python == '3.13'
+        with:
+          name: ruleproof-sarif
+          path: ruleproof.sarif
+          if-no-files-found: ignore
+
+  platforms:
+    name: tests (${{ matrix.os }}, Python 3.13)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install '.[test,xcheck,contracts]'
+      - run: python -m pytest -q
+
+  independent-oracle:
+    name: separately written oracle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install z3-solver cvc5 ruamel.yaml hypothesis pytest pytest-xdist
+      - run: python -m pytest -q -n auto tests
+        working-directory: independent/oracle
+
+  formal:
+    name: Coq kernel
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y coq
+      - run: coqc --version && make -C formal clean check all
+
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Lint for defects
+        run: |
+          python -m pip install 'ruff==0.8.6'
+          ruff check --select E9,F,B --ignore B905,B023,B007,B904 --target-version py310 src tests experiments scripts independent
+      - name: Documentation links, claims and figures
+        run: |
+          python -m pip install pyyaml 'fonttools==4.69.1' 'brotli==1.2.1'
+          python scripts/check_links.py
+          python scripts/check_claims.py
+          python scripts/gen_cli_reference.py --check
+          python scripts/render_figures.py
+          python scripts/render_validation_figures.py
+          python scripts/render_brand.py
+          python scripts/render_comparison.py
+          git diff --exit-code -- docs/assets ':!docs/assets/social-preview.png'
+      - name: Reproducible build, then install the wheel in isolation
+        run: |
+          python -m pip install build
+          python scripts/release.py --out dist
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          cd /tmp && /tmp/wheel-env/bin/ruleproof --version
+          /tmp/wheel-env/bin/ruleproof check "$GITHUB_WORKSPACE/examples/comparison/dead_rule.yml" || test $? -eq 1
+          /tmp/wheel-env/bin/ruleproof assure "$GITHUB_WORKSPACE/examples" --on-unknown report --no-fail \
+            --html /tmp/assurance.html --json > /tmp/assurance.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-candidate
+          path: |
+            dist/
+            /tmp/assurance.html
+            /tmp/assurance.json

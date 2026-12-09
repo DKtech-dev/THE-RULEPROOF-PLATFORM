@@ -1,0 +1,21 @@
+# Copy to .github/workflows/ruleproof.yml in a detection-content repository.
+name: RuleProof review
+on:
+  pull_request:
+    paths: ['rules/**']
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ruleproof   # or a pinned copy of integrations/github-action
+        with:
+          ruleproof-spec: ./vendor/ruleproof-1.0.0rc3-py3-none-any.whl
+          pathspec: rules
+          config: .ruleproof.yml

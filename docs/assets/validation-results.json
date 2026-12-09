@@ -1,0 +1,386 @@
+{
+ "_source": "computed by scripts/summarize_results.py from the raw result files",
+ "e10": {
+  "sigma_commit": "ddf1d4f87fd283513ac1dbf7e178c8a4064047df",
+  "pairs": 39991,
+  "outcomes": {
+   "metadata-only": 28200,
+   "detection-changed": 10457,
+   "unparsable": 572,
+   "multi-document": 762
+  },
+  "detection_changed": 10457,
+  "rules_with_detection_changes": 4607,
+  "verdicts": {
+   "UNDETERMINED": 2308,
+   "BROADENED": 2565,
+   "CHANGED": 1613,
+   "EQUIVALENT": 1783,
+   "NARROWED": 2188
+  },
+  "decided": 8149,
+  "decided_pct": 77.9,
+  "undetermined_reasons": {
+   "logsource changed": 1511,
+   "other unsupported": 433,
+   "timeframe": 98,
+   "timeout": 97,
+   "keyword": 76,
+   "IPv6": 32,
+   "field-less": 21,
+   "regex": 18,
+   "expand": 18,
+   "YamlAmbiguity": 2,
+   "fieldref": 2
+  },
+  "sat_directions": 8028,
+  "sat_directions_witness_replayed": 8028,
+  "z3_checked_unsat_directions": 8319,
+  "z3_contradictions": 0,
+  "z3_outcomes": {
+   "encoder error": 294,
+   "unsat": 7210,
+   "unknown": 61,
+   "not encodable": 754
+  },
+  "logsource_only_same_query": 960,
+  "pysigma_baseline": {
+   "BROADENED|different-query": 2347,
+   "NARROWED|different-query": 2005,
+   "CHANGED|different-query": 1514,
+   "EQUIVALENT|same-query": 1302,
+   "UNDETERMINED|same-query": 988,
+   "UNDETERMINED|error": 887,
+   "UNDETERMINED|different-query": 433,
+   "EQUIVALENT|different-query": 379,
+   "BROADENED|error": 217,
+   "NARROWED|error": 183,
+   "EQUIVALENT|error": 101,
+   "CHANGED|error": 99,
+   "BROADENED|no-query": 1,
+   "EQUIVALENT|no-query": 1
+  },
+  "pysigma_same_query_but_not_equivalent": 988,
+  "equivalent_with_different_query": 379,
+  "elapsed_s": 9400.7,
+  "supplement": {
+   "ruleproof_commit": "c65f18c9bac7485ad1c123cdcdde8d1aa79972ff",
+   "certificate_attempts": 6536,
+   "certified_and_verified": 5759,
+   "rejected": 0,
+   "timeouts": 0,
+   "outside_fragment": 558,
+   "budget": 219,
+   "coverage_pct": 88.1,
+   "coverage_after_first_1500_pct": 88.1,
+   "attempts_after_first_1500": 6389,
+   "verdict_changes_at_final_commit": 7,
+   "verdict_transitions": {
+    "EQUIVALENT -> UNDETERMINED": 6,
+    "UNDETERMINED -> CHANGED": 1
+   },
+   "pairs_rerun": 10457,
+   "logsource_changed_detection_logic": {
+    "BROADENED": 186,
+    "EQUIVALENT": 1089,
+    "CHANGED": 60,
+    "NARROWED": 34,
+    "UNDETERMINED": 6
+   },
+   "errors": 0
+  }
+ },
+ "e11": {
+  "ruleproof_commit": "c65f18c9bac7485ad1c123cdcdde8d1aa79972ff",
+  "stats": {
+   "rules": 3164,
+   "scopes": 207,
+   "skipped": {
+    "undetermined": 38,
+    "unsupported": 1
+   },
+   "pairs": 1555572,
+   "refuted_by_witness": 1554874,
+   "solver_pairs": 698,
+   "proven_subsumed": 117,
+   "refuted_by_solver": 578,
+   "undetermined": 3
+  },
+  "findings": 117,
+  "kinds": {
+   "redundant": 33,
+   "refinement": 84
+  },
+  "certificates": 117,
+  "verified": 102,
+  "certificate_failures": {
+   "modifier outside the certificate fragment": 7,
+   "certificate requires nonempty named field maps": 1,
+   "certificate emptiness check exceeds its work budget": 7
+  },
+  "sigmahq_ci_duplicates": 0,
+  "seconds": {
+   "load": 4.3,
+   "overlap": 71.8,
+   "certificates": 151.4
+  },
+  "peak_rss_mib": 456,
+  "review_sample": [
+   {
+    "rule": "windows/process_creation/proc_creation_win_certoc_load_dll_susp_locations.yml",
+    "by": "windows/process_creation/proc_creation_win_certoc_load_dll.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_wmic_susp_execution_via_office_process.yml",
+    "by": "windows/process_creation/proc_creation_win_wmic_process_creation.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_node_new_agent_skills_installed.yml",
+    "by": "windows/process_creation/proc_creation_win_security_susp_node_js_execution.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_wmic_susp_execution_via_office_process.yml",
+    "by": "windows/process_creation/proc_creation_win_office_susp_child_processes.yml",
+    "kind": "redundant"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_vmware_toolbox_cmd_persistence_susp.yml",
+    "by": "windows/process_creation/proc_creation_win_vmware_toolbox_cmd_persistence.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_certutil_encode_susp_location.yml",
+    "by": "windows/process_creation/proc_creation_win_certutil_encode.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_net_use_mount_internet_share.yml",
+    "by": "windows/process_creation/proc_creation_win_net_use_mount_share.yml",
+    "kind": "refinement"
+   },
+   {
+    "rule": "windows/process_creation/proc_creation_win_powershell_invoke_webrequest_direct_ip.yml",
+    "by": "windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.yml",
+    "kind": "redundant"
+   },
+   {
+    "rule": "windows/builtin/security/win_security_impacket_psexec.yml",
+    "by": "windows/builtin/security/win_security_lm_namedpipe.yml",
+    "kind": "redundant"
+   },
+   {
+    "rule": "windows/builtin/security/win_security_hidden_user_creation.yml",
+    "by": "windows/builtin/security/win_security_user_creation.yml",
+    "kind": "refinement"
+   }
+  ]
+ },
+ "e12": {
+  "rules": 3163,
+  "mutations": 13996,
+  "violations": 0,
+  "undetermined": 201,
+  "by_operator": {
+   "add-value": {
+    "mutations": 2692,
+    "violations": 0,
+    "undetermined": 39,
+    "verdicts": {
+     "BROADENED": 2650,
+     "EQUIVALENT": 3,
+     "UNDETERMINED": 39
+    }
+   },
+   "remove-value": {
+    "mutations": 1010,
+    "violations": 0,
+    "undetermined": 15,
+    "verdicts": {
+     "EQUIVALENT": 8,
+     "NARROWED": 987,
+     "UNDETERMINED": 15
+    }
+   },
+   "add-item": {
+    "mutations": 2686,
+    "violations": 0,
+    "undetermined": 35,
+    "verdicts": {
+     "EQUIVALENT": 1,
+     "NARROWED": 2650,
+     "UNDETERMINED": 35
+    }
+   },
+   "reorder": {
+    "mutations": 3163,
+    "violations": 0,
+    "undetermined": 59,
+    "verdicts": {
+     "EQUIVALENT": 3104,
+     "UNDETERMINED": 59
+    }
+   },
+   "rename": {
+    "mutations": 1761,
+    "violations": 0,
+    "undetermined": 16,
+    "verdicts": {
+     "EQUIVALENT": 1745,
+     "UNDETERMINED": 16
+    }
+   },
+   "duplicate": {
+    "mutations": 2684,
+    "violations": 0,
+    "undetermined": 37,
+    "verdicts": {
+     "EQUIVALENT": 2647,
+     "UNDETERMINED": 37
+    }
+   }
+  },
+  "seconds": 503.5
+ },
+ "e13": {
+  "ruleproof_commit": "c65f18c9bac7485ad1c123cdcdde8d1aa79972ff",
+  "rules": 3164,
+  "rules_with_redundant_identifiers": 13,
+  "identifiers": 17,
+  "kinds": {
+   "false": 15,
+   "both": 2
+  },
+  "z3_confirmed_both_directions": 15,
+  "certificate_verified": 14,
+  "certificate_other": {
+   "unavailable: certificate emptiness check exceeds its work budget": 3
+  },
+  "timeouts": 0,
+  "elapsed_s": 55.8,
+  "findings": [
+   {
+    "path": "windows/builtin/appxdeployment_server/win_appxdeployment_server_uncommon_package_locations.yml",
+    "identifiers": {
+     "filter_optional_x_windowsupdate": "false"
+    }
+   },
+   {
+    "path": "windows/create_remote_thread/create_remote_thread_win_susp_relevant_source_image.yml",
+    "identifiers": {
+     "filter_optional_explorer_vmtools": "false"
+    }
+   },
+   {
+    "path": "windows/file/file_access/file_access_win_susp_process_access_browser_cred_files.yml",
+    "identifiers": {
+     "filter_optional_defender": "false"
+    }
+   },
+   {
+    "path": "windows/file/file_event/file_event_win_shell_write_susp_files_extensions.yml",
+    "identifiers": {
+     "filter_main_powershell_preview": "false"
+    }
+   },
+   {
+    "path": "windows/network_connection/net_connection_win_susp_binary_no_cmdline.yml",
+    "identifiers": {
+     "filter_no_cmdline": "false",
+     "filter_null": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_dllhost_no_cli_execution.yml",
+    "identifiers": {
+     "filter_main_null": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_hktl_sharpersist.yml",
+    "identifiers": {
+     "selection_cli_4": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml",
+    "identifiers": {
+     "selection_parent_path_1": "both",
+     "selection_parent_path_2": "both"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_regsvr32_susp_exec_path_2.yml",
+    "identifiers": {
+     "filter_main_empty": "false",
+     "filter_main_null": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_schtasks_env_folder.yml",
+    "identifiers": {
+     "filter_optional_klite_codec": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_wmic_recon_service.yml",
+    "identifiers": {
+     "filter_main_manipulation": "false"
+    }
+   },
+   {
+    "path": "windows/process_creation/proc_creation_win_wmiprvse_susp_child_processes.yml",
+    "identifiers": {
+     "filter_main_werfault": "false",
+     "filter_main_wmiprvse": "false"
+    }
+   },
+   {
+    "path": "windows/registry/registry_set/registry_set_aedebug_persistence.yml",
+    "identifiers": {
+     "filter": "false"
+    }
+   }
+  ]
+ },
+ "e14": {
+  "ruleproof_commit": "c65f18c9bac7485ad1c123cdcdde8d1aa79972ff",
+  "rules": 3164,
+  "elapsed_s": 93.0,
+  "fragment": {
+   "v1": 289,
+   "v2": 2663,
+   "outside": 212,
+   "coverage_pct": 93.3
+  },
+  "outside_reasons": {
+   "modifier outside the certificate fragment": 128,
+   "certificate requires nonempty named field maps": 74,
+   "invalid certificate value list": 9,
+   "invalid certificate detection mapping": 1
+  },
+  "stress": {
+   "verified": 2922,
+   "generation_cap": 10,
+   "rejected": 0,
+   "other": 20
+  },
+  "generate_s": {
+   "p50": 0.005146354000316933,
+   "p95": 0.041296079001767794,
+   "max": 8.079015265000635
+  },
+  "verify_s": {
+   "p50": 0.0024967880017356947,
+   "p95": 0.005793181000626646,
+   "max": 5.240334095000435
+  },
+  "bytes": {
+   "p50": 303,
+   "p95": 405,
+   "max": 10214
+  }
+ }
+}

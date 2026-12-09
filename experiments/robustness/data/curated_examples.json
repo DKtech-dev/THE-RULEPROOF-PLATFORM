@@ -1,0 +1,238 @@
+{
+ "_redaction": "Rule names are replaced by stable anonymous IDs and evasion strings are withheld, so that no evadable rule is named publicly; the full records are available to rule maintainers on request.",
+ "note": "Illustrative sound evasions: real AMIDES attack commands, obfuscated only under classes ArgFuscator validated for that executable (every witness independently confirmed to lie in the tool's validated closure). Full outputs regenerate from pinned sources.",
+ "examples": [
+  {
+   "rule": "rule-48eaa2601c",
+   "executable": "at.exe",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'interactive'"
+  },
+  {
+   "rule": "rule-1a7e26579d",
+   "executable": "bcdedit.exe",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'set'"
+  },
+  {
+   "rule": "rule-375dbcb548",
+   "executable": "bcdedit",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'delete', CommandLine|contains: 'deletevalue', CommandLine|contains: 'import', CommandLine|contains: 'safeboot', CommandLine|contains: 'network'"
+  },
+  {
+   "rule": "rule-1cd5d9a58e",
+   "executable": "bitsadmin",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' /transfer ', CommandLine|contains: ' /create ', CommandLine|contains: ' /addfile '"
+  },
+  {
+   "rule": "rule-6597be5681",
+   "executable": "cmdkey",
+   "validated_classes": [
+    "CharacterInsertion",
+    "OptionCharSubstitution",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains|windash: ' -l'"
+  },
+  {
+   "rule": "rule-33d81f61df",
+   "executable": "reg",
+   "validated_classes": [
+    "CharacterInsertion",
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|endswith: '.cpl'"
+  },
+  {
+   "rule": "rule-f1d736b1d8",
+   "executable": "curl",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|re: '://[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}'"
+  },
+  {
+   "rule": "rule-e97bc1dd16",
+   "executable": "reg",
+   "validated_classes": [
+    "CharacterInsertion",
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' /lockscreenurl:', CommandLine|contains|all: 'reg delete'"
+  },
+  {
+   "rule": "rule-91a55bd190",
+   "executable": "findstr",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|endswith: '.lnk', CommandLine|endswith: '.lnk\"', CommandLine|endswith: \".lnk'\""
+  },
+  {
+   "rule": "rule-7326f8334c",
+   "executable": "findstr",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains|windash: ' -s '"
+  },
+  {
+   "rule": "rule-9baf59e2d3",
+   "executable": "fltmc",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'unload'"
+  },
+  {
+   "rule": "rule-0e51d6721b",
+   "executable": "fltmc",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains|all: 'unload'"
+  },
+  {
+   "rule": "rule-7a73aee240",
+   "executable": "fsutil",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'deletejournal', CommandLine|contains: 'createjournal', CommandLine|contains: 'setZeroData'"
+  },
+  {
+   "rule": "rule-e164b9e97b",
+   "executable": "powershell.exe",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: 'cmd.exe /Q /c * 1> \\\\\\\\\\\\\\\\*\\\\\\\\*\\\\\\\\* 2>&1', CommandLine|contains: 'cmd.exe /C * > \\\\\\\\\\\\\\\\*\\\\\\\\*\\\\\\\\* 2>&1', CommandLine|contains: 'cmd.exe /C * > *\\\\\\\\Temp\\\\\\\\* 2>&1', CommandLine|contains: 'powershell.exe -exec bypass -noni -nop -w 1 -C \"', CommandLine|contains: 'powershell.exe -noni -nop -w 1 -enc '"
+  },
+  {
+   "rule": "rule-d9d76bcde2",
+   "executable": "powershell.exe",
+   "validated_classes": [
+    "OptionCharSubstitution",
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' -NoP -sta -NonI -W Hidden -Enc ', CommandLine|contains: ' -noP -sta -w 1 -enc ', CommandLine|contains: ' -NoP -NonI -W Hidden -enc ', CommandLine|contains: ' -noP -sta -w 1 -enc', CommandLine|contains: ' -enc  SQB', CommandLine|contains: ' -nop -exec bypass -EncodedCommand '"
+  },
+  {
+   "rule": "rule-74950886ab",
+   "executable": "net",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' group ', CommandLine|contains: ' localgroup ', CommandLine|contains: ' accounts '"
+  },
+  {
+   "rule": "rule-c1bd8ef5e2",
+   "executable": "net",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' start '"
+  },
+  {
+   "rule": "rule-0484fd3ce1",
+   "executable": "net.exe",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains: ' stop '"
+  },
+  {
+   "rule": "rule-21cca379e2",
+   "executable": "net",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|endswith: ' use', CommandLine|endswith: ' sessions', CommandLine|contains: ' use ', CommandLine|contains: ' sessions '"
+  },
+  {
+   "rule": "rule-492ae71d28",
+   "executable": "net",
+   "validated_classes": [
+    "QuoteInsertion",
+    "RandomCase"
+   ],
+   "attack_command": "[withheld for publication; available to rule maintainers on request]",
+   "evasion_witness": "[withheld for publication; available to rule maintainers on request]",
+   "defeats": "CommandLine|contains|all: 'user'"
+  }
+ ]
+}

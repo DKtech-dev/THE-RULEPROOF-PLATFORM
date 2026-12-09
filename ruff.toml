@@ -1,0 +1,12 @@
+# Lint configuration. Frozen code (src/ruleproof, experiments/robustness: OMEGA freeze) and the
+# independent clean-room implementations (independent/) are not edited for lint; their
+# remaining unused-name warnings (F401, F841) are ignored per file instead.
+[lint.per-file-ignores]
+"src/ruleproof/pcert.py" = ["F841"]
+"src/ruleproof/universal.py" = ["F401"]
+"experiments/robustness/amides_fidelity.py" = ["F841"]
+"experiments/robustness/exp_robustness_sound.py" = ["F401"]
+"independent/binder/tests/test_binder.py" = ["F401"]
+"independent/robustness-checker/check_robustness.py" = ["F841"]
+# registered analysis script (committed before its analysis ran): kept byte-identical
+"experiments/infinity/e2r_tallies.py" = ["F401"]

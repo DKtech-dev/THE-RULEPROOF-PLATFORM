@@ -1,0 +1,768 @@
+{"rule": "proc_creation_win_addinutil_uncommon_dir_exec.yml", "title": "AddinUtil.EXE Execution From Uncommon Directory", "tool": "addinutil", "shard": 3}
+{"rule": "proc_creation_win_addinutil_suspicious_cmdline.yml", "title": "Suspicious AddinUtil.EXE CommandLine Execution", "tool": "addinutil", "shard": 10}
+{"rule": "proc_creation_win_amsi_registry_tampering.yml", "title": "Windows AMSI Related Registry Tampering Via CommandLine", "tool": "powershell", "shard": 3}
+{"rule": "proc_creation_win_arcsoc_susp_child_process.yml", "title": "Suspicious ArcSOC.exe Child Process", "tool": "cscript", "shard": 8}
+{"rule": "proc_creation_win_amsi_registry_tampering.yml", "title": "Windows AMSI Related Registry Tampering Via CommandLine", "tool": "reg", "shard": 5}
+{"rule": "proc_creation_win_addinutil_uncommon_cmdline.yml", "title": "Uncommon AddinUtil.EXE CommandLine Execution", "tool": "addinutil", "shard": 10}
+{"rule": "proc_creation_win_arcsoc_susp_child_process.yml", "title": "Suspicious ArcSOC.exe Child Process", "tool": "regsvr32", "shard": 15}
+{"rule": "proc_creation_win_arcsoc_susp_child_process.yml", "title": "Suspicious ArcSOC.exe Child Process", "tool": "wmic", "shard": 3}
+{"rule": "proc_creation_win_aspnet_compiler_exectuion.yml", "title": "AspNetCompiler Execution", "tool": "aspnet_compiler", "shard": 5}
+{"rule": "proc_creation_win_arcsoc_susp_child_process.yml", "title": "Suspicious ArcSOC.exe Child Process", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_at_interactive_execution.yml", "title": "Interactive AT Job", "tool": "at", "shard": 15}
+{"rule": "proc_creation_win_auditpol_susp_execution.yml", "title": "Audit Policy Tampering Via Auditpol", "tool": "auditpol", "shard": 16}
+{"rule": "proc_creation_win_arcsoc_susp_child_process.yml", "title": "Suspicious ArcSOC.exe Child Process", "tool": "wscript", "shard": 1}
+{"rule": "proc_creation_win_aspnet_compiler_susp_paths.yml", "title": "Potentially Suspicious ASP.NET Compilation Via AspNetCompiler", "tool": "aspnet_compiler", "shard": 17}
+{"rule": "proc_creation_win_autologger_session_registry_modification.yml", "title": "Windows EventLog Autologger Session Registry Modification Via CommandLine", "tool": "powershell", "shard": 8}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "bitsadmin", "shard": 9}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "cscript", "shard": 2}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "regsvr32", "shard": 17}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "schtasks", "shard": 16}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "wmic", "shard": 19}
+{"rule": "proc_creation_win_baaupdate_susp_child_process.yml", "title": "Suspicious BitLocker Access Agent Update Utility Execution", "tool": "wscript", "shard": 6}
+{"rule": "proc_creation_win_autologger_session_registry_modification.yml", "title": "Windows EventLog Autologger Session Registry Modification Via CommandLine", "tool": "reg", "shard": 5}
+{"rule": "proc_creation_win_bcdedit_boot_conf_tamper.yml", "title": "Boot Configuration Tampering Via Bcdedit.EXE", "tool": "bcdedit", "shard": 19}
+{"rule": "proc_creation_win_bginfo_suspicious_child_process.yml", "title": "Suspicious Child Process Of BgInfo.EXE", "tool": "cscript", "shard": 11}
+{"rule": "proc_creation_win_bginfo_suspicious_child_process.yml", "title": "Suspicious Child Process Of BgInfo.EXE", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_bginfo_suspicious_child_process.yml", "title": "Suspicious Child Process Of BgInfo.EXE", "tool": "wscript", "shard": 13}
+{"rule": "proc_creation_win_bcdedit_susp_execution.yml", "title": "Potential Ransomware or Unauthorized MBR Tampering Via Bcdedit.EXE", "tool": "bcdedit", "shard": 19}
+{"rule": "proc_creation_win_autorun_registry_modified_via_wmic.yml", "title": "Suspicious Autorun Registry Modified via WMI", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_bitsadmin_download_direct_ip.yml", "title": "Suspicious Download From Direct IP Via Bitsadmin", "tool": "bitsadmin", "shard": 14}
+{"rule": "proc_creation_win_bitsadmin_download.yml", "title": "File Download Via Bitsadmin", "tool": "bitsadmin", "shard": 11}
+{"rule": "proc_creation_win_bitsadmin_download_file_sharing_domains.yml", "title": "Suspicious Download From File-Sharing Website Via Bitsadmin", "tool": "bitsadmin", "shard": 18}
+{"rule": "proc_creation_win_bitsadmin_download_susp_extensions.yml", "title": "File With Suspicious Extension Downloaded Via Bitsadmin", "tool": "bitsadmin", "shard": 9}
+{"rule": "proc_creation_win_bitsadmin_download_susp_targetfolder.yml", "title": "File Download Via Bitsadmin To A Suspicious Target Folder", "tool": "bitsadmin", "shard": 16}
+{"rule": "proc_creation_win_certutil_certificate_installation.yml", "title": "New Root Certificate Installed Via Certutil.EXE", "tool": "certutil", "shard": 17}
+{"rule": "proc_creation_win_certreq_download.yml", "title": "Suspicious CertReq Command to Download", "tool": "certreq", "shard": 3}
+{"rule": "proc_creation_win_certutil_download.yml", "title": "Suspicious Download Via Certutil.EXE", "tool": "certutil", "shard": 15}
+{"rule": "proc_creation_win_certutil_decode.yml", "title": "File Decoded From Base64/Hex Via Certutil.EXE", "tool": "certutil", "shard": 3}
+{"rule": "proc_creation_win_certutil_download_file_sharing_domains.yml", "title": "Suspicious File Downloaded From File-Sharing Website Via Certutil.EXE", "tool": "certutil", "shard": 15}
+{"rule": "proc_creation_win_certutil_encode.yml", "title": "File Encoded To Base64 Via Certutil.EXE", "tool": "certutil", "shard": 2}
+{"rule": "proc_creation_win_bitsadmin_potential_persistence.yml", "title": "Monitoring For Persistence Via BITS", "tool": "bitsadmin", "shard": 13}
+{"rule": "proc_creation_win_certutil_encode_susp_extensions.yml", "title": "Suspicious File Encoded To Base64 Via Certutil.EXE", "tool": "certutil", "shard": 6}
+{"rule": "proc_creation_win_certutil_export_pfx.yml", "title": "Certificate Exported Via Certutil.EXE", "tool": "certutil", "shard": 0}
+{"rule": "proc_creation_win_certutil_ntlm_coercion.yml", "title": "Potential NTLM Coercion Via Certutil.EXE", "tool": "certutil", "shard": 18}
+{"rule": "proc_creation_win_cipher_overwrite_deleted_data.yml", "title": "Deleted Data Overwritten Via Cipher.EXE", "tool": "cipher", "shard": 0}
+{"rule": "proc_creation_win_cmd_sticky_key_like_backdoor_execution.yml", "title": "Sticky Key Like Backdoor Execution", "tool": "cscript", "shard": 4}
+{"rule": "proc_creation_win_certutil_encode_susp_location.yml", "title": "File In Suspicious Location Encoded To Base64 Via Certutil.EXE", "tool": "certutil", "shard": 1}
+{"rule": "proc_creation_win_cmd_sticky_key_like_backdoor_execution.yml", "title": "Sticky Key Like Backdoor Execution", "tool": "regsvr32", "shard": 19}
+{"rule": "proc_creation_win_cmd_sticky_key_like_backdoor_execution.yml", "title": "Sticky Key Like Backdoor Execution", "tool": "wscript", "shard": 16}
+{"rule": "proc_creation_win_cmd_sticky_key_like_backdoor_execution.yml", "title": "Sticky Key Like Backdoor Execution", "tool": "powershell", "shard": 3}
+{"rule": "proc_creation_win_cmdkey_recon.yml", "title": "Potential Reconnaissance For Cached Credentials Via Cmdkey.EXE", "tool": "cmdkey", "shard": 7}
+{"rule": "proc_creation_win_conhost_susp_winshell_child_process.yml", "title": "Potentially Suspicious Child Processes Spawned by ConHost", "tool": "cscript", "shard": 14}
+{"rule": "proc_creation_win_conhost_susp_winshell_child_process.yml", "title": "Potentially Suspicious Child Processes Spawned by ConHost", "tool": "powershell", "shard": 10}
+{"rule": "proc_creation_win_conhost_susp_winshell_child_process.yml", "title": "Potentially Suspicious Child Processes Spawned by ConHost", "tool": "regsvr32", "shard": 1}
+{"rule": "proc_creation_win_conhost_susp_winshell_child_process.yml", "title": "Potentially Suspicious Child Processes Spawned by ConHost", "tool": "wscript", "shard": 8}
+{"rule": "proc_creation_win_cmdkey_adding_generic_creds.yml", "title": "New Generic Credentials Added Via Cmdkey.EXE", "tool": "cmdkey", "shard": 9}
+{"rule": "proc_creation_win_create_new_dmsasvc_account.yml", "title": "New DMSA Service Account Created in Specific OUs", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_certutil_download_direct_ip.yml", "title": "Suspicious File Downloaded From Direct IP Via Certutil.EXE", "tool": "certutil", "shard": 10}
+{"rule": "proc_creation_win_credential_guard_registry_tampering.yml", "title": "Windows Credential Guard Registry Tampering Via CommandLine", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_credential_guard_registry_tampering.yml", "title": "Windows Credential Guard Registry Tampering Via CommandLine", "tool": "reg", "shard": 9}
+{"rule": "proc_creation_win_csc_susp_parent.yml", "title": "Csc.EXE Execution Form Potentially Suspicious Parent", "tool": "csc", "shard": 12}
+{"rule": "proc_creation_win_control_panel_item.yml", "title": "Control Panel Items", "tool": "reg", "shard": 14}
+{"rule": "proc_creation_win_csc_susp_dynamic_compilation.yml", "title": "Dynamic .NET Compilation Via Csc.EXE", "tool": "csc", "shard": 6}
+{"rule": "proc_creation_win_curl_cookie_hijacking.yml", "title": "Potential Cookies Session Hijacking", "tool": "curl", "shard": 12}
+{"rule": "proc_creation_win_curl_download_direct_ip_susp_extensions.yml", "title": "Suspicious File Download From IP Via Curl.EXE", "tool": "curl", "shard": 9}
+{"rule": "proc_creation_win_curl_download_direct_ip_exec.yml", "title": "File Download From IP URL Via Curl.EXE", "tool": "curl", "shard": 8}
+{"rule": "proc_creation_win_curl_insecure_connection.yml", "title": "Insecure Transfer Via Curl.EXE", "tool": "curl", "shard": 15}
+{"rule": "proc_creation_win_curl_custom_user_agent.yml", "title": "Curl Web Request With Potential Custom User-Agent", "tool": "curl", "shard": 7}
+{"rule": "proc_creation_win_curl_local_file_read.yml", "title": "Local File Read Using Curl.EXE", "tool": "curl", "shard": 6}
+{"rule": "proc_creation_win_curl_ntlm_hash_leak_attempt.yml", "title": "NTLM Hash Leak Via Curl NTLM Authentication", "tool": "curl", "shard": 18}
+{"rule": "proc_creation_win_curl_insecure_proxy_or_doh.yml", "title": "Insecure Proxy/DOH Transfer Via Curl.EXE", "tool": "curl", "shard": 3}
+{"rule": "proc_creation_win_curl_download_susp_file_sharing_domains.yml", "title": "Suspicious File Download From File Sharing Domain Via Curl.EXE", "tool": "curl", "shard": 0}
+{"rule": "proc_creation_win_defender_remove_context_menu.yml", "title": "Windows Defender Context Menu Removed", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_defender_remove_context_menu.yml", "title": "Windows Defender Context Menu Removed", "tool": "reg", "shard": 8}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "cscript", "shard": 0}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "net", "shard": 4}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "nltest", "shard": 3}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "reg", "shard": 15}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "regsvr32", "shard": 9}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "schtasks", "shard": 2}
+{"rule": "proc_creation_win_dfsvc_suspicious_child_processes.yml", "title": "Potentially Suspicious Child Process Of ClickOnce Application", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_curl_susp_download.yml", "title": "Suspicious Curl.EXE Download", "tool": "curl", "shard": 2}
+{"rule": "proc_creation_win_discovery_via_reg_queries.yml", "title": "System Information Discovery via Registry Queries", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_diskshadow_child_process_susp.yml", "title": "Potentially Suspicious Child Process Of DiskShadow.EXE", "tool": "certutil", "shard": 17}
+{"rule": "proc_creation_win_diskshadow_child_process_susp.yml", "title": "Potentially Suspicious Child Process Of DiskShadow.EXE", "tool": "cscript", "shard": 16}
+{"rule": "proc_creation_win_diskshadow_child_process_susp.yml", "title": "Potentially Suspicious Child Process Of DiskShadow.EXE", "tool": "powershell", "shard": 19}
+{"rule": "proc_creation_win_diskshadow_child_process_susp.yml", "title": "Potentially Suspicious Child Process Of DiskShadow.EXE", "tool": "regsvr32", "shard": 6}
+{"rule": "proc_creation_win_diskshadow_child_process_susp.yml", "title": "Potentially Suspicious Child Process Of DiskShadow.EXE", "tool": "wscript", "shard": 11}
+{"rule": "proc_creation_win_discovery_via_reg_queries.yml", "title": "System Information Discovery via Registry Queries", "tool": "reg", "shard": 11}
+{"rule": "proc_creation_win_dism_remove.yml", "title": "Dism Remove Online Package", "tool": "dism", "shard": 5}
+{"rule": "proc_creation_win_driverquery_recon.yml", "title": "Potential Recon Activity Using DriverQuery.EXE", "tool": "driverquery", "shard": 18}
+{"rule": "proc_creation_win_driverquery_usage.yml", "title": "DriverQuery.EXE Execution", "tool": "driverquery", "shard": 13}
+{"rule": "proc_creation_win_dump64_defender_av_bypass_rename.yml", "title": "Potential Windows Defender AV Bypass Via Dump64.EXE Rename", "tool": "procdump", "shard": 14}
+{"rule": "proc_creation_win_curl_upload_file_sharing_websites.yml", "title": "Curl File Upload To File Sharing Websites", "tool": "curl", "shard": 5}
+{"rule": "proc_creation_win_event_logging_disable_via_key_minint.yml", "title": "Security Event Logging Disabled via MiniNt Registry Key - Process", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_event_logging_disable_via_key_minint.yml", "title": "Security Event Logging Disabled via MiniNt Registry Key - Process", "tool": "reg", "shard": 8}
+{"rule": "proc_creation_win_expand_cabinet_files.yml", "title": "Potentially Suspicious Cabinet File Expansion", "tool": "expand", "shard": 18}
+{"rule": "proc_creation_win_dism_enable_powershell_web_access_feature.yml", "title": "PowerShell Web Access Feature Enabled Via DISM", "tool": "dism", "shard": 8}
+{"rule": "proc_creation_win_findstr_lnk.yml", "title": "Findstr Launching .lnk File", "tool": "findstr", "shard": 10}
+{"rule": "proc_creation_win_findstr_download.yml", "title": "Remote File Download Via Findstr.EXE", "tool": "findstr", "shard": 10}
+{"rule": "proc_creation_win_findstr_gpp_passwords.yml", "title": "Findstr GPP Passwords", "tool": "findstr", "shard": 18}
+{"rule": "proc_creation_win_findstr_lsass.yml", "title": "LSASS Process Reconnaissance Via Findstr.EXE", "tool": "findstr", "shard": 6}
+{"rule": "proc_creation_win_findstr_subfolder_search.yml", "title": "Insensitive Subfolder Search Via Findstr.EXE", "tool": "findstr", "shard": 6}
+{"rule": "proc_creation_win_findstr_sysmon_discovery_via_default_altitude.yml", "title": "Sysmon Discovery Via Default Driver Altitude Using Findstr.EXE", "tool": "findstr", "shard": 10}
+{"rule": "proc_creation_win_fltmc_unload_driver.yml", "title": "Filter Driver Unloaded Via Fltmc.EXE", "tool": "fltmc", "shard": 10}
+{"rule": "proc_creation_win_fltmc_unload_driver_sysmon.yml", "title": "Sysmon Driver Unloaded Via Fltmc.EXE", "tool": "fltmc", "shard": 1}
+{"rule": "proc_creation_win_forfiles_proxy_execution_.yml", "title": "Forfiles Command Execution", "tool": "forfiles", "shard": 7}
+{"rule": "proc_creation_win_fsutil_drive_enumeration.yml", "title": "Fsutil Drive Enumeration", "tool": "fsutil", "shard": 8}
+{"rule": "proc_creation_win_fsutil_symlinkevaluation.yml", "title": "Potentially Suspicious NTFS Symlink Behavior Modification", "tool": "powershell", "shard": 2}
+{"rule": "proc_creation_win_fsutil_usage.yml", "title": "Fsutil Suspicious Invocation", "tool": "fsutil", "shard": 2}
+{"rule": "proc_creation_win_findstr_recon_everyone.yml", "title": "Permission Misconfiguration Reconnaissance Via Findstr.EXE", "tool": "findstr", "shard": 14}
+{"rule": "proc_creation_win_ftp_arbitrary_command_execution.yml", "title": "Potential Arbitrary Command Execution Via FTP.EXE", "tool": "ftp", "shard": 13}
+{"rule": "proc_creation_win_gup_susp_child_process.yml", "title": "Suspicious Child Process of Notepad++ Updater - GUP.Exe", "tool": "cscript", "shard": 12}
+{"rule": "proc_creation_win_findstr_security_keyword_lookup.yml", "title": "Security Tools Keyword Lookup Via Findstr.EXE", "tool": "findstr", "shard": 10}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "certreq", "shard": 12}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "certutil", "shard": 12}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "cscript", "shard": 0}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "msbuild", "shard": 4}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "msiexec", "shard": 3}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "regsvr32", "shard": 15}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "wmic", "shard": 2}
+{"rule": "proc_creation_win_hh_html_help_susp_child_process.yml", "title": "HTML Help HH.EXE Suspicious Child Process", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_gup_susp_child_process.yml", "title": "Suspicious Child Process of Notepad++ Updater - GUP.Exe", "tool": "wscript", "shard": 6}
+{"rule": "proc_creation_win_hktl_jlaive_batch_execution.yml", "title": "HackTool - Jlaive In-Memory Assembly Execution", "tool": "xcopy", "shard": 13}
+{"rule": "proc_creation_win_hktl_powersploit_empire_default_schtasks.yml", "title": "HackTool - Default PowerSploit/Empire Scheduled Task Creation", "tool": "schtasks", "shard": 16}
+{"rule": "proc_creation_win_gup_susp_child_process.yml", "title": "Suspicious Child Process of Notepad++ Updater - GUP.Exe", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_hktl_crackmapexec_powershell_obfuscation.yml", "title": "HackTool - CrackMapExec PowerShell Obfuscation", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_icacls_deny.yml", "title": "Use Icacls to Hide File to Everyone", "tool": "icacls", "shard": 14}
+{"rule": "proc_creation_win_hvci_registry_tampering.yml", "title": "Hypervisor-protected Code Integrity (HVCI) Related Registry Tampering Via CommandLine", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_iis_logs_deletion.yml", "title": "IIS WebServer Log Deletion via CommandLine Utilities", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "bitsadmin", "shard": 17}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "certutil", "shard": 16}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "cscript", "shard": 19}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "forfiles", "shard": 6}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "query", "shard": 18}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "reg", "shard": 13}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "regsvr32", "shard": 14}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "schtasks", "shard": 10}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "whoami", "shard": 1}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_java_keytool_susp_child_process.yml", "title": "Suspicious Shells Spawn by Java Utility Keytool", "tool": "wscript", "shard": 12}
+{"rule": "proc_creation_win_iis_susp_module_registration.yml", "title": "Suspicious IIS Module Registration", "tool": "powershell", "shard": 19}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "certutil", "shard": 15}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "bitsadmin", "shard": 8}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "cscript", "shard": 12}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "forfiles", "shard": 19}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "net", "shard": 19}
+{"rule": "proc_creation_win_hvci_registry_tampering.yml", "title": "Hypervisor-protected Code Integrity (HVCI) Related Registry Tampering Via CommandLine", "tool": "reg", "shard": 17}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "query", "shard": 0}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "reg", "shard": 1}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "schtasks", "shard": 6}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "whoami", "shard": 12}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "wmic", "shard": 11}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "wscript", "shard": 13}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "bitsadmin", "shard": 0}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "certutil", "shard": 4}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "cscript", "shard": 3}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "curl", "shard": 0}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "forfiles", "shard": 5}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "net", "shard": 15}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "query", "shard": 9}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "reg", "shard": 2}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "regsvr32", "shard": 7}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "schtasks", "shard": 17}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "whoami", "shard": 16}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "wmic", "shard": 19}
+{"rule": "proc_creation_win_java_susp_child_process.yml", "title": "Suspicious Processes Spawned by Java.EXE", "tool": "wscript", "shard": 6}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_jsc_execution.yml", "title": "JScript Compiler Execution", "tool": "jsc", "shard": 11}
+{"rule": "proc_creation_win_keyscrambler_susp_child_process.yml", "title": "Potentially Suspicious Child Process of KeyScrambler.exe", "tool": "cscript", "shard": 18}
+{"rule": "proc_creation_win_keyscrambler_susp_child_process.yml", "title": "Potentially Suspicious Child Process of KeyScrambler.exe", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_keyscrambler_susp_child_process.yml", "title": "Potentially Suspicious Child Process of KeyScrambler.exe", "tool": "regsvr32", "shard": 14}
+{"rule": "proc_creation_win_keyscrambler_susp_child_process.yml", "title": "Potentially Suspicious Child Process of KeyScrambler.exe", "tool": "wscript", "shard": 10}
+{"rule": "proc_creation_win_lolbin_extrac32.yml", "title": "Suspicious Extrac32 Execution", "tool": "extrac32", "shard": 11}
+{"rule": "proc_creation_win_lolbin_gather_network_info.yml", "title": "Potential Reconnaissance Activity Via GatherNetworkInfo.VBS", "tool": "cscript", "shard": 6}
+{"rule": "proc_creation_win_lolbin_gather_network_info.yml", "title": "Potential Reconnaissance Activity Via GatherNetworkInfo.VBS", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_lolbin_manage_bde.yml", "title": "Potential Manage-bde.wsf Abuse To Proxy Execution", "tool": "wscript", "shard": 3}
+{"rule": "proc_creation_win_lolbin_pester_1.yml", "title": "Execute Code with Pester.bat", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_lolbin_susp_driver_installed_by_pnputil.yml", "title": "Suspicious Driver Install by pnputil.exe", "tool": "pnputil", "shard": 10}
+{"rule": "proc_creation_win_lolscript_register_app.yml", "title": "Potential Register_App.Vbs LOLScript Abuse", "tool": "cscript", "shard": 19}
+{"rule": "proc_creation_win_lolscript_register_app.yml", "title": "Potential Register_App.Vbs LOLScript Abuse", "tool": "wscript", "shard": 5}
+{"rule": "proc_creation_win_java_manageengine_susp_child_process.yml", "title": "Suspicious Child Process Of Manage Engine ServiceDesk", "tool": "curl", "shard": 4}
+{"rule": "proc_creation_win_java_susp_child_process_2.yml", "title": "Shell Process Spawned by Java.EXE", "tool": "powershell", "shard": 6}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "bitsadmin", "shard": 1}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "cscript", "shard": 8}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "reg", "shard": 0}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "regsvr32", "shard": 4}
+{"rule": "proc_creation_win_mmc_susp_child_process.yml", "title": "MMC Spawning Windows Shell", "tool": "wscript", "shard": 3}
+{"rule": "proc_creation_win_msbuild_susp_parent_process.yml", "title": "Suspicious Msbuild Execution By Uncommon Parent Process", "tool": "msbuild", "shard": 5}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "bitsadmin", "shard": 15}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "cscript", "shard": 9}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "powershell", "shard": 2}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "reg", "shard": 7}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "regsvr32", "shard": 17}
+{"rule": "proc_creation_win_mshta_susp_child_processes.yml", "title": "Suspicious MSHTA Child Process", "tool": "wscript", "shard": 16}
+{"rule": "proc_creation_win_lsa_ppl_protection_setting_modification_via_cli.yml", "title": "LSA PPL Protection Setting Modification via CommandLine", "tool": "powershell", "shard": 3}
+{"rule": "proc_creation_win_lsa_ppl_protection_setting_modification_via_cli.yml", "title": "LSA PPL Protection Setting Modification via CommandLine", "tool": "reg", "shard": 10}
+{"rule": "proc_creation_win_msiexec_dll.yml", "title": "DllUnregisterServer Function Call Via Msiexec.EXE", "tool": "msiexec", "shard": 8}
+{"rule": "proc_creation_win_msiexec_install_quiet.yml", "title": "Msiexec Quiet Installation", "tool": "msiexec", "shard": 12}
+{"rule": "proc_creation_win_msiexec_execute_dll.yml", "title": "Suspicious Msiexec Execute Arbitrary DLL", "tool": "msiexec", "shard": 5}
+{"rule": "proc_creation_win_msiexec_masquerading.yml", "title": "Potential MsiExec Masquerading", "tool": "msiexec", "shard": 19}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "arp", "shard": 6}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "net", "shard": 11}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "netstat", "shard": 18}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "nslookup", "shard": 13}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "route", "shard": 14}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "schtasks", "shard": 10}
+{"rule": "proc_creation_win_msra_process_injection.yml", "title": "Potential Process Injection Via Msra.EXE", "tool": "whoami", "shard": 1}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "bitsadmin", "shard": 3}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "netstat", "shard": 13}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "nltest", "shard": 8}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "ping", "shard": 12}
+{"rule": "proc_creation_win_msiexec_embedding.yml", "title": "Suspicious MsiExec Embedding Parent", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "regsvr32", "shard": 9}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "tasklist", "shard": 19}
+{"rule": "proc_creation_win_mssql_susp_child_process.yml", "title": "Suspicious Child Process Of SQL Server", "tool": "powershell", "shard": 6}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "net", "shard": 4}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "nltest", "shard": 16}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "netstat", "shard": 2}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "powershell", "shard": 15}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "tasklist", "shard": 2}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "whoami", "shard": 11}
+{"rule": "proc_creation_win_msiexec_install_remote.yml", "title": "Suspicious Msiexec Quiet Install From Remote Location", "tool": "msiexec", "shard": 9}
+{"rule": "proc_creation_win_net_share_unmount.yml", "title": "Unmount Share Via Net.EXE", "tool": "net", "shard": 11}
+{"rule": "proc_creation_win_net_start_service.yml", "title": "Start Windows Service Via Net.EXE", "tool": "net", "shard": 18}
+{"rule": "proc_creation_win_net_stop_service.yml", "title": "Stop Windows Service Via Net.EXE", "tool": "net", "shard": 7}
+{"rule": "proc_creation_win_net_use_mount_admin_share.yml", "title": "Windows Admin Share Mount Via Net.EXE", "tool": "net", "shard": 9}
+{"rule": "proc_creation_win_net_use_mount_internet_share.yml", "title": "Windows Internet Hosted WebDav Share Mount Via Net.EXE", "tool": "net", "shard": 13}
+{"rule": "proc_creation_win_net_use_mount_share.yml", "title": "Windows Share Mount Via Net.EXE", "tool": "net", "shard": 14}
+{"rule": "proc_creation_win_net_use_network_connections_discovery.yml", "title": "System Network Connections Discovery Via Net.EXE", "tool": "net", "shard": 11}
+{"rule": "proc_creation_win_net_use_password_plaintext.yml", "title": "Password Provided In Command Line Of Net.EXE", "tool": "net", "shard": 17}
+{"rule": "proc_creation_win_net_user_add.yml", "title": "New User Created Via Net.EXE", "tool": "net", "shard": 12}
+{"rule": "proc_creation_win_net_user_add_never_expire.yml", "title": "New User Created Via Net.EXE With Never Expire Option", "tool": "net", "shard": 3}
+{"rule": "proc_creation_win_mssql_veaam_susp_child_processes.yml", "title": "Suspicious Child Process Of Veeam Dabatase", "tool": "ping", "shard": 15}
+{"rule": "proc_creation_win_net_view_share_and_sessions_enum.yml", "title": "Share And Session Enumeration Using Net.EXE", "tool": "net", "shard": 16}
+{"rule": "proc_creation_win_net_groups_and_accounts_recon.yml", "title": "Suspicious Group And Account Reconnaissance Activity Using Net.EXE", "tool": "net", "shard": 8}
+{"rule": "proc_creation_win_netsh_fw_add_rule.yml", "title": "New Firewall Rule Added Via Netsh.EXE", "tool": "netsh", "shard": 4}
+{"rule": "proc_creation_win_netsh_fw_allow_rdp.yml", "title": "RDP Connection Allowed Via Netsh.EXE", "tool": "netsh", "shard": 18}
+{"rule": "proc_creation_win_net_user_default_accounts_manipulation.yml", "title": "Suspicious Manipulation Of Default Accounts Via Net.EXE", "tool": "net", "shard": 9}
+{"rule": "proc_creation_win_netsh_fw_disable.yml", "title": "Firewall Disabled via Netsh.EXE", "tool": "netsh", "shard": 6}
+{"rule": "proc_creation_win_netsh_fw_enable_group_rule.yml", "title": "Netsh Allow Group Policy on Microsoft Defender Firewall", "tool": "netsh", "shard": 6}
+{"rule": "proc_creation_win_netsh_fw_rules_discovery.yml", "title": "Firewall Configuration Discovery Via Netsh.EXE", "tool": "netsh", "shard": 15}
+{"rule": "proc_creation_win_netsh_fw_allow_program_in_susp_location.yml", "title": "Suspicious Program Location Whitelisted In Firewall Via Netsh.EXE", "tool": "netsh", "shard": 3}
+{"rule": "proc_creation_win_netsh_fw_set_rule.yml", "title": "Firewall Rule Update Via Netsh.EXE", "tool": "netsh", "shard": 18}
+{"rule": "proc_creation_win_netsh_helper_dll_persistence.yml", "title": "Potential Persistence Via Netsh Helper DLL", "tool": "netsh", "shard": 16}
+{"rule": "proc_creation_win_netsh_packet_capture.yml", "title": "New Network Trace Capture Started Via Netsh.EXE", "tool": "netsh", "shard": 19}
+{"rule": "proc_creation_win_netsh_port_forwarding.yml", "title": "New Port Forwarding Rule Added Via Netsh.EXE", "tool": "netsh", "shard": 18}
+{"rule": "proc_creation_win_netsh_port_forwarding_3389.yml", "title": "RDP Port Forwarding Rule Added Via Netsh.EXE", "tool": "netsh", "shard": 17}
+{"rule": "proc_creation_win_nltest_execution.yml", "title": "Nltest.EXE Execution", "tool": "nltest", "shard": 8}
+{"rule": "proc_creation_win_nltest_recon.yml", "title": "Potential Recon Activity Via Nltest.EXE", "tool": "nltest", "shard": 8}
+{"rule": "proc_creation_win_netsh_wifi_credential_harvesting.yml", "title": "Harvesting Of Wifi Credentials Via Netsh.EXE", "tool": "netsh", "shard": 7}
+{"rule": "proc_creation_win_office_onenote_embedded_script_execution.yml", "title": "OneNote.EXE Execution of Malicious Embedded Scripts", "tool": "cscript", "shard": 14}
+{"rule": "proc_creation_win_office_onenote_embedded_script_execution.yml", "title": "OneNote.EXE Execution of Malicious Embedded Scripts", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_office_onenote_embedded_script_execution.yml", "title": "OneNote.EXE Execution of Malicious Embedded Scripts", "tool": "wscript", "shard": 13}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "bitsadmin", "shard": 4}
+{"rule": "proc_creation_win_nslookup_poweshell_download.yml", "title": "Nslookup PowerShell Download Cradle - ProcessCreation", "tool": "nslookup", "shard": 12}
+{"rule": "proc_creation_win_netsh_fw_delete_rule.yml", "title": "Firewall Rule Deleted Via Netsh.EXE", "tool": "netsh", "shard": 19}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "cmstp", "shard": 12}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "cscript", "shard": 8}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "forfiles", "shard": 13}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "msbuild", "shard": 12}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "msiexec", "shard": 10}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "regsvr32", "shard": 9}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "certutil", "shard": 14}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "schtasks", "shard": 11}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "wmic", "shard": 1}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "cscript", "shard": 12}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "forfiles", "shard": 0}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "msbuild", "shard": 4}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "msiexec", "shard": 3}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "regsvr32", "shard": 15}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "wmic", "shard": 2}
+{"rule": "proc_creation_win_office_outlook_susp_child_processes.yml", "title": "Suspicious Outlook Child Process", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "bitsadmin", "shard": 17}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "certutil", "shard": 16}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "cmstp", "shard": 19}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "cscript", "shard": 6}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "curl", "shard": 1}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "forfiles", "shard": 11}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "msbuild", "shard": 18}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "msiexec", "shard": 13}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "regsvr32", "shard": 10}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "schtasks", "shard": 1}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_office_susp_child_processes.yml", "title": "Suspicious Microsoft Office Child Process", "tool": "wscript", "shard": 12}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "certutil", "shard": 8}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "csc", "shard": 0}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "cscript", "shard": 13}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "wscript", "shard": 15}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "regsvr32", "shard": 8}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "wmic", "shard": 14}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_pdqdeploy_runner_susp_children.yml", "title": "Potentially Suspicious Execution Of PDQDeployRunner", "tool": "msiexec", "shard": 9}
+{"rule": "proc_creation_win_powershell_aadinternals_cmdlets_execution.yml", "title": "AADInternals PowerShell Cmdlets Execution - ProccessCreation", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_powershell_active_directory_module_dll_import.yml", "title": "Potential Active Directory Enumeration Using AD Module - ProcCreation", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_powershell_add_windows_capability.yml", "title": "Add Windows Capability Via PowerShell Cmdlet", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_powershell_adsi_create_user.yml", "title": "New User Account Creation Attempt Via ADSI in CommandLine", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_powershell_applocker_policy_discovery_via_get_applockerpolicy.yml", "title": "PowerShell AppLocker Policy Discovery Via Get-AppLockerPolicy", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_powershell_base64_encoded_cmd.yml", "title": "Suspicious Encoded PowerShell Command Line", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_powershell_base64_encoded_cmd_patterns.yml", "title": "Suspicious PowerShell Encoded Command Patterns", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_ping_hex_ip.yml", "title": "Ping Hex IP", "tool": "ping", "shard": 18}
+{"rule": "proc_creation_win_powershell_base64_invoke.yml", "title": "PowerShell Base64 Encoded Invoke Keyword", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_powershell_base64_hidden_flag.yml", "title": "Malicious Base64 Encoded PowerShell Keywords in Command Lines", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_powershell_base64_wmi_classes.yml", "title": "PowerShell Base64 Encoded WMI Classes", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_powershell_cmdlet_invocation_via_exported_commands_array_index.yml", "title": "PowerShell Dynamic Module Invocation Via ExportedCommands Array Index", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_powershell_cmdline_convertto_securestring.yml", "title": "ConvertTo-SecureString Cmdlet Usage Via CommandLine", "tool": "powershell", "shard": 8}
+{"rule": "proc_creation_win_office_onenote_susp_child_processes.yml", "title": "Suspicious Microsoft OneNote Child Process", "tool": "curl", "shard": 1}
+{"rule": "proc_creation_win_powershell_cmdline_special_characters.yml", "title": "Potential PowerShell Command Line Obfuscation", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_powershell_cl_mutexverifiers.yml", "title": "Potential Script Proxy Execution Via CL_Mutexverifiers.ps1", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_powershell_comobject_msi.yml", "title": "Obfuscated PowerShell MSI Install via WindowsInstaller COM", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_powershell_computer_discovery_get_adcomputer.yml", "title": "Computer Discovery And Export Via Get-ADComputer Cmdlet", "tool": "powershell", "shard": 1}
+{"rule": "proc_creation_win_powershell_cmdline_reversed_strings.yml", "title": "Potential PowerShell Obfuscation Via Reversed Commands", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_powershell_decrypt_pattern.yml", "title": "PowerShell Execution With Potential Decryption Capabilities", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_powershell_disable_defender_av_security_monitoring.yml", "title": "Disable Windows Defender AV Security Monitoring", "tool": "powershell", "shard": 19}
+{"rule": "proc_creation_win_powershell_disable_defender_av_security_monitoring.yml", "title": "Disable Windows Defender AV Security Monitoring", "tool": "sc", "shard": 15}
+{"rule": "proc_creation_win_powershell_disable_firewall.yml", "title": "Windows Firewall Disabled via PowerShell", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_powershell_downgrade_attack.yml", "title": "Potential PowerShell Downgrade Attack", "tool": "powershell", "shard": 8}
+{"rule": "proc_creation_win_powershell_download_cradle_obfuscated.yml", "title": "Obfuscated PowerShell OneLiner Execution", "tool": "powershell", "shard": 2}
+{"rule": "proc_creation_win_powershell_download_patterns.yml", "title": "PowerShell Download Pattern", "tool": "powershell", "shard": 1}
+{"rule": "proc_creation_win_powershell_email_exfil.yml", "title": "Email Exifiltration Via Powershell", "tool": "powershell", "shard": 10}
+{"rule": "proc_creation_win_powershell_download_susp_file_sharing_domains.yml", "title": "Potentially Suspicious File Download From File Sharing Domain Via PowerShell.EXE", "tool": "powershell", "shard": 3}
+{"rule": "proc_creation_win_powershell_encode.yml", "title": "Suspicious Execution of Powershell with Base64", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_powershell_encoding_patterns.yml", "title": "Potential Encoded PowerShell Patterns In CommandLine", "tool": "powershell", "shard": 2}
+{"rule": "proc_creation_win_powershell_iex_patterns.yml", "title": "Suspicious PowerShell IEX Execution Patterns", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_powershell_install_unsigned_appx_packages.yml", "title": "Unsigned AppX Installation Attempt Using Add-AppxPackage", "tool": "powershell", "shard": 3}
+{"rule": "proc_creation_win_powershell_invoke_webrequest_direct_ip.yml", "title": "Suspicious Invoke-WebRequest Execution With DirectIP", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_powershell_invoke_webrequest_download.yml", "title": "Suspicious Invoke-WebRequest Execution", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_powershell_non_interactive_execution.yml", "title": "Non Interactive PowerShell Process Spawned", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_powershell_kerberos_kerberos_ticket_request_via_cli.yml", "title": "Suspicious Kerberos Ticket Request via CLI", "tool": "powershell", "shard": 1}
+{"rule": "proc_creation_win_powershell_reverse_shell_connection.yml", "title": "Potential Powershell ReverseShell Connection", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_powershell_comobject_msi_remote.yml", "title": "PowerShell MSI Install via WindowsInstaller COM From Remote Location", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_powershell_run_script_from_ads.yml", "title": "Run PowerShell Script from ADS", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_powershell_script_engine_parent.yml", "title": "Suspicious PowerShell Invocation From Script Engines", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_powershell_run_script_from_input_stream.yml", "title": "Run PowerShell Script from Redirected Input Stream", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_powershell_set_acl.yml", "title": "PowerShell Script Change Permission Via Set-Acl", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_powershell_public_folder.yml", "title": "Execution of Powershell Script in Public Folder", "tool": "powershell", "shard": 15}
+{"rule": "proc_creation_win_powershell_set_acl_susp_location.yml", "title": "PowerShell Set-Acl On Windows Folder", "tool": "powershell", "shard": 10}
+{"rule": "proc_creation_win_powershell_script_exec_from_temp_folder.yml", "title": "Potentially Suspicious Powershell Script Execution From Temp Folder", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_powershell_set_policies_to_unsecure_level.yml", "title": "Change PowerShell Policies to an Insecure Level", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_powershell_stop_service.yml", "title": "Stop Windows Service Via PowerShell Stop-Service", "tool": "powershell", "shard": 6}
+{"rule": "proc_creation_win_powershell_set_service_disabled.yml", "title": "Service StartupType Change Via PowerShell Set-Service", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_powershell_susp_parent_process.yml", "title": "Suspicious PowerShell Parent Process", "tool": "powershell", "shard": 19}
+{"rule": "proc_creation_win_powershell_uninstall_defender_feature.yml", "title": "Suspicious Uninstall of Windows Defender Feature via PowerShell", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_powershell_user_discovery_get_aduser.yml", "title": "User Discovery And Export Via Get-ADUser Cmdlet", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_powershell_webclient_casing.yml", "title": "Net WebClient Casing Anomalies", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_powershell_snapins_hafnium.yml", "title": "Exchange PowerShell Snap-Ins Usage", "tool": "powershell", "shard": 8}
+{"rule": "proc_creation_win_provlaunch_potential_abuse.yml", "title": "Potential Provlaunch.EXE Binary Proxy Execution Abuse", "tool": "cscript", "shard": 3}
+{"rule": "proc_creation_win_provlaunch_potential_abuse.yml", "title": "Potential Provlaunch.EXE Binary Proxy Execution Abuse", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_provlaunch_potential_abuse.yml", "title": "Potential Provlaunch.EXE Binary Proxy Execution Abuse", "tool": "regsvr32", "shard": 15}
+{"rule": "proc_creation_win_provlaunch_potential_abuse.yml", "title": "Potential Provlaunch.EXE Binary Proxy Execution Abuse", "tool": "wscript", "shard": 9}
+{"rule": "proc_creation_win_provlaunch_susp_child_process.yml", "title": "Suspicious Provlaunch.EXE Child Process", "tool": "cscript", "shard": 2}
+{"rule": "proc_creation_win_provlaunch_susp_child_process.yml", "title": "Suspicious Provlaunch.EXE Child Process", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_provlaunch_susp_child_process.yml", "title": "Suspicious Provlaunch.EXE Child Process", "tool": "regsvr32", "shard": 17}
+{"rule": "proc_creation_win_provlaunch_susp_child_process.yml", "title": "Suspicious Provlaunch.EXE Child Process", "tool": "wscript", "shard": 16}
+{"rule": "proc_creation_win_pua_adfind_execution.yml", "title": "PUA - AdFind.EXE Execution", "tool": "adfind", "shard": 19}
+{"rule": "proc_creation_win_query_session_exfil.yml", "title": "Query Usage To Exfil Data", "tool": "query", "shard": 6}
+{"rule": "proc_creation_win_powershell_susp_parameter_variation.yml", "title": "Suspicious PowerShell Parameter Substring", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_rdp_enable_or_disable_via_win32_terminalservicesetting_wmi_class.yml", "title": "RDP Enable or Disable via Win32_TerminalServiceSetting WMI Class", "tool": "powershell", "shard": 15}
+{"rule": "proc_creation_win_powershell_xor_commandline.yml", "title": "Suspicious XOR Encoded PowerShell Command", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_reg_add_safeboot.yml", "title": "Add SafeBoot Keys Via Reg Utility", "tool": "reg", "shard": 12}
+{"rule": "proc_creation_win_reg_add_run_key.yml", "title": "Potential Persistence Attempt Via Run Keys Using Reg.EXE", "tool": "reg", "shard": 3}
+{"rule": "proc_creation_win_reg_delete_runmru.yml", "title": "RunMRU Registry Key Deletion", "tool": "reg", "shard": 7}
+{"rule": "proc_creation_win_reg_delete_safeboot.yml", "title": "SafeBoot Registry Key Deleted Via Reg.EXE", "tool": "reg", "shard": 4}
+{"rule": "proc_creation_win_rdp_enable_or_disable_via_win32_terminalservicesetting_wmi_class.yml", "title": "RDP Enable or Disable via Win32_TerminalServiceSetting WMI Class", "tool": "wmic", "shard": 12}
+{"rule": "proc_creation_win_reg_delete_services.yml", "title": "Service Registry Key Deleted Via Reg.EXE", "tool": "reg", "shard": 3}
+{"rule": "proc_creation_win_reg_defender_exclusion.yml", "title": "Suspicious Windows Defender Folder Exclusion Added Via Reg.EXE", "tool": "reg", "shard": 14}
+{"rule": "proc_creation_win_reg_direct_asep_registry_keys_modification.yml", "title": "Direct Autorun Keys Modification", "tool": "reg", "shard": 4}
+{"rule": "proc_creation_win_reg_desktop_background_change.yml", "title": "Potentially Suspicious Desktop Background Change Using Reg.EXE", "tool": "reg", "shard": 14}
+{"rule": "proc_creation_win_reg_dumping_sensitive_hives.yml", "title": "Dumping of Sensitive Hives Via Reg.EXE", "tool": "reg", "shard": 5}
+{"rule": "proc_creation_win_reg_enable_windows_recall.yml", "title": "Windows Recall Feature Enabled Via Reg.EXE", "tool": "reg", "shard": 1}
+{"rule": "proc_creation_win_reg_enumeration_for_credentials_in_registry.yml", "title": "Enumeration for Credentials in Registry", "tool": "reg", "shard": 1}
+{"rule": "proc_creation_win_reg_import_from_suspicious_paths.yml", "title": "Potential Suspicious Registry File Imported Via Reg.EXE", "tool": "reg", "shard": 11}
+{"rule": "proc_creation_win_reg_machineguid.yml", "title": "Suspicious Query of MachineGUID", "tool": "reg", "shard": 11}
+{"rule": "proc_creation_win_reg_internal_tools_setting_tampering.yml", "title": "Registry Tampering Of Internal Tools Settings", "tool": "reg", "shard": 9}
+{"rule": "proc_creation_win_reg_modify_group_policy_settings.yml", "title": "Modify Group Policy Settings", "tool": "reg", "shard": 2}
+{"rule": "proc_creation_win_reg_disable_defender_wmi_autologger.yml", "title": "Disabling Windows Defender WMI Autologger Session via Reg.exe", "tool": "reg", "shard": 10}
+{"rule": "proc_creation_win_reg_query_registry.yml", "title": "Potential Configuration And Service Reconnaissance Via Reg.EXE", "tool": "reg", "shard": 16}
+{"rule": "proc_creation_win_reg_service_imagepath_change.yml", "title": "Changing Existing Service ImagePath Value Via Reg.EXE", "tool": "reg", "shard": 7}
+{"rule": "proc_creation_win_reg_software_discovery.yml", "title": "Detected Windows Software Discovery", "tool": "reg", "shard": 15}
+{"rule": "proc_creation_win_reg_screensaver.yml", "title": "Suspicious ScreenSave Change by Reg.exe", "tool": "reg", "shard": 18}
+{"rule": "proc_creation_win_reg_susp_paths.yml", "title": "Reg Add Suspicious Paths", "tool": "reg", "shard": 15}
+{"rule": "proc_creation_win_reg_system_language_discovery.yml", "title": "System Language Discovery via Reg.Exe", "tool": "reg", "shard": 15}
+{"rule": "proc_creation_win_reg_system_restore_modification.yml", "title": "System Restore Registry Modification via CommandLine", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_reg_system_restore_modification.yml", "title": "System Restore Registry Modification via CommandLine", "tool": "reg", "shard": 17}
+{"rule": "proc_creation_win_regedit_export_critical_keys.yml", "title": "Exports Critical Registry Keys To a File", "tool": "regedit", "shard": 10}
+{"rule": "proc_creation_win_reg_rdp_keys_tamper.yml", "title": "Potential Tampering With RDP Related Registry Keys Via Reg.EXE", "tool": "reg", "shard": 14}
+{"rule": "proc_creation_win_regedit_export_keys.yml", "title": "Exports Registry Key To a File", "tool": "regedit", "shard": 10}
+{"rule": "proc_creation_win_regedit_import_keys_ads.yml", "title": "Imports Registry Key From an ADS", "tool": "regedit", "shard": 13}
+{"rule": "proc_creation_win_regedit_trustedinstaller.yml", "title": "Regedit as Trusted Installer", "tool": "regedit", "shard": 11}
+{"rule": "proc_creation_win_reg_windows_defender_tamper.yml", "title": "Suspicious Windows Defender Registry Key Tampering Via Reg.EXE", "tool": "reg", "shard": 15}
+{"rule": "proc_creation_win_regedit_import_keys.yml", "title": "Imports Registry Key From a File", "tool": "regedit", "shard": 9}
+{"rule": "proc_creation_win_registry_special_accounts_hide_user.yml", "title": "Hiding User Account Via SpecialAccounts Registry Key - CommandLine", "tool": "reg", "shard": 2}
+{"rule": "proc_creation_win_regsvr32_flags_anomaly.yml", "title": "Potential Regsvr32 Commandline Flag Anomaly", "tool": "regsvr32", "shard": 2}
+{"rule": "proc_creation_win_registry_export_of_thirdparty_creds.yml", "title": "Registry Export of Third-Party Credentials", "tool": "reg", "shard": 10}
+{"rule": "proc_creation_win_regsvr32_network_pattern.yml", "title": "Potentially Suspicious Regsvr32 HTTP/FTP Pattern", "tool": "regsvr32", "shard": 18}
+{"rule": "proc_creation_win_regsvr32_http_ip_pattern.yml", "title": "Potentially Suspicious Regsvr32 HTTP IP Pattern", "tool": "regsvr32", "shard": 8}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "cscript", "shard": 14}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "net", "shard": 11}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "nltest", "shard": 10}
+{"rule": "proc_creation_win_regsvr32_remote_share.yml", "title": "Suspicious Regsvr32 Execution From Remote Share", "tool": "regsvr32", "shard": 15}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "reg", "shard": 5}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_regsvr32_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of Regsvr32", "tool": "wscript", "shard": 16}
+{"rule": "proc_creation_win_registry_enumeration_for_credentials_cli.yml", "title": "Enumeration for 3rd Party Creds From CLI", "tool": "reg", "shard": 11}
+{"rule": "proc_creation_win_regsvr32_susp_extensions.yml", "title": "Regsvr32 DLL Execution With Suspicious File Extension", "tool": "regsvr32", "shard": 6}
+{"rule": "proc_creation_win_regsvr32_susp_exec_path_2.yml", "title": "Regsvr32 Execution From Highly Suspicious Location", "tool": "regsvr32", "shard": 12}
+{"rule": "proc_creation_win_regsvr32_uncommon_extension.yml", "title": "Regsvr32 DLL Execution With Uncommon Extension", "tool": "regsvr32", "shard": 13}
+{"rule": "proc_creation_win_remote_access_tools_meshagent_exec.yml", "title": "Remote Access Tool - MeshAgent Command Execution via MeshCentral", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "bitsadmin", "shard": 10}
+{"rule": "proc_creation_win_regsvr32_susp_exec_path_1.yml", "title": "Regsvr32 Execution From Potential Suspicious Location", "tool": "regsvr32", "shard": 7}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "curl", "shard": 13}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "nltest", "shard": 1}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "net", "shard": 8}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "wevtutil", "shard": 12}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_remote_execution_susp.yml", "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_remote_access_tools_screenconnect_webshell.yml", "title": "Remote Access Tool - ScreenConnect Server Web Shell Execution", "tool": "csc", "shard": 4}
+{"rule": "proc_creation_win_remote_time_discovery.yml", "title": "Discovery of a System Time", "tool": "w32tm", "shard": 3}
+{"rule": "proc_creation_win_remote_time_discovery.yml", "title": "Discovery of a System Time", "tool": "net", "shard": 16}
+{"rule": "proc_creation_win_renamed_binary.yml", "title": "Potential Defense Evasion Via Binary Rename", "tool": "net", "shard": 5}
+{"rule": "proc_creation_win_renamed_binary.yml", "title": "Potential Defense Evasion Via Binary Rename", "tool": "netsh", "shard": 15}
+{"rule": "proc_creation_win_renamed_binary.yml", "title": "Potential Defense Evasion Via Binary Rename", "tool": "wevtutil", "shard": 9}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "certutil", "shard": 2}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "cmstp", "shard": 7}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "cscript", "shard": 17}
+{"rule": "proc_creation_win_renamed_adfind.yml", "title": "Renamed AdFind Execution", "tool": "adfind", "shard": 18}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "msiexec", "shard": 16}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "psexec", "shard": 19}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "reg", "shard": 6}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "regsvr32", "shard": 18}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "wmic", "shard": 13}
+{"rule": "proc_creation_win_renamed_binary_highly_relevant.yml", "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries", "tool": "wscript", "shard": 14}
+{"rule": "proc_creation_win_renamed_curl.yml", "title": "Renamed CURL.EXE Execution", "tool": "curl", "shard": 17}
+{"rule": "proc_creation_win_renamed_ftp.yml", "title": "Renamed FTP.EXE Execution", "tool": "ftp", "shard": 10}
+{"rule": "proc_creation_win_renamed_sysinternals_procdump.yml", "title": "Renamed ProcDump Execution", "tool": "procdump", "shard": 19}
+{"rule": "proc_creation_win_renamed_whoami.yml", "title": "Renamed Whoami Execution", "tool": "whoami", "shard": 1}
+{"rule": "proc_creation_win_rpcping_credential_capture.yml", "title": "Capture Credentials with Rpcping.exe", "tool": "rpcping", "shard": 1}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "bitsadmin", "shard": 8}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "cscript", "shard": 12}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "curl", "shard": 15}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "msiexec", "shard": 0}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "regsvr32", "shard": 3}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "schtasks", "shard": 5}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "wmic", "shard": 15}
+{"rule": "proc_creation_win_rundll32_susp_shellexec_ordinal_execution.yml", "title": "Suspicious ShellExec_RunDLL Call Via Ordinal", "tool": "wscript", "shard": 9}
+{"rule": "proc_creation_win_sc_change_sevice_image_path_by_non_admin.yml", "title": "Possible Privilege Escalation via Weak Service Permissions", "tool": "sc", "shard": 2}
+{"rule": "proc_creation_win_sc_create_service.yml", "title": "New Service Creation Using Sc.EXE", "tool": "sc", "shard": 7}
+{"rule": "proc_creation_win_sc_disable_service.yml", "title": "Service StartupType Change Via Sc.EXE", "tool": "sc", "shard": 15}
+{"rule": "proc_creation_win_regsvr32_susp_parent.yml", "title": "Scripting/CommandLine Process Spawned Regsvr32", "tool": "regsvr32", "shard": 16}
+{"rule": "proc_creation_win_sc_query_interesting_services.yml", "title": "Interesting Service Enumeration Via Sc.EXE", "tool": "sc", "shard": 17}
+{"rule": "proc_creation_win_sc_sdset_allow_service_changes.yml", "title": "Allow Service Access Using Security Descriptor Tampering Via Sc.EXE", "tool": "sc", "shard": 16}
+{"rule": "proc_creation_win_sc_sdset_deny_service_access.yml", "title": "Deny Service Access Using Security Descriptor Tampering Via Sc.EXE", "tool": "sc", "shard": 19}
+{"rule": "proc_creation_win_sc_sdset_hide_sevices.yml", "title": "Service DACL Abuse To Hide Services Via Sc.EXE", "tool": "sc", "shard": 6}
+{"rule": "proc_creation_win_sc_sdset_modification.yml", "title": "Service Security Descriptor Tampering Via Sc.EXE", "tool": "sc", "shard": 11}
+{"rule": "proc_creation_win_sc_service_path_modification.yml", "title": "Suspicious Service Path Modification", "tool": "sc", "shard": 4}
+{"rule": "proc_creation_win_sc_stop_service.yml", "title": "Stop Windows Service Via Sc.EXE", "tool": "sc", "shard": 18}
+{"rule": "proc_creation_win_renamed_schtasks_execution.yml", "title": "Renamed Schtasks Execution", "tool": "schtasks", "shard": 10}
+{"rule": "proc_creation_win_sc_new_kernel_driver.yml", "title": "New Kernel Driver Via SC.EXE", "tool": "sc", "shard": 12}
+{"rule": "proc_creation_win_schtasks_appdata_local_system.yml", "title": "Suspicious Schtasks Execution AppData Folder", "tool": "schtasks", "shard": 16}
+{"rule": "proc_creation_win_schtasks_creation_temp_folder.yml", "title": "Suspicious Scheduled Task Creation Involving Temp Folder", "tool": "schtasks", "shard": 17}
+{"rule": "proc_creation_win_schtasks_curl_and_powershell_combo.yml", "title": "Scheduled Task Creation with Curl and PowerShell Execution Combo", "tool": "schtasks", "shard": 2}
+{"rule": "proc_creation_win_schtasks_creation.yml", "title": "Scheduled Task Creation Via Schtasks.EXE", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_schtasks_delete_all.yml", "title": "Delete All Scheduled Tasks", "tool": "schtasks", "shard": 13}
+{"rule": "proc_creation_win_schtasks_delete.yml", "title": "Delete Important Scheduled Task", "tool": "schtasks", "shard": 19}
+{"rule": "proc_creation_win_schtasks_disable.yml", "title": "Disable Important Scheduled Task", "tool": "schtasks", "shard": 5}
+{"rule": "proc_creation_win_schtasks_folder_combos.yml", "title": "Schtasks From Suspicious Folders", "tool": "schtasks", "shard": 18}
+{"rule": "proc_creation_win_schtasks_env_folder.yml", "title": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE", "tool": "schtasks", "shard": 11}
+{"rule": "proc_creation_win_schtasks_change.yml", "title": "Suspicious Modification Of Scheduled Tasks", "tool": "schtasks", "shard": 17}
+{"rule": "proc_creation_win_schtasks_openssh_tunnelling.yml", "title": "Potential SSH Tunnel Persistence Install Using A Scheduled Task", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_schtasks_persistence_windows_telemetry.yml", "title": "Potential Persistence Via Microsoft Compatibility Appraiser", "tool": "schtasks", "shard": 5}
+{"rule": "proc_creation_win_schtasks_guid_task_name.yml", "title": "Suspicious Scheduled Task Name As GUID", "tool": "schtasks", "shard": 8}
+{"rule": "proc_creation_win_schtasks_reg_loader_encoded.yml", "title": "Scheduled Task Executing Encoded Payload from Registry", "tool": "schtasks", "shard": 2}
+{"rule": "proc_creation_win_schtasks_schedule_type.yml", "title": "Suspicious Schtasks Schedule Types", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_schtasks_schedule_type_system.yml", "title": "Suspicious Schtasks Schedule Type With High Privileges", "tool": "schtasks", "shard": 12}
+{"rule": "proc_creation_win_schtasks_one_time_only_midnight_task.yml", "title": "Uncommon One Time Only Scheduled Task At 00:00", "tool": "schtasks", "shard": 12}
+{"rule": "proc_creation_win_schtasks_susp_pattern.yml", "title": "Suspicious Command Patterns In Scheduled Task Creation", "tool": "schtasks", "shard": 19}
+{"rule": "proc_creation_win_schtasks_schedule_via_masqueraded_xml_file.yml", "title": "Suspicious Scheduled Task Creation via Masqueraded XML File", "tool": "schtasks", "shard": 11}
+{"rule": "proc_creation_win_schtasks_reg_loader.yml", "title": "Scheduled Task Executing Payload from Registry", "tool": "schtasks", "shard": 7}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "cscript", "shard": 14}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "msbuild", "shard": 10}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "msiexec", "shard": 1}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "powershell", "shard": 8}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "regsvr32", "shard": 12}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "schtasks", "shard": 0}
+{"rule": "proc_creation_win_scrcons_susp_child_process.yml", "title": "Script Event Consumer Spawning Process", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_sdiagnhost_susp_child.yml", "title": "Sdiagnhost Calling Suspicious Child Process", "tool": "cscript", "shard": 16}
+{"rule": "proc_creation_win_sdiagnhost_susp_child.yml", "title": "Sdiagnhost Calling Suspicious Child Process", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_schtasks_system.yml", "title": "Schtasks Creation Or Modification With SYSTEM Privileges", "tool": "schtasks", "shard": 8}
+{"rule": "proc_creation_win_sdiagnhost_susp_child.yml", "title": "Sdiagnhost Calling Suspicious Child Process", "tool": "regsvr32", "shard": 18}
+{"rule": "proc_creation_win_sdiagnhost_susp_child.yml", "title": "Sdiagnhost Calling Suspicious Child Process", "tool": "taskkill", "shard": 17}
+{"rule": "proc_creation_win_secedit_execution.yml", "title": "Potential Suspicious Activity Using SeCEdit", "tool": "secedit", "shard": 3}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "cscript", "shard": 3}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "forfiles", "shard": 5}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "msiexec", "shard": 15}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "regsvr32", "shard": 2}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "schtasks", "shard": 7}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "wmic", "shard": 17}
+{"rule": "proc_creation_win_servu_susp_child_process.yml", "title": "Suspicious Serv-U Process Pattern", "tool": "wscript", "shard": 16}
+{"rule": "proc_creation_win_sdiagnhost_susp_child.yml", "title": "Sdiagnhost Calling Suspicious Child Process", "tool": "wscript", "shard": 10}
+{"rule": "proc_creation_win_schtasks_system_process.yml", "title": "Scheduled Task Creation Masquerading as System Processes", "tool": "schtasks", "shard": 9}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "bitsadmin", "shard": 3}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "bcdedit", "shard": 4}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "certutil", "shard": 13}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "cipher", "shard": 19}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "findstr", "shard": 19}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "curl", "shard": 6}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "fsutil", "shard": 17}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "net", "shard": 7}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "netsh", "shard": 8}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "nltest", "shard": 15}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "query", "shard": 13}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "sc", "shard": 10}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "taskkill", "shard": 19}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "schtasks", "shard": 19}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "reg", "shard": 16}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "wmic", "shard": 19}
+{"rule": "proc_creation_win_stordiag_susp_child_process.yml", "title": "Execution via stordiag.exe", "tool": "fltmc", "shard": 19}
+{"rule": "proc_creation_win_stordiag_susp_child_process.yml", "title": "Execution via stordiag.exe", "tool": "schtasks", "shard": 6}
+{"rule": "proc_creation_win_susp_abusing_debug_privilege.yml", "title": "Abused Debug Privilege by Arbitrary Parent Processes", "tool": "powershell", "shard": 2}
+{"rule": "proc_creation_win_susp_always_install_elevated_windows_installer.yml", "title": "Always Install Elevated Windows Installer", "tool": "msiexec", "shard": 12}
+{"rule": "proc_creation_win_susp_appx_execution.yml", "title": "Potentially Suspicious Windows App Activity", "tool": "cscript", "shard": 10}
+{"rule": "proc_creation_win_susp_appx_execution.yml", "title": "Potentially Suspicious Windows App Activity", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_susp_appx_execution.yml", "title": "Potentially Suspicious Windows App Activity", "tool": "regsvr32", "shard": 18}
+{"rule": "proc_creation_win_susp_appx_execution.yml", "title": "Potentially Suspicious Windows App Activity", "tool": "wscript", "shard": 2}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "whoami", "shard": 17}
+{"rule": "proc_creation_win_susp_bad_opsec_sacrificial_processes.yml", "title": "Bad Opsec Defaults Sacrificial Processes With Improper Arguments", "tool": "regsvr32", "shard": 9}
+{"rule": "proc_creation_win_susp_cli_obfuscation_unicode_img.yml", "title": "Potential CommandLine Obfuscation Using Unicode Characters From Suspicious Image", "tool": "cscript", "shard": 1}
+{"rule": "proc_creation_win_spoolsv_susp_child_processes.yml", "title": "Suspicious Spool Service Child Process", "tool": "wevtutil", "shard": 19}
+{"rule": "proc_creation_win_susp_cli_obfuscation_unicode_img.yml", "title": "Potential CommandLine Obfuscation Using Unicode Characters From Suspicious Image", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_susp_cli_obfuscation_unicode_img.yml", "title": "Potential CommandLine Obfuscation Using Unicode Characters From Suspicious Image", "tool": "powershell", "shard": 18}
+{"rule": "proc_creation_win_susp_automated_collection.yml", "title": "Automated Collection Command Prompt", "tool": "findstr", "shard": 7}
+{"rule": "proc_creation_win_susp_copy_browser_data.yml", "title": "Potential Browser Data Stealing", "tool": "xcopy", "shard": 12}
+{"rule": "proc_creation_win_susp_copy_browser_data.yml", "title": "Potential Browser Data Stealing", "tool": "robocopy", "shard": 14}
+{"rule": "proc_creation_win_susp_copy_lateral_movement.yml", "title": "Copy From Or To Admin Share Or Sysvol Folder", "tool": "xcopy", "shard": 8}
+{"rule": "proc_creation_win_susp_copy_lateral_movement.yml", "title": "Copy From Or To Admin Share Or Sysvol Folder", "tool": "robocopy", "shard": 9}
+{"rule": "proc_creation_win_susp_copy_lateral_movement.yml", "title": "Copy From Or To Admin Share Or Sysvol Folder", "tool": "powershell", "shard": 15}
+{"rule": "proc_creation_win_susp_copy_system_dir.yml", "title": "Suspicious Copy From or To System Directory", "tool": "robocopy", "shard": 5}
+{"rule": "proc_creation_win_susp_copy_system_dir.yml", "title": "Suspicious Copy From or To System Directory", "tool": "powershell", "shard": 12}
+{"rule": "proc_creation_win_susp_copy_system_dir_lolbin.yml", "title": "LOL-Binary Copied From System Directory", "tool": "powershell", "shard": 6}
+{"rule": "proc_creation_win_susp_copy_system_dir.yml", "title": "Suspicious Copy From or To System Directory", "tool": "xcopy", "shard": 19}
+{"rule": "proc_creation_win_susp_copy_system_dir_lolbin.yml", "title": "LOL-Binary Copied From System Directory", "tool": "robocopy", "shard": 14}
+{"rule": "proc_creation_win_susp_data_exfiltration_via_cli.yml", "title": "Potential Data Exfiltration Activity Via CommandLine Tools", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_susp_copy_system_dir_lolbin.yml", "title": "LOL-Binary Copied From System Directory", "tool": "xcopy", "shard": 11}
+{"rule": "proc_creation_win_susp_elavated_msi_spawned_shell.yml", "title": "Always Install Elevated MSI Spawned Cmd And Powershell", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_susp_data_exfiltration_via_cli.yml", "title": "Potential Data Exfiltration Activity Via CommandLine Tools", "tool": "curl", "shard": 10}
+{"rule": "proc_creation_win_susp_electron_app_children.yml", "title": "Suspicious Electron Application Child Processes", "tool": "cscript", "shard": 11}
+{"rule": "proc_creation_win_susp_electron_app_children.yml", "title": "Suspicious Electron Application Child Processes", "tool": "regsvr32", "shard": 18}
+{"rule": "proc_creation_win_susp_electron_app_children.yml", "title": "Suspicious Electron Application Child Processes", "tool": "whoami", "shard": 5}
+{"rule": "proc_creation_win_susp_electron_app_children.yml", "title": "Suspicious Electron Application Child Processes", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_susp_electron_app_children.yml", "title": "Suspicious Electron Application Child Processes", "tool": "wscript", "shard": 17}
+{"rule": "proc_creation_win_susp_etw_trace_evasion.yml", "title": "ETW Trace Evasion Activity", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_susp_etw_trace_evasion.yml", "title": "ETW Trace Evasion Activity", "tool": "wevtutil", "shard": 6}
+{"rule": "proc_creation_win_susp_elevated_system_shell_uncommon_parent.yml", "title": "Elevated System Shell Spawned From Uncommon Parent Location", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_susp_download_office_domain.yml", "title": "Suspicious Download from Office Domain", "tool": "curl", "shard": 11}
+{"rule": "proc_creation_win_susp_eventlog_clear.yml", "title": "Suspicious Eventlog Clearing or Configuration Change Activity", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_susp_eventlog_clear.yml", "title": "Suspicious Eventlog Clearing or Configuration Change Activity", "tool": "wevtutil", "shard": 19}
+{"rule": "proc_creation_win_susp_eventlog_clear.yml", "title": "Suspicious Eventlog Clearing or Configuration Change Activity", "tool": "wmic", "shard": 18}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "bitsadmin", "shard": 2}
+{"rule": "proc_creation_win_susp_eventlog_content_recon.yml", "title": "Potentially Suspicious EventLog Recon Activity Using Log Query Utilities", "tool": "wevtutil", "shard": 15}
+{"rule": "proc_creation_win_susp_eventlog_content_recon.yml", "title": "Potentially Suspicious EventLog Recon Activity Using Log Query Utilities", "tool": "wmic", "shard": 7}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "cscript", "shard": 10}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "regsvr32", "shard": 9}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "certutil", "shard": 3}
+{"rule": "proc_creation_win_susp_gather_network_info_execution.yml", "title": "Suspicious Reconnaissance Activity Via GatherNetworkInfo.VBS", "tool": "cscript", "shard": 18}
+{"rule": "proc_creation_win_susp_gather_network_info_execution.yml", "title": "Suspicious Reconnaissance Activity Via GatherNetworkInfo.VBS", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_susp_execution_from_public_folder_as_parent.yml", "title": "Potentially Suspicious Execution From Parent Process In Public Folder", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_susp_local_system_owner_account_discovery.yml", "title": "Local Accounts Discovery", "tool": "cmdkey", "shard": 15}
+{"rule": "proc_creation_win_susp_local_system_owner_account_discovery.yml", "title": "Local Accounts Discovery", "tool": "net", "shard": 18}
+{"rule": "proc_creation_win_susp_lolbin_exec_from_non_c_drive.yml", "title": "LOLBIN Execution From Abnormal Drive", "tool": "certutil", "shard": 13}
+{"rule": "proc_creation_win_susp_lolbin_exec_from_non_c_drive.yml", "title": "LOLBIN Execution From Abnormal Drive", "tool": "cmstp", "shard": 14}
+{"rule": "proc_creation_win_susp_lolbin_exec_from_non_c_drive.yml", "title": "LOLBIN Execution From Abnormal Drive", "tool": "cscript", "shard": 10}
+{"rule": "proc_creation_win_susp_lolbin_exec_from_non_c_drive.yml", "title": "LOLBIN Execution From Abnormal Drive", "tool": "regsvr32", "shard": 1}
+{"rule": "proc_creation_win_susp_lolbin_exec_from_non_c_drive.yml", "title": "LOLBIN Execution From Abnormal Drive", "tool": "wscript", "shard": 8}
+{"rule": "proc_creation_win_susp_obfuscated_ip_via_cli.yml", "title": "Obfuscated IP Via CLI", "tool": "arp", "shard": 0}
+{"rule": "proc_creation_win_susp_obfuscated_ip_via_cli.yml", "title": "Obfuscated IP Via CLI", "tool": "ping", "shard": 6}
+{"rule": "proc_creation_win_susp_powershell_execution_via_dll.yml", "title": "Potential PowerShell Execution Via DLL", "tool": "regsvr32", "shard": 8}
+{"rule": "proc_creation_win_susp_priv_escalation_via_named_pipe.yml", "title": "Privilege Escalation via Named Pipe Impersonation", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_susp_private_keys_recon.yml", "title": "Private Keys Reconnaissance Via CommandLine Tools", "tool": "findstr", "shard": 11}
+{"rule": "proc_creation_win_susp_private_keys_recon.yml", "title": "Private Keys Reconnaissance Via CommandLine Tools", "tool": "powershell", "shard": 4}
+{"rule": "proc_creation_win_susp_recon.yml", "title": "Recon Information for Export with Command Prompt", "tool": "sc", "shard": 12}
+{"rule": "proc_creation_win_susp_recon.yml", "title": "Recon Information for Export with Command Prompt", "tool": "wmic", "shard": 0}
+{"rule": "proc_creation_win_susp_registry_modification_of_ms_setting_protocol_handler.yml", "title": "Registry Modification of MS-settings Protocol Handler", "tool": "powershell", "shard": 7}
+{"rule": "proc_creation_win_susp_local_system_owner_account_discovery.yml", "title": "Local Accounts Discovery", "tool": "whoami", "shard": 19}
+{"rule": "proc_creation_win_susp_registry_modification_of_ms_setting_protocol_handler.yml", "title": "Registry Modification of MS-settings Protocol Handler", "tool": "reg", "shard": 18}
+{"rule": "proc_creation_win_susp_local_system_owner_account_discovery.yml", "title": "Local Accounts Discovery", "tool": "wmic", "shard": 13}
+{"rule": "proc_creation_win_susp_script_exec_from_env_folder.yml", "title": "Script Interpreter Execution From Suspicious Folder", "tool": "cscript", "shard": 17}
+{"rule": "proc_creation_win_susp_script_exec_from_env_folder.yml", "title": "Script Interpreter Execution From Suspicious Folder", "tool": "powershell", "shard": 11}
+{"rule": "proc_creation_win_susp_service_creation.yml", "title": "Suspicious New Service Creation", "tool": "sc", "shard": 2}
+{"rule": "proc_creation_win_susp_script_exec_from_env_folder.yml", "title": "Script Interpreter Execution From Suspicious Folder", "tool": "wscript", "shard": 18}
+{"rule": "proc_creation_win_susp_service_tamper.yml", "title": "Suspicious Windows Service Tampering", "tool": "net", "shard": 19}
+{"rule": "proc_creation_win_susp_service_tamper.yml", "title": "Suspicious Windows Service Tampering", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_susp_shadow_copies_creation.yml", "title": "Shadow Copies Creation Using Operating Systems Utilities", "tool": "powershell", "shard": 10}
+{"rule": "proc_creation_win_susp_shadow_copies_creation.yml", "title": "Shadow Copies Creation Using Operating Systems Utilities", "tool": "wmic", "shard": 13}
+{"rule": "proc_creation_win_susp_shadow_copies_deletion.yml", "title": "Shadow Copies Deletion Using Operating Systems Utilities", "tool": "powershell", "shard": 13}
+{"rule": "proc_creation_win_susp_service_tamper.yml", "title": "Suspicious Windows Service Tampering", "tool": "sc", "shard": 13}
+{"rule": "proc_creation_win_susp_shadow_copies_deletion.yml", "title": "Shadow Copies Deletion Using Operating Systems Utilities", "tool": "wmic", "shard": 17}
+{"rule": "proc_creation_win_susp_shell_spawn_susp_program.yml", "title": "Windows Shell/Scripting Processes Spawning Suspicious Programs", "tool": "bitsadmin", "shard": 6}
+{"rule": "proc_creation_win_susp_service_tamper.yml", "title": "Suspicious Windows Service Tampering", "tool": "wmic", "shard": 18}
+{"rule": "proc_creation_win_susp_shell_spawn_susp_program.yml", "title": "Windows Shell/Scripting Processes Spawning Suspicious Programs", "tool": "nslookup", "shard": 16}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "bcdedit", "shard": 4}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "bitsadmin", "shard": 3}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "certreq", "shard": 0}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "certutil", "shard": 5}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "cmstp", "shard": 15}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "cscript", "shard": 9}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "dism", "shard": 2}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "msiexec", "shard": 7}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "regsvr32", "shard": 16}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "schtasks", "shard": 19}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "wmic", "shard": 6}
+{"rule": "proc_creation_win_susp_system_exe_anomaly.yml", "title": "System File Execution Location Anomaly", "tool": "wscript", "shard": 11}
+{"rule": "proc_creation_win_susp_shell_spawn_susp_program.yml", "title": "Windows Shell/Scripting Processes Spawning Suspicious Programs", "tool": "certutil", "shard": 14}
+{"rule": "proc_creation_win_susp_shell_spawn_susp_program.yml", "title": "Windows Shell/Scripting Processes Spawning Suspicious Programs", "tool": "schtasks", "shard": 13}
+{"rule": "proc_creation_win_susp_system_user_anomaly.yml", "title": "Suspicious SYSTEM User Process Creation", "tool": "forfiles", "shard": 7}
+{"rule": "proc_creation_win_susp_system_user_anomaly.yml", "title": "Suspicious SYSTEM User Process Creation", "tool": "ping", "shard": 3}
+{"rule": "proc_creation_win_susp_velociraptor_child_process.yml", "title": "Suspicious Velociraptor Child Process", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_sysinternals_procdump.yml", "title": "Procdump Execution", "tool": "procdump", "shard": 18}
+{"rule": "proc_creation_win_sysinternals_psexec_execution.yml", "title": "Psexec Execution", "tool": "psexec", "shard": 13}
+{"rule": "proc_creation_win_sysinternals_tools_masquerading.yml", "title": "Potential Binary Impersonating Sysinternals Tools", "tool": "procdump", "shard": 14}
+{"rule": "proc_creation_win_sysinternals_tools_masquerading.yml", "title": "Potential Binary Impersonating Sysinternals Tools", "tool": "psexec", "shard": 10}
+{"rule": "proc_creation_win_takeown_recursive_own.yml", "title": "Suspicious Recursive Takeown", "tool": "takeown", "shard": 1}
+{"rule": "proc_creation_win_tar_compression.yml", "title": "Compressed File Creation Via Tar.EXE", "tool": "tar", "shard": 1}
+{"rule": "proc_creation_win_tar_extraction.yml", "title": "Compressed File Extraction Via Tar.EXE", "tool": "tar", "shard": 8}
+{"rule": "proc_creation_win_tasklist_module_enumeration.yml", "title": "Loaded Module Enumeration Via Tasklist.EXE", "tool": "tasklist", "shard": 12}
+{"rule": "proc_creation_win_uac_bypass_cmstp.yml", "title": "Bypass UAC via CMSTP", "tool": "cmstp", "shard": 17}
+{"rule": "proc_creation_win_uac_bypass_pkgmgr_dism.yml", "title": "UAC Bypass Using PkgMgr and DISM", "tool": "dism", "shard": 0}
+{"rule": "proc_creation_win_user_shell_folders_registry_modification.yml", "title": "User Shell Folders Registry Modification via CommandLine", "tool": "powershell", "shard": 15}
+{"rule": "proc_creation_win_susp_system_user_anomaly.yml", "title": "Suspicious SYSTEM User Process Creation", "tool": "cscript", "shard": 15}
+{"rule": "proc_creation_win_vaultcmd_list_creds.yml", "title": "Windows Credential Manager Access via VaultCmd", "tool": "vaultcmd", "shard": 4}
+{"rule": "proc_creation_win_vmware_vmtoolsd_susp_child_process.yml", "title": "VMToolsd Suspicious Child Process", "tool": "cscript", "shard": 3}
+{"rule": "proc_creation_win_vmware_vmtoolsd_susp_child_process.yml", "title": "VMToolsd Suspicious Child Process", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_vmware_vmtoolsd_susp_child_process.yml", "title": "VMToolsd Suspicious Child Process", "tool": "regsvr32", "shard": 5}
+{"rule": "proc_creation_win_vmware_vmtoolsd_susp_child_process.yml", "title": "VMToolsd Suspicious Child Process", "tool": "wscript", "shard": 15}
+{"rule": "proc_creation_win_user_shell_folders_registry_modification.yml", "title": "User Shell Folders Registry Modification via CommandLine", "tool": "reg", "shard": 2}
+{"rule": "proc_creation_win_vscode_child_processes_anomalies.yml", "title": "Potentially Suspicious Child Process Of VsCode", "tool": "powershell", "shard": 6}
+{"rule": "proc_creation_win_susp_system_user_anomaly.yml", "title": "Suspicious SYSTEM User Process Creation", "tool": "wscript", "shard": 12}
+{"rule": "proc_creation_win_vscode_child_processes_anomalies.yml", "title": "Potentially Suspicious Child Process Of VsCode", "tool": "cscript", "shard": 4}
+{"rule": "proc_creation_win_vscode_tunnel_remote_shell_.yml", "title": "Visual Studio Code Tunnel Shell Execution", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_vscode_child_processes_anomalies.yml", "title": "Potentially Suspicious Child Process Of VsCode", "tool": "regsvr32", "shard": 16}
+{"rule": "proc_creation_win_vulnerable_driver_blocklist_registry_tampering.yml", "title": "Vulnerable Driver Blocklist Registry Tampering Via CommandLine", "tool": "powershell", "shard": 16}
+{"rule": "proc_creation_win_w32tm.yml", "title": "Use of W32tm as Timer", "tool": "w32tm", "shard": 4}
+{"rule": "proc_creation_win_webdav_lnk_execution.yml", "title": "Potentially Suspicious WebDAV LNK Execution", "tool": "cscript", "shard": 9}
+{"rule": "proc_creation_win_webdav_lnk_execution.yml", "title": "Potentially Suspicious WebDAV LNK Execution", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_webdav_lnk_execution.yml", "title": "Potentially Suspicious WebDAV LNK Execution", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_webshell_hacking.yml", "title": "Webshell Hacking Activity Patterns", "tool": "adfind", "shard": 15}
+{"rule": "proc_creation_win_webshell_hacking.yml", "title": "Webshell Hacking Activity Patterns", "tool": "fsutil", "shard": 18}
+{"rule": "proc_creation_win_vscode_child_processes_anomalies.yml", "title": "Potentially Suspicious Child Process Of VsCode", "tool": "wscript", "shard": 15}
+{"rule": "proc_creation_win_webshell_hacking.yml", "title": "Webshell Hacking Activity Patterns", "tool": "procdump", "shard": 2}
+{"rule": "proc_creation_win_vulnerable_driver_blocklist_registry_tampering.yml", "title": "Vulnerable Driver Blocklist Registry Tampering Via CommandLine", "tool": "reg", "shard": 6}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "ipconfig", "shard": 11}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "net", "shard": 6}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "netstat", "shard": 17}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "findstr", "shard": 14}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "nslookup", "shard": 13}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "powershell", "shard": 17}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "schtasks", "shard": 10}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "tasklist", "shard": 1}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "whoami", "shard": 7}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "wevtutil", "shard": 14}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "wmic", "shard": 5}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "at", "shard": 8}
+{"rule": "proc_creation_win_webshell_recon_commands_and_processes.yml", "title": "Webshell Detection With Command Line Keywords", "tool": "ping", "shard": 13}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "bitsadmin", "shard": 17}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "arp", "shard": 15}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "nbtstat", "shard": 2}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "cscript", "shard": 19}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "net", "shard": 18}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "netsh", "shard": 16}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "certutil", "shard": 18}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "query", "shard": 10}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "nltest", "shard": 7}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "sc", "shard": 3}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "wmic", "shard": 9}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "reg", "shard": 7}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "wscript", "shard": 6}
+{"rule": "proc_creation_win_webshell_susp_process_spawned_from_webserver.yml", "title": "Suspicious Process By Web Server Process", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "net", "shard": 13}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "ipconfig", "shard": 4}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "cscript", "shard": 12}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "nslookup", "shard": 10}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "powershell", "shard": 19}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "whoami", "shard": 19}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "netstat", "shard": 16}
+{"rule": "proc_creation_win_where_browser_data_recon.yml", "title": "Suspicious Where Execution", "tool": "where", "shard": 6}
+{"rule": "proc_creation_win_whoami_all_execution.yml", "title": "Enumerate All Information With Whoami.EXE", "tool": "whoami", "shard": 2}
+{"rule": "proc_creation_win_whoami_execution_from_high_priv_process.yml", "title": "Whoami.EXE Execution From Privileged Process", "tool": "whoami", "shard": 7}
+{"rule": "proc_creation_win_whoami_groups_discovery.yml", "title": "Group Membership Reconnaissance Via Whoami.EXE", "tool": "whoami", "shard": 17}
+{"rule": "proc_creation_win_whoami_output.yml", "title": "Whoami.EXE Execution With Output Option", "tool": "whoami", "shard": 16}
+{"rule": "proc_creation_win_whoami_parent_anomaly.yml", "title": "Whoami.EXE Execution Anomaly", "tool": "whoami", "shard": 19}
+{"rule": "proc_creation_win_whoami_priv_discovery.yml", "title": "Security Privileges Enumeration Via Whoami.EXE", "tool": "whoami", "shard": 6}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "regsvr32", "shard": 13}
+{"rule": "proc_creation_win_wermgr_susp_child_process.yml", "title": "Suspicious Child Process Of Wermgr.EXE", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_windows_terminal_susp_children.yml", "title": "Suspicious WindowsTerminal Child Processes", "tool": "csc", "shard": 4}
+{"rule": "proc_creation_win_windows_terminal_susp_children.yml", "title": "Suspicious WindowsTerminal Child Processes", "tool": "certutil", "shard": 16}
+{"rule": "proc_creation_win_windows_terminal_susp_children.yml", "title": "Suspicious WindowsTerminal Child Processes", "tool": "cscript", "shard": 5}
+{"rule": "proc_creation_win_winget_add_custom_source.yml", "title": "Add New Download Source To Winget", "tool": "winget", "shard": 11}
+{"rule": "proc_creation_win_winget_add_insecure_custom_source.yml", "title": "Add Insecure Download Source To Winget", "tool": "winget", "shard": 9}
+{"rule": "proc_creation_win_winget_add_susp_custom_source.yml", "title": "Add Potential Suspicious New Download Source To Winget", "tool": "winget", "shard": 14}
+{"rule": "proc_creation_win_winget_local_install_via_manifest.yml", "title": "Install New Package Via Winget Local Manifest", "tool": "winget", "shard": 18}
+{"rule": "proc_creation_win_winrar_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of WinRAR.EXE", "tool": "cscript", "shard": 13}
+{"rule": "proc_creation_win_winrar_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of WinRAR.EXE", "tool": "powershell", "shard": 14}
+{"rule": "proc_creation_win_winrar_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of WinRAR.EXE", "tool": "regsvr32", "shard": 10}
+{"rule": "proc_creation_win_winrar_susp_child_process.yml", "title": "Potentially Suspicious Child Process Of WinRAR.EXE", "tool": "wscript", "shard": 1}
+{"rule": "proc_creation_win_winrm_execution_via_scripting_api_winrm_vbs.yml", "title": "Remote Code Execute via Winrm.vbs", "tool": "cscript", "shard": 1}
+{"rule": "proc_creation_win_winrm_susp_child_process.yml", "title": "Suspicious Processes Spawned by WinRM", "tool": "bitsadmin", "shard": 8}
+{"rule": "proc_creation_win_winrm_susp_child_process.yml", "title": "Suspicious Processes Spawned by WinRM", "tool": "certutil", "shard": 12}
+{"rule": "proc_creation_win_winrm_susp_child_process.yml", "title": "Suspicious Processes Spawned by WinRM", "tool": "powershell", "shard": 0}
+{"rule": "proc_creation_win_winrm_susp_child_process.yml", "title": "Suspicious Processes Spawned by WinRM", "tool": "schtasks", "shard": 4}
+{"rule": "proc_creation_win_winrm_susp_child_process.yml", "title": "Suspicious Processes Spawned by WinRM", "tool": "whoami", "shard": 3}
+{"rule": "proc_creation_win_wmi_password_never_expire.yml", "title": "Password Set to Never Expire via WMI", "tool": "wmic", "shard": 7}
+{"rule": "proc_creation_win_wmic_eventconsumer_creation.yml", "title": "NewActiveScriptEventConsumer Creation Attempt via Wmic.EXE", "tool": "wmic", "shard": 3}
+{"rule": "proc_creation_win_wmic_namespace_defender.yml", "title": "Potential Windows Defender Tampering Via Wmic.EXE", "tool": "wmic", "shard": 16}
+{"rule": "proc_creation_win_windows_terminal_susp_children.yml", "title": "Suspicious WindowsTerminal Child Processes", "tool": "regsvr32", "shard": 17}
+{"rule": "proc_creation_win_wmic_recon_computersystem.yml", "title": "Computer System Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 14}
+{"rule": "proc_creation_win_wmic_recon_csproduct.yml", "title": "Hardware Model Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 3}
+{"rule": "proc_creation_win_wmic_recon_group.yml", "title": "Local Groups Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 17}
+{"rule": "proc_creation_win_wmic_recon_hotfix.yml", "title": "Windows Hotfix Updates Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 13}
+{"rule": "proc_creation_win_wmic_recon_process.yml", "title": "Potential Process Reconnaissance via Wmic.EXE", "tool": "wmic", "shard": 19}
+{"rule": "proc_creation_win_windows_terminal_susp_children.yml", "title": "Suspicious WindowsTerminal Child Processes", "tool": "wscript", "shard": 12}
+{"rule": "proc_creation_win_wmic_process_creation.yml", "title": "Process Creation Attempt via Wmic.EXE", "tool": "wmic", "shard": 15}
+{"rule": "proc_creation_win_wmic_recon_product_class.yml", "title": "Potential Product Class Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 4}
+{"rule": "proc_creation_win_wmic_recon_system_info_uncommon.yml", "title": "Uncommon System Information Discovery Via Wmic.EXE", "tool": "wmic", "shard": 4}
+{"rule": "proc_creation_win_wmic_recon_unquoted_service_search.yml", "title": "Potential Unquoted Service Path Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_wmic_recon_product.yml", "title": "Potential Product Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 1}
+{"rule": "proc_creation_win_wmic_remote_execution.yml", "title": "WMIC Remote Command Execution", "tool": "wmic", "shard": 0}
+{"rule": "proc_creation_win_wmic_service_manipulation.yml", "title": "Service Started/Stopped Via Wmic.EXE", "tool": "wmic", "shard": 7}
+{"rule": "proc_creation_win_wmic_service_startup_change.yml", "title": "Service Startup Type Change Via Wmic.EXE", "tool": "wmic", "shard": 6}
+{"rule": "proc_creation_win_wmic_squiblytwo_bypass.yml", "title": "Potential Remote SquiblyTwo Technique Execution", "tool": "wmic", "shard": 9}
+{"rule": "proc_creation_win_wmic_recon_volume.yml", "title": "System Disk And Volume Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 1}
+{"rule": "proc_creation_win_wmic_recon_service.yml", "title": "Service Reconnaissance Via Wmic.EXE", "tool": "wmic", "shard": 12}
+{"rule": "proc_creation_win_wmic_stdregprov_reg_enumeration.yml", "title": "Registry Enumeration via WMI Stdregprov", "tool": "wmic", "shard": 14}
+{"rule": "proc_creation_win_wmic_stdregprov_reg_modification.yml", "title": "Registry Manipulation via WMI Stdregprov", "tool": "wmic", "shard": 16}
+{"rule": "proc_creation_win_wmic_terminate_application.yml", "title": "Application Termination Attempt via Wmic.EXE", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_wmic_uninstall_application.yml", "title": "Application Removed Via Wmic.EXE", "tool": "wmic", "shard": 3}
+{"rule": "proc_creation_win_wmiprvse_spawns_powershell.yml", "title": "Potential WMI Lateral Movement WmiPrvSE Spawned PowerShell", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_wmic_xsl_script_processing.yml", "title": "XSL Script Execution Via WMIC.EXE", "tool": "wmic", "shard": 6}
+{"rule": "proc_creation_win_wmiprvse_susp_child_processes.yml", "title": "Suspicious WmiPrvSE Child Process", "tool": "cscript", "shard": 10}
+{"rule": "proc_creation_win_wmiprvse_susp_child_processes.yml", "title": "Suspicious WmiPrvSE Child Process", "tool": "certutil", "shard": 14}
+{"rule": "proc_creation_win_wmiprvse_susp_child_processes.yml", "title": "Suspicious WmiPrvSE Child Process", "tool": "msiexec", "shard": 14}
+{"rule": "proc_creation_win_wmiprvse_susp_child_processes.yml", "title": "Suspicious WmiPrvSE Child Process", "tool": "regsvr32", "shard": 12}
+{"rule": "proc_creation_win_wmiprvse_susp_child_processes.yml", "title": "Suspicious WmiPrvSE Child Process", "tool": "wscript", "shard": 4}
+{"rule": "proc_creation_win_wscript_cscript_mshta_dropper.yml", "title": "Potential Dropper Script Execution Via WScript/CScript/MSHTA", "tool": "cscript", "shard": 5}
+{"rule": "proc_creation_win_wscript_cscript_mshta_dropper.yml", "title": "Potential Dropper Script Execution Via WScript/CScript/MSHTA", "tool": "wscript", "shard": 13}
+{"rule": "proc_creation_win_wscript_cscript_uncommon_extension_exec.yml", "title": "Cscript/Wscript Uncommon Script Extension Execution", "tool": "cscript", "shard": 4}
+{"rule": "proc_creation_win_wscript_cscript_uncommon_extension_exec.yml", "title": "Cscript/Wscript Uncommon Script Extension Execution", "tool": "wscript", "shard": 3}
+{"rule": "proc_creation_win_wsl_child_processes_anomalies.yml", "title": "WSL Child Process Anomaly", "tool": "cscript", "shard": 15}
+{"rule": "proc_creation_win_wsl_child_processes_anomalies.yml", "title": "WSL Child Process Anomaly", "tool": "powershell", "shard": 9}
+{"rule": "proc_creation_win_wsl_child_processes_anomalies.yml", "title": "WSL Child Process Anomaly", "tool": "regsvr32", "shard": 2}
+{"rule": "proc_creation_win_wsl_child_processes_anomalies.yml", "title": "WSL Child Process Anomaly", "tool": "wscript", "shard": 7}
+{"rule": "proc_creation_win_wmic_susp_execution_via_office_process.yml", "title": "Suspicious WMIC Execution Via Office Process", "tool": "wmic", "shard": 8}
+{"rule": "proc_creation_win_wsl_installlocation_modification_via_cmdline.yml", "title": "Suspicious WSL InstallLocation Registry Key Modification Via CommandLine", "tool": "powershell", "shard": 5}
+{"rule": "proc_creation_win_wsl_installlocation_modification_via_cmdline.yml", "title": "Suspicious WSL InstallLocation Registry Key Modification Via CommandLine", "tool": "reg", "shard": 17}
+{"rule": "proc_creation_win_wscript_cscript_susp_child_processes.yml", "title": "Cscript/Wscript Potentially Suspicious Child Process", "tool": "powershell", "shard": 4}

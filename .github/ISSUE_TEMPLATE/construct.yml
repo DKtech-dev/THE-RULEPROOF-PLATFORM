@@ -1,0 +1,16 @@
+name: Unsupported construct or feature
+description: A Sigma construct reported as undetermined, or a new analysis
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: construct
+    attributes:
+      label: Construct or feature
+      description: For an undetermined result, include the rule and the reason RuleProof printed
+    validations:
+      required: true
+  - type: textarea
+    id: semantics
+    attributes:
+      label: Expected semantics
+      description: How pySigma or your backend deploys it, with a reference if you have one

@@ -1,0 +1,389 @@
+# Evidence index: one record per public claim. Checked by scripts/check_claims.py.
+# class: formally-established | certificate-verified | replay-confirmed |
+#        exhaustively-verified-bounded | empirically-supported | conditional | approximate
+
+- id: C-corpus-size
+  claim: The pinned SigmaHQ corpus at ddf1d4f8 contains 3,164 rules, all analysed.
+  class: empirically-supported
+  values: ["3,164"]
+  appears_in: [README.md, docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_corpus.py]
+    results: [docs/benchmarks.md]
+    documents: [docs/data-provenance.md]
+  reproduce: experiments/exp_corpus.py /tmp/sigma/rules /tmp/e1.json --workers 5 --rule-seconds 3
+  limitations: One pinned snapshot; newer SigmaHQ commits differ.
+
+- id: C-regression-agreement
+  claim: >-
+    On SigmaHQ's recorded regression events the independent matcher agrees with SigmaHQ CI's
+    expected counts in 442 of 447 counted cases; the other 5 are undecided, none disagree.
+  class: empirically-supported
+  values: ["442 of 447"]
+  appears_in: [docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_regression_events.py, src/ruleproof/matcher.py]
+    results: [docs/benchmarks.md]
+  reproduce: experiments/exp_regression_events.py /tmp/sigma /tmp/e2.json --rule-seconds 5
+  limitations: Positive samples only, one event file per test; agreement on recorded events is not agreement on all events.
+
+- id: C-pysigma-matcher-agreement
+  claim: >-
+    RuleProof's matcher agrees with pySigma's sigma.matching on 472 of 473 recorded regression
+    events; the remaining event differs because pySigma compares integers type-strictly.
+  class: empirically-supported
+  values: ["472 of 473"]
+  appears_in: [docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_pysigma_matcher.py]
+    results: [docs/benchmarks.md]
+  reproduce: experiments/exp_pysigma_matcher.py /tmp/sigma /tmp/e9.json --workers 4
+  limitations: Recorded events only; boundary events show modelling differences that are documented.
+
+- id: C-attack-detection
+  claim: >-
+    Pinned SigmaHQ Windows rules fire on 209 of 267 EVTX-ATTACK-SAMPLES recordings and 111 of 117
+    OTRF recordings that carry routable Windows events (OTRF total 788,932 events).
+  class: empirically-supported
+  values: ["209 of 267", "111 of 117", "788,932"]
+  appears_in: [docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_attack_detection.py]
+    results: [docs/benchmarks.md]
+    documents: [docs/data-provenance.md]
+  reproduce: experiments/exp_attack_detection.py /tmp/sigma /data/EVTX-ATTACK-SAMPLES /tmp/e7.json --format evtx
+  limitations: This measures SigmaHQ's coverage, not RuleProof's; recordings are not deduplicated across techniques.
+
+- id: C-repair-attack-preservation
+  claim: >-
+    427 proven repair checks were replayed on the attack events their rules had caught: none of
+    the 4,029 attack events was missed.
+  class: empirically-supported
+  values: ["4,029"]
+  appears_in: [README.md, docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_attack_detection.py, src/ruleproof/repair.py]
+    results: [docs/benchmarks.md]
+  reproduce: experiments/exp_attack_detection.py (repair checks are part of each run)
+  limitations: >-
+    Preservation is also proven for every event by P1; the replay confirms it on real events.
+    It does not show detection of attacks the original rule missed.
+
+- id: C-repair-transfer
+  claim: >-
+    Exclusions narrowed to the values one host produced (Win7) turned 4,862 of 10,573 benign
+    suppressions on another host (Win10) into alerts.
+  class: empirically-supported
+  values: ["4,862", "10,573"]
+  appears_in: [README.md, docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_repair_review.py]
+    results: [docs/benchmarks.md, docs/guides/repair.md]
+  reproduce: experiments/exp_repair_review.py /tmp/sigma/rules /tmp/benign/win7.jsonl.gz /tmp/e4.json --transfer /tmp/benign/win10.jsonl.gz
+  limitations: Measured on two public hosts after the repairs were chosen (post-hoc); a transfer measurement, not a prediction for another estate.
+
+- id: C-backend-events
+  claim: >-
+    pySigma queries were executed in SQLite and OpenSearch 2.17 on about 20,400 solver-generated
+    boundary events, and every disagreement was traced to a cause.
+  class: empirically-supported
+  values: ["20,400"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/exp_xcheck_sqlite.py, experiments/exp_opensearch.py]
+    results: [docs/benchmarks.md]
+  reproduce: see docs/reproduce.md (E6, E8)
+  limitations: Finite boundary events per rule; Elasticsearch, Splunk and Sentinel were not executed.
+
+- id: C-mutations
+  claim: >-
+    13,996 metamorphic mutations of 3,163 SigmaHQ rules produced no diff verdict outside the
+    direction implied by Sigma's semantics; 201 were undetermined.
+  class: empirically-supported
+  values: ["13,996"]
+  appears_in: [docs/report.md]
+  evidence:
+    implementation: [experiments/exp_mutations.py, src/ruleproof/analyses.py]
+    results: [docs/validation-results.md, docs/assets/validation-results.json]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: experiments/exp_mutations.py /tmp/sigma/rules /tmp/e12.json --rules-count 100000
+  limitations: The oracle checks the direction of a change, not the full verdict.
+
+- id: C-overlap
+  claim: >-
+    On the pinned corpus, overlap proves 117 subsumptions between rules (33 redundant, 84
+    refinements, 0 duplicates); SigmaHQ CI's dict-equality duplicate test finds none of them.
+  class: replay-confirmed
+  values: ["117"]
+  appears_in: [docs/report.md]
+  evidence:
+    implementation: [src/ruleproof/overlap.py, experiments/exp_overlap.py]
+    tests: [tests/test_overlap.py::test_random_rule_sets_agree_with_exhaustive_replay]
+    results: [docs/validation-results.md]
+  reproduce: experiments/exp_overlap.py /tmp/sigma/rules /tmp/e11.json
+  limitations: >-
+    Subsumption is proven by solver refutation; certificates cover the findings inside the
+    certificate fragment. Rules are compared only within identical logsource declarations.
+
+- id: C-redundancy
+  claim: >-
+    13 SigmaHQ rules contain a selection or filter that can be removed without changing any
+    match (17 identifiers, proven by solver refutation in both directions); Z3 confirms 15 and
+    the separate checker verified certificates for 14.
+  class: formally-established
+  values: ["13"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [src/ruleproof/analyses.py, experiments/exp_redundancy.py]
+    tests: [tests/test_redundant_identifiers.py::test_reported_redundancy_holds_on_every_event_of_a_finite_domain]
+    results: [docs/validation-results.md, docs/reports/sigmahq-rule-logic-findings.md]
+  reproduce: experiments/exp_redundancy.py /tmp/sigma/rules /tmp/e13.json --workers 4
+  limitations: The analysis runs within a time share; an incomplete analysis is reported, not counted.
+
+- id: C-history
+  claim: >-
+    Diff gave a verdict to 8,149 of the 10,457 detection-changing edits in SigmaHQ's history
+    (77.9%); every SAT direction carries a replayed witness, and Z3 decided 7,210 of the 8,319
+    UNSAT directions with no contradiction.
+  class: replay-confirmed
+  values: ["10,457", "78%"]
+  appears_in: [docs/report.md]
+  evidence:
+    implementation: [experiments/exp_history.py, experiments/exp_history_supplement.py, experiments/exp_history_baseline.py]
+    results: [docs/validation-results.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: see docs/reproduce.md (E10)
+  limitations: Decision coverage was below the protocol's 80% target, mostly because of logsource changes.
+
+- id: C-certificate-coverage
+  claim: The certificate fragment covers 93.3% of the pinned SigmaHQ rules.
+  class: certificate-verified
+  values: ["93.3%"]
+  appears_in: [docs/validation-results.md, docs/benchmarks.md]
+  evidence:
+    implementation: [src/ruleproof/certificate.py, experiments/exp_certificates.py]
+    results: [docs/assets/validation-results.json]
+  reproduce: experiments/exp_certificates.py /tmp/sigma/rules /tmp/e14.json --workers 4
+  limitations: Coverage of rules, measured by fragment membership and a stress test; a real query may still exceed budgets.
+
+- id: C-history-confirmatory
+  claim: >-
+    At the frozen commit of 1.0.0rc3, diff gave a verdict to 8,392 of the 10,415 detection-changing
+    edits in SigmaHQ's history (80.6%); scoring edits to the logsource `definition` text as rc2 did
+    gives 78.6%. Z3 found no contradiction on 7,254 UNSAT directions and no certificate was rejected.
+  class: replay-confirmed
+  values: ["10,415", "80.6", "78.6", "80%", "77.9", "39,991"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [src/ruleproof/analyses.py, scripts/summarize_confirmatory.py]
+    results: [docs/validation-confirmatory.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: python scripts/summarize_confirmatory.py <confirmatory results directory>
+  limitations: >-
+    Every history pair had been seen in a development run before the confirmatory run; the
+    threshold of 80% is met under the protocol's definition and not under rc2's scoring of
+    definition-only edits.
+
+- id: C-oracle-differential
+  claim: >-
+    On 9,979 single-document SigmaHQ edits, a separately written oracle (own parser, folding and
+    SMT encodings) and RuleProof never disagreed on a decided direction, and every witness of each
+    side replayed in the other side's matcher where the other side could decide it.
+  class: replay-confirmed
+  values: ["9,979"]
+  appears_in: [docs/validation-confirmatory.md]
+  evidence:
+    implementation: [scripts/summarize_confirmatory.py]
+    results: [docs/validation-confirmatory.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: see docs/validation-confirmatory.md
+  limitations: >-
+    The oracle was written from RuleProof's semantics document, so agreement checks conformance to
+    that specification, not to deployed backends; multi-document files are outside the oracle.
+
+- id: C-overlap-confirmatory
+  claim: >-
+    At the frozen 1.0.0rc3 commit, overlap analysis of the pinned corpus proved 120 subsumptions,
+    34 of them redundant; SigmaHQ CI's raw-mapping duplicate check flags none of them.
+  class: replay-confirmed
+  values: ["120"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [src/ruleproof/overlap.py, experiments/exp_overlap.py]
+    results: [docs/validation-confirmatory.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: experiments/run_confirmatory.sh <sigma> <out> e11
+  limitations: Subsumption holds under the reference semantics and equal logsource scopes.
+
+- id: C-proxy-error
+  claim: >-
+    Of 8,221 decided same-scope SigmaHQ edits, a structural value diff labels the direction of 427
+    wrongly, the Exclusion Ratchet criterion labels 1,014 edits that only lost detections as
+    neither suppression nor relaxation, and the structural "mixed" label covers 1,567 edits that
+    lost and gained detections and 580 that changed nothing.
+  class: replay-confirmed
+  values: ["8,221", "1,014", "1,567"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/exp_proxy_error.py]
+    results: [docs/validation-confirmatory.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: experiments/run_confirmatory.sh <sigma> <out> e15
+  limitations: >-
+    The reference is RuleProof's own witnessed or refuted verdict; the Ratchet criterion is applied
+    to RuleProof's parse of the rules, not to the study's own predicate extraction.
+
+- id: C-rsac-holdout
+  claim: >-
+    On the 794 held-out items of the 1,278-item RSAC benchmark, RuleProof gave 694 definitive
+    answers, all correct, and abstained on all 62 unsupported constructs.
+  class: empirically-supported
+  values: ["1,278"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [scripts/summarize_confirmatory.py]
+    results: [docs/validation-confirmatory.md]
+    documents: [docs/benchmark-protocol.md]
+  reproduce: not public; the benchmark is withheld so that its hidden split stays unseen
+  limitations: >-
+    Built from RuleProof's semantics document; the generated holdout is in-distribution and the
+    hand-crafted part had labels in the repository during development.
+
+- id: C-sigma-blindspot
+  claim: >-
+    On 2,427 Windows rules, sigma-blindspot (6405134) decided 1,808 and RuleProof's 1.0.0rc2 corpus
+    run 2,401; neither found a dead rule and they agree wherever both decided.
+  class: empirically-supported
+  values: ["2,427", "1,808", "2,401"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/exp_corpus.py]
+    results: [docs/evidence/e17-sigma-blindspot.json]
+    documents: [docs/competitive-analysis.md]
+  reproduce: see docs/evidence/e17-sigma-blindspot.json (configuration in e17-log-everything.xml)
+  limitations: RuleProof side from the 1.0.0rc2 corpus run, not the frozen 1.0.0rc3 commit.
+
+- id: C-platforms
+  claim: >-
+    The test suite on main (1,934 tests; 1,789 at the 1.0.0rc3 tag) passes on Linux with CPython 3.10 to 3.15 and on Windows
+    and macOS with CPython 3.13 (hosted CI); the pySigma extras need Python 3.11 to 3.14.
+  class: empirically-supported
+  values: ["1,934", "3.11", "3.13", "3.15"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [tests]
+    results: [docs/release.md]
+    documents: [.github/workflows/verification.yml]
+  reproduce: python -m pytest -q
+  limitations: Linux 3.15 was run locally (the pySigma extras do not install there yet).
+
+- id: C-report-example
+  claim: The README's assurance report screenshot covers SigmaHQ's 1,193 Windows process-creation rules.
+  class: empirically-supported
+  values: ["1,193"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [src/ruleproof/report.py]
+    results: [docs/assets/report.png]
+    documents: [docs/guides/assurance.md]
+  reproduce: ruleproof assure rules/windows/process_creation --html report.html (in a SigmaHQ clone at ddf1d4f8)
+  limitations: A screenshot of one run.
+
+- id: C-commit-disclosure
+  claim: >-
+    Of the 3,853 same-log-source SigmaHQ edits RuleProof proved to lose detections, 2,168 (56.3%)
+    have a commit message that names no reduction under the published patterns, against 13.8% of
+    edits that changed nothing.
+  class: empirically-supported
+  values: ["3,853", "2,168", "56.3", "13.8"]
+  appears_in: [README.md, docs/benchmarks.md]
+  evidence:
+    implementation: [experiments/exp_commit_disclosure.py]
+    results: [docs/evidence/e19-commit-disclosure.json, docs/benchmarks.md]
+  reproduce: experiments/exp_commit_disclosure.py --history e18-history.jsonl --sigma /tmp/sigma --out /tmp/e19.json
+  limitations: Keyword patterns over whole messages without trailers, not a judgement of intent; counted per rule edit; 13.8% of equivalent edits also match the reduction pattern.
+
+- id: C-mutation-score
+  claim: >-
+    Of 1,198 mutants of the replay matcher, 1,157 are killed or time out (96.6%); the other 41 are
+    equivalent or unobservable, each classified with its reason.
+  class: empirically-supported
+  values: ["1,198", "1,157", "96.6", "96.0"]
+  appears_in: [README.md, docs/mutation-testing.md]
+  evidence:
+    implementation: [src/ruleproof/matcher.py, tests/test_matcher_contract.py, tests/test_matcher_refusals.py, tests/conftest.py]
+    results: [docs/mutation-testing.md]
+  reproduce: mutmut run --max-children 4 (paths_to_mutate=src/ruleproof/matcher.py)
+  limitations: One file; scores depend on mutmut's operators; equivalence is argued per mutant, not proved mechanically.
+
+- id: C-obfuscation-evadable
+  claim: >-
+    Against the ArgFuscator model, 457 of 581 SigmaHQ process-creation units whose rule constrains
+    the command line are EVADABLE, each with a replayed witness, and the real generator realises an
+    evasion for 456 of 456 such units that have a matching event (E0, E13).
+  class: replay-confirmed
+  values: ["457 of 581", "456 of 456"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/infinity/e13]
+    documents: [docs/infinity/EXPERIMENT_REGISTRY.md]
+  limitations: >-
+    Relative to the generator model; witnesses are generator evasions, not tested attacks on
+    Windows (LIMITATIONS_REGISTER L25). Aggregates only; no rule is named.
+
+- id: C-obfuscation-certified
+  claim: >-
+    The certifier refused 15 of 148 ROBUST verdicts computed before a defect fix, each with an exact
+    counterexample; least repairs are certified for 308 of 577 units within the registered budgets
+    (E1, E2-v4 and its registered rerun E2-v4-B).
+  class: certificate-verified
+  values: ["15 of 148", "308 of 577"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/infinity/exp_certify.py, pcc/driver.ml]
+    results: [experiments/infinity/data/certify_summary.json]
+    documents: [docs/infinity/EXPERIMENT_REGISTRY.md]
+  limitations: A unit that hits the budget is not evidence that no least repair exists.
+
+- id: C-obfuscation-hardened-detection
+  claim: >-
+    On the 29 (rule, tool) pairs where a hardened rule exists, it detects all 3,993 sampled
+    obfuscations of AMIDES attack commands; the original rules detect 1,489 of them (E6-A3).
+  class: empirically-supported
+  values: ["3,993 of 3,993", "3,993", "1,489"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/infinity/exp_baselines.py]
+    results: [experiments/infinity/data/e6a3_empirical_summary.json]
+    documents: [docs/infinity/EXPERIMENT_REGISTRY.md]
+  limitations: >-
+    Variants are sampled (about 50 per event), so this estimates detection over sampled variants;
+    the hardened rules' P3 proofs are the exhaustive statement. Aggregates only; no rule is named.
+
+- id: C-obfuscation-engine-agreement
+  claim: >-
+    680 detectors (406 original, 274 hardened) converted and ran in pySigma's SQLite back-end;
+    679 agree with RuleProof's matcher on every event, and the 5 differences in 351 million
+    evaluations come from one original rule and the back-end's case-sensitive `=` (E7-A2).
+  class: empirically-supported
+  values: ["679 of 680", "351 million"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [experiments/infinity/e7_parts.py, experiments/infinity/exp_deploy.py]
+    results: [experiments/infinity/data/e7_deploy_summary.json]
+    documents: [docs/infinity/EXPERIMENT_REGISTRY.md]
+  limitations: >-
+    One back-end (SQLite with Python regular expressions), on AMIDES attack events and one week
+    of OpTC benign telemetry. The cause of the 5 differences was diagnosed after the run.
+
+- id: C-wildcard-bound
+  claim: >-
+    Under the Windows command-line bound, a least wildcard repair of the Theorem W rule needs about
+    1.34 x 10^8 pattern characters (Theorem W_N, both bounds mechanised).
+  class: formally-established
+  values: ["1.34"]
+  appears_in: [README.md]
+  evidence:
+    implementation: [formal/theories/BoundedW.v, formal/theories/NoLeast.v]
+    documents: [docs/infinity/THEOREM_LEDGER.md]
+  limitations: One rule shape and one modifier (LIMITATIONS_REGISTER L15).

@@ -1,0 +1,20 @@
+/* RuleProof's palette and type on the design system's tokens: navy ink and the deep teal of the
+   project's figures on a cool white ground; Schibsted Grotesk with JetBrains Mono. Light only. */
+@import url("fonts.css");
+:root {
+  --p-bg: #f8fbfc; --p-surface: #ebeff1; --p-ink: #0f1f35; --p-muted: #5e6b7c;
+  --p-accent: #0f766e; --p-accent-ink: #f8fbfc; --p-action: #0f766e; --p-action-ink: #f8fbfc;
+  --p-inv-bg: #0f1f35; --p-inv-surface: #1c2c41; --p-inv-ink: #f8fbfc; --p-inv-muted: #96a0ab;
+  --p-inv-accent: #0f766e; --p-inv-accent-ink: #f8fbfc; --p-inv-action: #0f766e; --p-inv-action-ink: #f8fbfc;
+  --font-display: "Schibsted Grotesk", "RP Math", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", "RP Math", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "RP Math", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+  /* verdict hues, checked for colour-vision deficiency and contrast on white */
+  --v-eq: #2457c5; --v-broad: #0a8f80; --v-narrow: #c27a12; --v-changed: #c92038; --v-und: #a3afbd;
+  --v-t-broad: #0b6f64; --v-t-narrow: #9a5b0a; --v-t-und: #5e6b7c;
+  --v-lost: #fbefdc; --v-gain: #e2f4f0; --v-err: #b42318;
+}

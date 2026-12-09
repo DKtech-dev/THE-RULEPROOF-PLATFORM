@@ -1,0 +1,89 @@
+---
+title: RuleProof research
+description: The method behind RuleProof: Sigma rules as predicates over events, a decision procedure whose answers are replayed or certified, a machine-checked checker kernel, and how it relates to prior work.
+path: research.html
+nav: research
+scripts: assets/research.js
+---
+<section class="section">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Rules as predicates, edits as set relations</h1>
+    <p>Dinesh karthick B. Technical summary of RuleProof {{version}}, a release candidate that has not yet been peer reviewed or externally audited.</p>
+  </header>
+
+  <div class="paper">
+    <article class="paper-body">
+      <div class="abstract">
+        <p>A Sigma rule denotes the set of events it matches. RuleProof compiles rules into formulas over field predicates and decides, for a defined fragment, whether one rule’s set contains another’s. Each satisfiable answer carries an event that a separately written matcher replays; each refutation can be exported as a certificate that a separate checker verifies without the solver. On {{h_detection_edits}} detection-changing edits in SigmaHQ’s history it decided {{h_decided_pct}}, and no cross-check contradicted an answer.</p>
+      </div>
+
+      <h2 id="question">The question reviews cannot answer</h2>
+      <p>Detection rules decide which attacker activity a security team ever sees, yet they are reviewed with linters, which check how a rule is written, and replay tests, which check the events someone happened to record. Neither can say that a rule never fires, that an edit dropped a class of events nobody recorded, that two differently written rules are the same rule, or that a standard user who controls a file name can step inside an exclusion.</p>
+      <p>RuleProof asks these questions of a rule’s meaning, for every event the rule can match under an explicit <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/concepts/semantics.md">event semantics</a>.</p>
+
+      <h2 id="method">Method</h2>
+      <ol>
+        <li><strong>Compile.</strong> A rule becomes a Boolean formula over field predicates: presence, exact decimals, wildcard and regular languages, CIDR ranges, with Sigma’s modifiers resolved the way pySigma deploys them where the specification leaves room.</li>
+        <li><strong>Decide.</strong> Boolean search with per-field theories decides satisfiability, using a lazily built product of automata for string constraints. An edit’s effect is two subsumption queries: does the old rule match anything the new one does not, and the reverse.</li>
+        <li><strong>Replay.</strong> A satisfiable answer comes with an event, which a matcher written separately from the solver evaluates against both rules. An event it does not confirm turns the answer into undetermined.</li>
+        <li><strong>Certify.</strong> A refutation in the supported fragment can be exported as a certificate bound to the SHA-256 of the rule files. A separate checker re-derives every leaf with its own automata.</li>
+        <li><strong>Abstain.</strong> Anything outside the fragment or over budget is reported as undetermined, with the reason.</li>
+      </ol>
+      <figure class="figure-frame"><img src="assets/architecture.svg" alt="RuleProof architecture: the compiler and decision engine produce answers; an independent matcher replays every event and a certificate checker re-derives every proof before results are reported" loading="lazy"></figure>
+
+      <h2 id="trust">What you have to trust</h2>
+      <p>An example event is checked by running it, with any Sigma engine you like. A refutation is checked by the certificate checker, whose design is modelled in Coq: the event model, strong Kleene evaluation, both certificate formats, the wildcard small-model lemma, numeric and IPv4 representative sets, and case folding. <code>Print Assumptions</code> reports each of the 49 main theorems closed under the global context, with no axioms.</p>
+      <p>The Coq development verifies the algorithmic design, not the Python program. The correspondence between them is a line-by-line modelling claim written by hand, and the <a href="https://github.com/DKtech-dev/RuleProof/blob/main/formal/README.md">formal README</a> lists everything it leaves out.</p>
+
+      <h2 id="prior">What is new, and what is not</h2>
+      <p>The core techniques are established: satisfiability search, automata for string constraints, proof-producing decision procedures. Semantic comparison of access policies is the closest prior use of the same idea: Zelkova classifies AWS policies as equivalent, more or less permissive, or incomparable, and Cedar’s symbolic compiler checks implication and equivalence with an encoding verified in Lean.</p>
+      <p>For Sigma, the contribution is a decision procedure engineered for its predicates and modifiers, with a written semantics; edit comparison over all events, applied to the whole public SigmaHQ history; an evidence discipline in which no answer is reported without a replayed event or a checkable certificate; and an attacker-capability model for exclusions, with repairs proved not to lose detections.</p>
+      <p>Within Sigma tooling, linters (pySigma validators, RSigma’s lint checks, SigmaHQ CI) check syntax and conventions; runtime engines and replay tests evaluate recorded events; sigma-blindspot decides whether a rule can fire under a Sysmon configuration; and the Exclusion Ratchet study classifies SigmaHQ exclusions by the effort an attacker needs to occupy them. None decides the relation between two rules over all events or emits certificates for it. The <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/competitive-analysis.md">competitive analysis</a> has the capability matrix and its sources.</p>
+
+      <h2 id="evaluation">Evaluation</h2>
+      <p>The 1.0.0rc3 evaluation was confirmatory: hypotheses, metrics and analyses were fixed in a <a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/benchmark-protocol.md#100rc3-confirmatory-protocol">protocol</a> before the runs, at one frozen commit. {{h_decided_pct}} of {{h_detection_edits}} detection-changing SigmaHQ edits were decided; Z3, a separately written oracle, a second certificate checker and RSigma found no contradiction; and {{r_correct}} of {{r_def}} definitive answers were correct on a {{r_n}}-item held-out benchmark. <a href="evidence.html">All results, with their sources.</a></p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>The semantics is RuleProof’s reference model: flat events and one value per field by default. Results transfer to a SIEM only where its backend agrees; the repository measures agreement with SQLite, OpenSearch and pySigma’s own matcher.</li>
+        <li>Correlation rules, parts of the regular-expression dialect, <code>fieldref</code>, <code>expand</code> and comparisons across different log sources are outside the decided fragment; RuleProof abstains on them.</li>
+        <li>The oracle, the second checker and the benchmark were written from the same semantics document, so they test conformance to it. No external human review has taken place yet.</li>
+      </ul>
+
+      <h2 id="references">References</h2>
+      <ol class="refs">
+        <li>J. Backes et al. Semantic-based automated reasoning for AWS access policies using SMT. FMCAD 2018.</li>
+        <li>T. Nelson et al. The Margrave tool for firewall analysis. USENIX LISA 2010.</li>
+        <li>E. Al-Shaer and H. Hamed. Firewall Policy Advisor for anomaly discovery and rule editing. IFIP/IEEE IM 2003.</li>
+        <li>Dhananjeyan and U. The Exclusion Ratchet: false-positive suppression accumulates and persists in detection rule repositories. arXiv:2608.31062, 2026.</li>
+        <li>R. Uetz et al. You cannot escape me: detecting evasions of SIEM rules in enterprise networks. USENIX Security 2024.</li>
+        <li>Cedar policy language, <code>cedar-policy-symcc</code> 0.9.1, 2026.</li>
+      </ol>
+
+      <h2 id="cite">Cite this work</h2>
+      <div class="cite">
+        <pre id="bibtex"><code>@software{ruleproof,
+  author  = {B, Dinesh karthick},
+  title   = {{RuleProof}: witnessed and certified assurance for {Sigma} detection rules},
+  version = {{{version}}},
+  year    = {2026},
+  url     = {https://github.com/DKtech-dev/RuleProof},
+  license = {MIT}
+}</code></pre>
+        <button class="btn btn--secondary rp-btn-small" type="button" data-copy="bibtex">Copy BibTeX</button>
+      </div>
+    </article>
+
+    <aside class="paper-aside" aria-label="About this work">
+      <dl>
+        <dt>Status</dt><dd>Release candidate {{version}}; not yet peer reviewed</dd>
+        <dt>Code</dt><dd><a href="https://github.com/DKtech-dev/RuleProof">DKtech-dev/RuleProof</a>, MIT licence</dd>
+        <dt>Report</dt><dd><a href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/report.md">Technical report</a></dd>
+        <dt>Formal model</dt><dd><a href="https://github.com/DKtech-dev/RuleProof/tree/main/formal">Coq 8.18, 49 theorems</a></dd>
+        <dt>Release</dt><dd><a href="https://github.com/DKtech-dev/RuleProof/releases/tag/v{{version}}">Reproducible and attested</a></dd>
+      </dl>
+    </aside>
+  </div>
+</div>
+</section>

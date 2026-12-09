@@ -1,0 +1,548 @@
+# RULEPROOF INFINITY build log (2026-12-05T07:09:31Z), The Coq Proof Assistant, version 8.18.0
+# make check
+no Admitted/admit/Axiom/Parameter/Abort in sources
+# coqc Pcc.v
+# exit 0 (2.044097434 s)
+# coqc AuditPcc.v
+[group_spec]
+Closed under the global context
+[inset_spec]
+Closed under the global context
+[incl_iv_spec]
+Closed under the global context
+[expand_spec]
+Closed under the global context
+[img_ipath]
+Closed under the global context
+[moves_sound]
+Closed under the global context
+[moves_complete]
+Closed under the global context
+[stage_ok]
+Closed under the global context
+[eclose_sound]
+Closed under the global context
+[post_sound]
+Closed under the global context
+[incl_ok]
+Closed under the global context
+[union_lang]
+Closed under the global context
+[chain_ok]
+Closed under the global context
+[robust_ok]
+Closed under the global context
+[repair_ok]
+Closed under the global context
+[least_ok]
+Closed under the global context
+[accepts_ok]
+Closed under the global context
+[reject_ok]
+Closed under the global context
+[tr_ok_sound]
+Closed under the global context
+[wchain_sound]
+Closed under the global context
+[evadable_ok]
+Closed under the global context
+[least_repair]
+Closed under the global context
+[rho_idempotent_iff]
+Closed under the global context
+[cl_least_closed]
+Closed under the global context
+[one_shot_suffices]
+Closed under the global context
+[iterated_robust_iff]
+Closed under the global context
+# exit 0 (8.031533866 s)
+# coqc PccExtract.v
+# exit 0 (.614975764 s)
+# coqc Glob.v (dependency)
+# exit 0
+# coqc NoLeast.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+# exit 0 (2.811862721 s)
+# make check
+no Admitted/admit/Axiom/Parameter/Abort in sources
+# --- rebuild after internal review (case-insensitive and one-shot corollaries), 2026-12-05T07:47:24Z
+# coqc CaseFold.v (dependency)
+# exit 0
+# coqc NoLeast.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+# exit 0 (6.188931374 s)
+# make check
+no Admitted/admit/Axiom/Parameter/Abort in sources
+# --- re-extraction with Nat.max/Nat.min directives, 2026-12-05T08:05:55Z
+# exit 0
+
+===== 2026-12-05T09:11:23Z ClassAbs (Proposition A), compiled in a scratch copy with coqc 8.18.0
+ba66d952a602bb5b338c504c9041be18709b500108b9c142962f7a5f3027d4a8  Pcc.v
+707f3d9f25465bbe89183718112ae9625a5a4049a19448aef4c67430c1c0a9f8  ClassAbs.v
+$ coqc -R . RuleProof Pcc.v
+$ coqc -R . RuleProof ClassAbs.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+exit=0
+
+===== 2026-12-05T09:14:46Z ClassAbs (Proposition A, final: flip/copy case), recompiled in a scratch copy with 8.18.0
+ba66d952a602bb5b338c504c9041be18709b500108b9c142962f7a5f3027d4a8  Pcc.v
+55c34b25dcacc1d633e4c81e879bba9a7bfc7fe2975602e19ff06a0ad0c847b8  ClassAbs.v
+$ coqc -R . RuleProof Pcc.v
+$ coqc -R . RuleProof ClassAbs.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+exit=0
+# supersedes the 09:11:23Z entry (ClassAbs.v was changed after it: CFlip/OCopy case)
+
+===== 2026-12-05T09:31:50Z NoLeastLetters (Theorem W for 'ab', case-insensitive), compiled in a scratch copy with coqc 8.18.0
+90a295d17a9ba7acadf0f202d2d64352587bde13f524a3cadf317dd3c3919543  Glob.v
+d64d5a1286d05477ae8c6d066aeef2b4459f50f9a43d0d681bf6c5b76381159b  CaseFold.v
+63f010eb1717196e1b5b739be7eefc2152edfc4e5524dd22633d43305853b1fc  NoLeast.v
+0f6725f49d36883c7b5c55183b7fc565c2f4b820f531ce08e71660fc89e9ca7e  NoLeastLetters.v
+$ coqc -R . RuleProof Glob.v
+exit=0
+$ coqc -R . RuleProof CaseFold.v
+exit=0
+$ coqc -R . RuleProof NoLeast.v
+exit=0
+$ coqc -R . RuleProof NoLeastLetters.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+exit=0
+
+== 2026-12-05T11:00:11Z Robust.v: universal_reduction_converse, universal_reduction_iff (compiled in a scratch copy with make; The Coq Proof Assistant, version 8.18.0)
+860b90bdf191b60ccb4e8f090330a4c2df2c1363258a1e514cb1463c4af0f99f  Robust.v
+dcad8c922984ffb02ad7a63285b1b09d0911502db1353f20390deff67aa6f329  Audit.v
+$ make theories/Robust.vo theories/Audit.vo
+[eval3_sound]
+Closed under the global context
+[eval3_mono]
+Closed under the global context
+[decide_and]
+Closed under the global context
+[decide_or]
+Closed under the global context
+[three_and]
+Closed under the global context
+[of_eval_one]
+Closed under the global context
+[of_eval_all]
+Closed under the global context
+[eval3_bind]
+Closed under the global context
+[finite_witness]
+Closed under the global context
+[closed_py_iff]
+Closed under the global context
+[check_sound]
+Closed under the global context
+[v2_unsat_sound]
+Closed under the global context
+[v2_subsumes_sound]
+Closed under the global context
+[v2_equiv_sound]
+Closed under the global context
+[v2_subsumes_sound_sets]
+Closed under the global context
+[scalar_empty_sound]
+Closed under the global context
+[scalar_v2_sound]
+Closed under the global context
+[scalar_v2_subsumes]
+Closed under the global context
+[scalar_v2_unsat]
+Closed under the global context
+[scalar_v2_equiv]
+Closed under the global context
+[settled_item_py]
+Closed under the global context
+[item_val_py]
+Closed under the global context
+[check1_sound]
+Closed under the global context
+[scalar_v1_sound]
+Closed under the global context
+[indexed_v1_sound]
+Closed under the global context
+[gm_spec]
+Closed under the global context
+[small_model]
+Closed under the global context
+[small_model_pos_neg]
+Closed under the global context
+[cacc_correct]
+Closed under the global context
+[csettled_correct]
+Closed under the global context
+[macc_correct]
+Closed under the global context
+[closed_ok_empty]
+Closed under the global context
+[search_empty_sound]
+Closed under the global context
+[explore_closed]
+Closed under the global context
+[text_empty_sound_all]
+Closed under the global context
+[witness_refutes_subsumption]
+Closed under the global context
+[subsumes_iff_unsat]
+Closed under the global context
+[equiv_iff_two_unsat]
+Closed under the global context
+[redundant_iff_unsat_checks]
+Closed under the global context
+[redundant_both_irrelevant]
+Closed under the global context
+[ci_iff]
+Closed under the global context
+[ci_folded_pattern]
+Closed under the global context
+[image_iff_fixed]
+Closed under the global context
+[num_reps_complete]
+Closed under the global context
+[python_num_reps_complete]
+Closed under the global context
+[ipv4_reps_complete]
+Closed under the global context
+[python_ipv4_reps_complete]
+Closed under the global context
+[example_subsumes]
+Closed under the global context
+[example_dead]
+Closed under the global context
+[eval_subst]
+Closed under the global context
+[universal_reduction]
+Closed under the global context
+[universal_reduction_converse]
+Closed under the global context
+[universal_reduction_iff]
+Closed under the global context
+[image_cover]
+Closed under the global context
+[image_conj]
+Closed under the global context
+[closed_conj]
+Closed under the global context
+[widen_mono]
+Closed under the global context
+[hardening_p1]
+Closed under the global context
+[hardening_p3]
+Closed under the global context
+[hardening_sound]
+Closed under the global context
+exit=0
+
+== 2026-12-05T11:02:08Z Pcc.v one_shot_iff; comment fixes in Pcc.v and NoLeast.v (compiled in a scratch copy with make; The Coq Proof Assistant, version 8.18.0)
+107c3be62c4422dbc66c27a399f3bfb898e81c772c53ea2fe76f82520388ad1e  Pcc.v
+e11265a61ca12a69537c7e39b4fccf523df447bcba7a5da7a7ef4e97da8e2c6d  AuditPcc.v
+7d1789da964911a96a1a52b1cc8ac846a4f53c8901674edb4963cbdd8eab372f  NoLeast.v
+55c34b25dcacc1d633e4c81e879bba9a7bfc7fe2975602e19ff06a0ad0c847b8  ClassAbs.v
+0f6725f49d36883c7b5c55183b7fc565c2f4b820f531ce08e71660fc89e9ca7e  NoLeastLetters.v
+$ make theories/Pcc.vo theories/AuditPcc.vo theories/ClassAbs.vo theories/NoLeast.vo theories/NoLeastLetters.vo
+[group_spec]
+Closed under the global context
+[inset_spec]
+Closed under the global context
+[incl_iv_spec]
+Closed under the global context
+[expand_spec]
+Closed under the global context
+[img_ipath]
+Closed under the global context
+[moves_sound]
+Closed under the global context
+[moves_complete]
+Closed under the global context
+[stage_ok]
+Closed under the global context
+[eclose_sound]
+Closed under the global context
+[post_sound]
+Closed under the global context
+[incl_ok]
+Closed under the global context
+[union_lang]
+Closed under the global context
+[chain_ok]
+Closed under the global context
+[robust_ok]
+Closed under the global context
+[repair_ok]
+Closed under the global context
+[least_ok]
+Closed under the global context
+[accepts_ok]
+Closed under the global context
+[reject_ok]
+Closed under the global context
+[tr_ok_sound]
+Closed under the global context
+[wchain_sound]
+Closed under the global context
+[evadable_ok]
+Closed under the global context
+[least_repair]
+Closed under the global context
+[rho_idempotent_iff]
+Closed under the global context
+[cl_least_closed]
+Closed under the global context
+[one_shot_suffices]
+Closed under the global context
+[one_shot_iff]
+Closed under the global context
+[iterated_robust_iff]
+Closed under the global context
+exit=0
+
+===== 2026-12-05T11:53:09Z full rebuild with CharStage (character-level stages, verified wf decision), scratch copy, The Coq Proof Assistant, version 8.18.0
+# make clean all
+[eval3_sound]
+Closed under the global context
+[eval3_mono]
+Closed under the global context
+[decide_and]
+Closed under the global context
+[decide_or]
+Closed under the global context
+[three_and]
+Closed under the global context
+[of_eval_one]
+Closed under the global context
+[of_eval_all]
+Closed under the global context
+[eval3_bind]
+Closed under the global context
+[finite_witness]
+Closed under the global context
+[closed_py_iff]
+Closed under the global context
+[check_sound]
+Closed under the global context
+[v2_unsat_sound]
+Closed under the global context
+[v2_subsumes_sound]
+Closed under the global context
+[v2_equiv_sound]
+Closed under the global context
+[v2_subsumes_sound_sets]
+Closed under the global context
+[scalar_empty_sound]
+Closed under the global context
+[scalar_v2_sound]
+Closed under the global context
+[scalar_v2_subsumes]
+Closed under the global context
+[scalar_v2_unsat]
+Closed under the global context
+[scalar_v2_equiv]
+Closed under the global context
+[settled_item_py]
+Closed under the global context
+[item_val_py]
+Closed under the global context
+[check1_sound]
+Closed under the global context
+[scalar_v1_sound]
+Closed under the global context
+[indexed_v1_sound]
+Closed under the global context
+[gm_spec]
+Closed under the global context
+[small_model]
+Closed under the global context
+[small_model_pos_neg]
+Closed under the global context
+[cacc_correct]
+Closed under the global context
+[csettled_correct]
+Closed under the global context
+[macc_correct]
+Closed under the global context
+[closed_ok_empty]
+Closed under the global context
+[search_empty_sound]
+Closed under the global context
+[explore_closed]
+Closed under the global context
+[text_empty_sound_all]
+Closed under the global context
+[witness_refutes_subsumption]
+Closed under the global context
+[subsumes_iff_unsat]
+Closed under the global context
+[equiv_iff_two_unsat]
+Closed under the global context
+[redundant_iff_unsat_checks]
+Closed under the global context
+[redundant_both_irrelevant]
+Closed under the global context
+[ci_iff]
+Closed under the global context
+[ci_folded_pattern]
+Closed under the global context
+[image_iff_fixed]
+Closed under the global context
+[num_reps_complete]
+Closed under the global context
+[python_num_reps_complete]
+Closed under the global context
+[ipv4_reps_complete]
+Closed under the global context
+[python_ipv4_reps_complete]
+Closed under the global context
+[example_subsumes]
+Closed under the global context
+[example_dead]
+Closed under the global context
+[eval_subst]
+Closed under the global context
+[universal_reduction]
+Closed under the global context
+[universal_reduction_converse]
+Closed under the global context
+[universal_reduction_iff]
+Closed under the global context
+[image_cover]
+Closed under the global context
+[image_conj]
+Closed under the global context
+[closed_conj]
+Closed under the global context
+[widen_mono]
+Closed under the global context
+[hardening_p1]
+Closed under the global context
+[hardening_p3]
+Closed under the global context
+[hardening_sound]
+Closed under the global context
+[group_spec]
+Closed under the global context
+[inset_spec]
+Closed under the global context
+[incl_iv_spec]
+Closed under the global context
+[expand_spec]
+Closed under the global context
+[img_ipath]
+Closed under the global context
+[moves_sound]
+Closed under the global context
+[moves_complete]
+Closed under the global context
+[stage_ok]
+Closed under the global context
+[eclose_sound]
+Closed under the global context
+[post_sound]
+Closed under the global context
+[incl_ok]
+Closed under the global context
+[union_lang]
+Closed under the global context
+[chain_ok]
+Closed under the global context
+[robust_ok]
+Closed under the global context
+[repair_ok]
+Closed under the global context
+[least_ok]
+Closed under the global context
+[accepts_ok]
+Closed under the global context
+[reject_ok]
+Closed under the global context
+[tr_ok_sound]
+Closed under the global context
+[wchain_sound]
+Closed under the global context
+[evadable_ok]
+Closed under the global context
+[least_repair]
+Closed under the global context
+[rho_idempotent_iff]
+Closed under the global context
+[cl_least_closed]
+Closed under the global context
+[one_shot_suffices]
+Closed under the global context
+[one_shot_iff]
+Closed under the global context
+[iterated_robust_iff]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+no_least_letters
+     : ~
+       (exists f : pb nat,
+          repair_ci nat a_ b_ caret lower (psemi nat lower f) /\
+          (forall g : pb nat,
+           repair_ci nat a_ b_ caret lower (psemi nat lower g) ->
+           forall w : list nat, psemi nat lower f w -> psemi nat lower g w))
+no_minimal_letters
+     : ~
+       (exists f : pb nat,
+          repair_ci nat a_ b_ caret lower (psemi nat lower f) /\
+          (forall g : pb nat,
+           repair_ci nat a_ b_ caret lower (psemi nat lower g) ->
+           (forall w : list nat, psemi nat lower g w -> psemi nat lower f w) ->
+           forall w : list nat, psemi nat lower f w -> psemi nat lower g w))
+not_W_letters
+     : ~
+       (exists f : pb nat,
+          forall w : list nat,
+          psemi nat lower f w <-> Rci nat a_ b_ caret lower w)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+# exit 0 (131.107237286 s)
+# make check
+no Admitted/admit/Axiom/Parameter/Abort in sources
+# exit 0
+# extraction identical to pcc/extracted: yes

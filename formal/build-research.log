@@ -1,0 +1,135 @@
+# RuleProof formal kernel build -- 2026-12-04T19:23:56Z
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+$ make clean && make check && make all
+rm -f theories/*.vo theories/*.vok theories/*.vos theories/*.glob theories/.*.aux .lia.cache
+no Admitted/admit/Axiom/Parameter/Abort in sources
+coqc -R theories RuleProof theories/Kleene.v
+coqc -R theories RuleProof theories/Events.v
+coqc -R theories RuleProof theories/CertV2.v
+coqc -R theories RuleProof theories/Glob.v
+coqc -R theories RuleProof theories/PosSet.v
+coqc -R theories RuleProof theories/ScalarOracle.v
+coqc -R theories RuleProof theories/CertV1.v
+coqc -R theories RuleProof theories/CaseFold.v
+coqc -R theories RuleProof theories/NumRep.v
+coqc -R theories RuleProof theories/Robust.v
+coqc -R theories RuleProof theories/Example.v
+coqc -R theories RuleProof theories/Audit.v
+[eval3_sound]
+Closed under the global context
+[eval3_mono]
+Closed under the global context
+[decide_and]
+Closed under the global context
+[decide_or]
+Closed under the global context
+[three_and]
+Closed under the global context
+[of_eval_one]
+Closed under the global context
+[of_eval_all]
+Closed under the global context
+[eval3_bind]
+Closed under the global context
+[finite_witness]
+Closed under the global context
+[closed_py_iff]
+Closed under the global context
+[check_sound]
+Closed under the global context
+[v2_unsat_sound]
+Closed under the global context
+[v2_subsumes_sound]
+Closed under the global context
+[v2_equiv_sound]
+Closed under the global context
+[v2_subsumes_sound_sets]
+Closed under the global context
+[scalar_empty_sound]
+Closed under the global context
+[scalar_v2_sound]
+Closed under the global context
+[scalar_v2_subsumes]
+Closed under the global context
+[scalar_v2_unsat]
+Closed under the global context
+[scalar_v2_equiv]
+Closed under the global context
+[settled_item_py]
+Closed under the global context
+[item_val_py]
+Closed under the global context
+[check1_sound]
+Closed under the global context
+[scalar_v1_sound]
+Closed under the global context
+[indexed_v1_sound]
+Closed under the global context
+[gm_spec]
+Closed under the global context
+[small_model]
+Closed under the global context
+[small_model_pos_neg]
+Closed under the global context
+[cacc_correct]
+Closed under the global context
+[csettled_correct]
+Closed under the global context
+[macc_correct]
+Closed under the global context
+[closed_ok_empty]
+Closed under the global context
+[search_empty_sound]
+Closed under the global context
+[explore_closed]
+Closed under the global context
+[text_empty_sound_all]
+Closed under the global context
+[witness_refutes_subsumption]
+Closed under the global context
+[subsumes_iff_unsat]
+Closed under the global context
+[equiv_iff_two_unsat]
+Closed under the global context
+[redundant_iff_unsat_checks]
+Closed under the global context
+[redundant_both_irrelevant]
+Closed under the global context
+[ci_iff]
+Closed under the global context
+[ci_folded_pattern]
+Closed under the global context
+[image_iff_fixed]
+Closed under the global context
+[num_reps_complete]
+Closed under the global context
+[python_num_reps_complete]
+Closed under the global context
+[ipv4_reps_complete]
+Closed under the global context
+[python_ipv4_reps_complete]
+Closed under the global context
+[example_subsumes]
+Closed under the global context
+[example_dead]
+Closed under the global context
+[eval_subst]
+Closed under the global context
+[universal_reduction]
+Closed under the global context
+[image_cover]
+Closed under the global context
+[image_conj]
+Closed under the global context
+[closed_conj]
+Closed under the global context
+[widen_mono]
+Closed under the global context
+[hardening_p1]
+Closed under the global context
+[hardening_p3]
+Closed under the global context
+[hardening_sound]
+Closed under the global context
+exit status: 0

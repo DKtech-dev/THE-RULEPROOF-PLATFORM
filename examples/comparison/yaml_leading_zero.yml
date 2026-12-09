@@ -1,0 +1,8 @@
+title: Unquoted leading-zero value
+id: 44444444-4444-4444-8444-444444444444
+status: test
+logsource: {product: windows, category: registry_set}
+detection:
+  selection: {Details: 0427}
+  condition: selection
+level: high

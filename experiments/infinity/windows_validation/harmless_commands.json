@@ -1,0 +1,1299 @@
+{
+  "version": "1.0",
+  "purpose": "Harmless, non-interactive instantiations of ArgFuscator-modelled Windows executables, as typed ArgFuscator token lists, used to test behavioural equivalence of obfuscated variants on real Windows. These are NOT the models' example commands (many of which are attack commands).",
+  "token_format": "Each command is a list of tokens {type, text, hasValue?}. 'type' is one of command/argument/value/path/url/disabled and mirrors ArgFuscator's tokeniser classification, which selects which modifiers apply. Fixtures are referenced by RELATIVE path (e.g. .\\fixture.txt); run_validation.ps1 runs each command with its working directory set to a fresh temp workspace, so no absolute-path substitution is needed.",
+  "normalisation_rules": {
+    "trim": "Strip leading/trailing whitespace; normalise CRLF to LF; compare SHA-256 of the result.",
+    "trim_lower": "As 'trim', then lowercase (for hex hash output whose case is irrelevant).",
+    "exitcode_only": "Compare the process exit code only; stdout/stderr are environment-volatile and are not hashed for equivalence.",
+    "mask_numbers": "As 'trim', then replace every maximal run of ASCII digits with '#' before hashing.",
+    "mask_paths": "As 'trim', then replace the temp workspace path (case-insensitively) with '<WORK>' before hashing.",
+    "sort_trim": "As 'trim', then sort the lines (order of enumeration is not significant).",
+    "sc_identity": "Keep only lines containing 'SERVICE_NAME' or 'TYPE'; trim; hash (service run-state is volatile).",
+    "reg_export_body": "Drop the 'Windows Registry Editor ...' header line and blank lines; trim; hash the key/value body.",
+    "ping_loopback": "As 'trim', then replace 'time[=<]Nms' and 'TTL=N' numbers with '#' (round-trip time is volatile); the reachability result is what must match."
+  },
+  "commands": [
+    {
+      "tool": "powershell",
+      "model": "powershell.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "5.1.22621.4391",
+      "argv": [
+        "powershell",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$PSVersionTable.PSVersion.Major"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "powershell"
+        },
+        {
+          "type": "argument",
+          "text": "-NoProfile"
+        },
+        {
+          "type": "argument",
+          "text": "-NonInteractive"
+        },
+        {
+          "type": "argument",
+          "text": "-Command",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "$PSVersionTable.PSVersion.Major"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints the integer major version of PowerShell; no state change, no profile, non-interactive."
+    },
+    {
+      "tool": "reg",
+      "model": "reg.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "reg",
+        "query",
+        "HKCU\\Software\\RuleProofFixture",
+        "/ve"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "reg"
+        },
+        {
+          "type": "value",
+          "text": "query"
+        },
+        {
+          "type": "disabled",
+          "text": "HKCU\\Software\\RuleProofFixture"
+        },
+        {
+          "type": "argument",
+          "text": "/ve"
+        }
+      ],
+      "setup": "runner creates fixture key HKCU\\Software\\RuleProofFixture with a default value",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Reads a fixture registry value the runner created; no write."
+    },
+    {
+      "tool": "schtasks",
+      "model": "schtasks.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "schtasks",
+        "/query",
+        "/fo",
+        "LIST",
+        "/nh"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "schtasks"
+        },
+        {
+          "type": "argument",
+          "text": "/query"
+        },
+        {
+          "type": "argument",
+          "text": "/fo",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "LIST"
+        },
+        {
+          "type": "argument",
+          "text": "/nh"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "high",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Read-only enumeration of scheduled tasks; no task is created or changed. Output is machine-specific so only the exit code is compared."
+    },
+    {
+      "tool": "cscript",
+      "model": "cscript.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "5.812.10240.16384",
+      "argv": [
+        "cscript",
+        "//nologo",
+        "//B",
+        ".\\fixture.vbs"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "cscript"
+        },
+        {
+          "type": "argument",
+          "text": "//nologo"
+        },
+        {
+          "type": "argument",
+          "text": "//B"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.vbs"
+        }
+      ],
+      "setup": "runner writes fixture.vbs containing: WScript.Echo \"RULEPROOF_OK\"",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Console script host echoes a fixed string from a fixture script; //B batch mode suppresses dialogs."
+    },
+    {
+      "tool": "net",
+      "model": "net.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.2506",
+      "argv": [
+        "net",
+        "accounts"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "net"
+        },
+        {
+          "type": "value",
+          "text": "accounts"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_numbers",
+      "harmless_rationale": "Reads local account policy (lockout/password thresholds); read-only. Numeric policy values masked."
+    },
+    {
+      "tool": "certutil",
+      "model": "certutil.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4036",
+      "argv": [
+        "certutil",
+        "-hashfile",
+        ".\\fixture.txt",
+        "SHA256"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "certutil"
+        },
+        {
+          "type": "argument",
+          "text": "-hashfile",
+          "hasValue": true
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.txt"
+        },
+        {
+          "type": "value",
+          "text": "SHA256"
+        }
+      ],
+      "setup": "runner writes fixture.txt with fixed content 'RULEPROOF_OK\\n'",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim_lower",
+      "harmless_rationale": "Computes the SHA-256 of a fixture file; deterministic output (known hash). No network."
+    },
+    {
+      "tool": "curl",
+      "model": "curl.json",
+      "os_tested": "Windows 11 (25H2)",
+      "executable_version": "8.10.1",
+      "argv": [
+        "curl",
+        "--version"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "curl"
+        },
+        {
+          "type": "argument",
+          "text": "--version"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints curl's own version banner; no network request is made."
+    },
+    {
+      "tool": "bitsadmin",
+      "model": "bitsadmin.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "7.8.22621.1",
+      "argv": [
+        "bitsadmin",
+        "/list"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "bitsadmin"
+        },
+        {
+          "type": "argument",
+          "text": "/list"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_numbers",
+      "harmless_rationale": "Lists the current user's BITS jobs (normally none); read-only, no transfer created."
+    },
+    {
+      "tool": "wmic",
+      "model": "wmic.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.2792",
+      "argv": [
+        "wmic",
+        "os",
+        "get",
+        "version"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "wmic"
+        },
+        {
+          "type": "value",
+          "text": "os"
+        },
+        {
+          "type": "value",
+          "text": "get"
+        },
+        {
+          "type": "value",
+          "text": "version"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Reads the OS version via WMI; read-only. NOTE: wmic is deprecated and may be absent on newer builds - skip if the exe is not present."
+    },
+    {
+      "tool": "netsh",
+      "model": "netsh.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "global"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "netsh"
+        },
+        {
+          "type": "value",
+          "text": "interface"
+        },
+        {
+          "type": "value",
+          "text": "ipv4"
+        },
+        {
+          "type": "value",
+          "text": "show"
+        },
+        {
+          "type": "value",
+          "text": "global"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Shows global IPv4 stack parameters; read-only."
+    },
+    {
+      "tool": "sc",
+      "model": "sc.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "sc",
+        "query",
+        "wuauserv"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "sc"
+        },
+        {
+          "type": "value",
+          "text": "query"
+        },
+        {
+          "type": "value",
+          "text": "wuauserv"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "medium",
+      "normalisation": "sc_identity",
+      "harmless_rationale": "Queries a well-known service's status; read-only. Only SERVICE_NAME/TYPE lines are compared (STATE can change)."
+    },
+    {
+      "tool": "findstr",
+      "model": "findstr.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "findstr",
+        "/L",
+        "RULEPROOF",
+        ".\\fixture.txt"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "findstr"
+        },
+        {
+          "type": "argument",
+          "text": "/L"
+        },
+        {
+          "type": "value",
+          "text": "RULEPROOF"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.txt"
+        }
+      ],
+      "setup": "runner writes fixture.txt with content 'RULEPROOF_OK\\n'",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Literal case-sensitive search of a fixture file. NOTE: tests whether RandomCase on the search VALUE breaks the match (findstr is case-sensitive without /I)."
+    },
+    {
+      "tool": "nltest",
+      "model": "nltest.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4391",
+      "argv": [
+        "nltest",
+        "/?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "nltest"
+        },
+        {
+          "type": "argument",
+          "text": "/?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints nltest usage to the console; no domain query. Other nltest modes require a domain and are interactive/networked."
+    },
+    {
+      "tool": "forfiles",
+      "model": "forfiles.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "forfiles",
+        "/p",
+        ".",
+        "/m",
+        "*.txt",
+        "/c",
+        "\"cmd /c echo @fname\""
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "forfiles"
+        },
+        {
+          "type": "argument",
+          "text": "/p",
+          "hasValue": true
+        },
+        {
+          "type": "path",
+          "text": "."
+        },
+        {
+          "type": "argument",
+          "text": "/m",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "*.txt"
+        },
+        {
+          "type": "argument",
+          "text": "/c",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "\"cmd /c echo @fname\""
+        }
+      ],
+      "setup": "runner creates the temp workspace (child CWD) with fixture.txt",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_paths",
+      "harmless_rationale": "Enumerates *.txt in the fixture dir and echoes each name; the /c command only echoes."
+    },
+    {
+      "tool": "whoami",
+      "model": "whoami.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "whoami",
+        "/user",
+        "/fo",
+        "list"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "whoami"
+        },
+        {
+          "type": "argument",
+          "text": "/user"
+        },
+        {
+          "type": "argument",
+          "text": "/fo",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "list"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints the current user name and SID; read-only."
+    },
+    {
+      "tool": "query",
+      "model": "query.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "query",
+        "session"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "query"
+        },
+        {
+          "type": "value",
+          "text": "session"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "medium",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Lists terminal-services sessions; read-only. Session list is environment-specific so only exit code compared."
+    },
+    {
+      "tool": "regedit",
+      "model": "regedit.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4830",
+      "argv": [
+        "regedit",
+        "/e",
+        ".\\export.reg",
+        "HKEY_CURRENT_USER\\Software\\RuleProofFixture"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "regedit"
+        },
+        {
+          "type": "argument",
+          "text": "/e",
+          "hasValue": true
+        },
+        {
+          "type": "path",
+          "text": ".\\export.reg"
+        },
+        {
+          "type": "disabled",
+          "text": "HKEY_CURRENT_USER\\Software\\RuleProofFixture"
+        }
+      ],
+      "setup": "runner creates fixture key HKCU\\Software\\RuleProofFixture; output file in temp",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "reg_export_body",
+      "harmless_rationale": "regedit /e is the only non-interactive mode: a SILENT export of a fixture key to a .reg file (no GUI). Compared on the exported body (volatile header stripped)."
+    },
+    {
+      "tool": "bcdedit",
+      "model": "bcdedit.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4455",
+      "argv": [
+        "bcdedit",
+        "/enum"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "bcdedit"
+        },
+        {
+          "type": "argument",
+          "text": "/enum"
+        }
+      ],
+      "setup": "none",
+      "admin_required": true,
+      "output_volatility": "low",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Read-only dump of boot configuration. Requires elevation; unelevated returns a deterministic access-denied exit code (still a valid equivalence probe)."
+    },
+    {
+      "tool": "fltmc",
+      "model": "fltmc.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "fltmc",
+        "filters"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "fltmc"
+        },
+        {
+          "type": "value",
+          "text": "filters"
+        }
+      ],
+      "setup": "none",
+      "admin_required": true,
+      "output_volatility": "low",
+      "normalisation": "sort_trim",
+      "harmless_rationale": "Lists loaded minifilter drivers; read-only. Requires elevation."
+    },
+    {
+      "tool": "fsutil",
+      "model": "fsutil.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.3958",
+      "argv": [
+        "fsutil",
+        "fsinfo",
+        "drives"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "fsutil"
+        },
+        {
+          "type": "value",
+          "text": "fsinfo"
+        },
+        {
+          "type": "value",
+          "text": "drives"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Lists drive letters; read-only and works unelevated."
+    },
+    {
+      "tool": "netstat",
+      "model": "netstat.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4111",
+      "argv": [
+        "netstat",
+        "-an"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "netstat"
+        },
+        {
+          "type": "argument",
+          "text": "-an"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "high",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Lists listening/active sockets; read-only. Output volatile so only exit code compared."
+    },
+    {
+      "tool": "ping",
+      "model": "ping.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.3085",
+      "argv": [
+        "ping",
+        "-n",
+        "1",
+        "127.0.0.1"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "ping"
+        },
+        {
+          "type": "argument",
+          "text": "-n",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "1"
+        },
+        {
+          "type": "url",
+          "text": "127.0.0.1"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "ping_loopback",
+      "harmless_rationale": "One ICMP echo to loopback only. NOTE: tests UrlTransformer IpToHex - whether Windows ping accepts decimal/hex forms of 127.0.0.1. Times masked."
+    },
+    {
+      "tool": "wevtutil",
+      "model": "wevtutil.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.3085",
+      "argv": [
+        "wevtutil",
+        "el"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "wevtutil"
+        },
+        {
+          "type": "value",
+          "text": "el"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "sort_trim",
+      "harmless_rationale": "Enumerates event-log channel names; read-only, works unelevated."
+    },
+    {
+      "tool": "certreq",
+      "model": "certreq.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.2506",
+      "argv": [
+        "certreq",
+        "-?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "certreq"
+        },
+        {
+          "type": "argument",
+          "text": "-?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints certreq usage to the console. NOTE: certreq's request-submission modes can open GUI dialogs; only -? help is used here."
+    },
+    {
+      "tool": "cipher",
+      "model": "cipher.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "cipher",
+        ".\\fixture.txt"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "cipher"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.txt"
+        }
+      ],
+      "setup": "runner writes fixture.txt",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_paths",
+      "harmless_rationale": "Reports EFS encryption state of a fixture file (U = unencrypted); read-only, no encryption performed."
+    },
+    {
+      "tool": "cmdkey",
+      "model": "cmdkey.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "cmdkey",
+        "/list:RuleProofFixtureNonexistent"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "cmdkey"
+        },
+        {
+          "type": "argument",
+          "text": "/list:",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "RuleProofFixtureNonexistent"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Lists stored credentials filtered to a NON-EXISTENT target, so no real credential names or secrets are revealed; read-only."
+    },
+    {
+      "tool": "dism",
+      "model": "dism.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.2792",
+      "argv": [
+        "dism",
+        "/?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "dism"
+        },
+        {
+          "type": "argument",
+          "text": "/?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints DISM top-level usage to the console. Real DISM operations need elevation; only /? used."
+    },
+    {
+      "tool": "driverquery",
+      "model": "driverquery.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "driverquery",
+        "/fo",
+        "list"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "driverquery"
+        },
+        {
+          "type": "argument",
+          "text": "/fo",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "list"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "medium",
+      "normalisation": "sort_trim",
+      "harmless_rationale": "Lists installed drivers; read-only."
+    },
+    {
+      "tool": "nslookup",
+      "model": "nslookup.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "nslookup",
+        "-type=A",
+        "-timeout=1",
+        "localhost",
+        "127.0.0.1"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "nslookup"
+        },
+        {
+          "type": "argument",
+          "text": "-type=A"
+        },
+        {
+          "type": "argument",
+          "text": "-timeout=1"
+        },
+        {
+          "type": "value",
+          "text": "localhost"
+        },
+        {
+          "type": "url",
+          "text": "127.0.0.1"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Resolves 'localhost' against a resolver forced to loopback 127.0.0.1 (no external DNS). If no loopback resolver, fails deterministically; only exit code compared."
+    },
+    {
+      "tool": "tasklist",
+      "model": "tasklist.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "tasklist",
+        "/fo",
+        "csv",
+        "/nh"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "tasklist"
+        },
+        {
+          "type": "argument",
+          "text": "/fo",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "csv"
+        },
+        {
+          "type": "argument",
+          "text": "/nh"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "high",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Lists running processes; read-only. Volatile so only exit code compared."
+    },
+    {
+      "tool": "taskkill",
+      "model": "taskkill.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "taskkill",
+        "/im",
+        "RuleProofNonexistent.exe"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "taskkill"
+        },
+        {
+          "type": "argument",
+          "text": "/im",
+          "hasValue": true
+        },
+        {
+          "type": "value",
+          "text": "RuleProofNonexistent.exe"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Targets a NON-EXISTENT image name (explicitly permitted); no process is killed. Deterministic 'not found' result."
+    },
+    {
+      "tool": "auditpol",
+      "model": "auditpol.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "auditpol",
+        "/?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "auditpol"
+        },
+        {
+          "type": "argument",
+          "text": "/?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints auditpol usage to the console; reading/setting policy needs elevation, only /? used."
+    },
+    {
+      "tool": "expand",
+      "model": "expand.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "5.0.1.1",
+      "argv": [
+        "expand",
+        "-D",
+        ".\\fixture.cab"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "expand"
+        },
+        {
+          "type": "argument",
+          "text": "-D"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.cab"
+        }
+      ],
+      "setup": "runner builds fixture.cab from fixture.txt via makecab",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "-D only DISPLAYS the cabinet directory; no extraction/write."
+    },
+    {
+      "tool": "xcopy",
+      "model": "xcopy.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "xcopy",
+        ".\\fixture.txt",
+        ".\\dest\\",
+        "/L",
+        "/I",
+        "/Y"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "xcopy"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.txt"
+        },
+        {
+          "type": "path",
+          "text": ".\\dest\\"
+        },
+        {
+          "type": "argument",
+          "text": "/L"
+        },
+        {
+          "type": "argument",
+          "text": "/I"
+        },
+        {
+          "type": "argument",
+          "text": "/Y"
+        }
+      ],
+      "setup": "runner writes fixture.txt and creates dest\\",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_paths",
+      "harmless_rationale": "/L is LIST-ONLY (dry run): xcopy prints what WOULD be copied and copies nothing."
+    },
+    {
+      "tool": "icacls",
+      "model": "icacls.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "icacls",
+        ".\\fixture.txt"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "icacls"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.txt"
+        }
+      ],
+      "setup": "runner writes fixture.txt",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "mask_paths",
+      "harmless_rationale": "Displays the ACL of a fixture file; read-only."
+    },
+    {
+      "tool": "extrac32",
+      "model": "extrac32.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "5.0.1.1",
+      "argv": [
+        "extrac32",
+        "/D",
+        ".\\fixture.cab"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "extrac32"
+        },
+        {
+          "type": "argument",
+          "text": "/D"
+        },
+        {
+          "type": "path",
+          "text": ".\\fixture.cab"
+        }
+      ],
+      "setup": "runner builds fixture.cab via makecab",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "/D only DISPLAYS cabinet contents to the console; no extraction. NOTE: extrac32 copy modes can open a GUI progress dialog; only /D used."
+    },
+    {
+      "tool": "pnputil",
+      "model": "pnputil.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.3235",
+      "argv": [
+        "pnputil",
+        "/?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "pnputil"
+        },
+        {
+          "type": "argument",
+          "text": "/?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints pnputil usage; driver enumeration/changes need elevation, only /? used."
+    },
+    {
+      "tool": "arp",
+      "model": "arp.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4111",
+      "argv": [
+        "arp",
+        "-a"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "arp"
+        },
+        {
+          "type": "argument",
+          "text": "-a"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "high",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Displays the ARP cache; read-only. Volatile so only exit code compared."
+    },
+    {
+      "tool": "route",
+      "model": "route.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.4111",
+      "argv": [
+        "route",
+        "print"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "route"
+        },
+        {
+          "type": "value",
+          "text": "print"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "high",
+      "normalisation": "exitcode_only",
+      "harmless_rationale": "Prints the routing table; read-only. Volatile so only exit code compared."
+    },
+    {
+      "tool": "w32tm",
+      "model": "w32tm.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "w32tm",
+        "/tz"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "w32tm"
+        },
+        {
+          "type": "argument",
+          "text": "/tz"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints the configured time-zone parameters; read-only, no service dependency, no network."
+    },
+    {
+      "tool": "secedit",
+      "model": "secedit.json",
+      "os_tested": "Windows 11 (23H2)",
+      "executable_version": "10.0.22621.1",
+      "argv": [
+        "secedit",
+        "/?"
+      ],
+      "command": [
+        {
+          "type": "command",
+          "text": "secedit"
+        },
+        {
+          "type": "argument",
+          "text": "/?"
+        }
+      ],
+      "setup": "none",
+      "admin_required": false,
+      "output_volatility": "low",
+      "normalisation": "trim",
+      "harmless_rationale": "Prints secedit usage; export/analyze need elevation, only /? used."
+    }
+  ],
+  "skipped": [
+    {
+      "tool": "regsvr32",
+      "reason": "Every invocation, including /?, raises a GUI message box; regsvr32 has no console-only, non-interactive harmless mode. Excluded by the no-GUI-dialog rule."
+    },
+    {
+      "tool": "wscript",
+      "reason": "wscript is the GUI Windows Script Host: /? opens a settings dialog and WScript.Echo output is a message box. The console equivalent (cscript) is covered instead."
+    },
+    {
+      "tool": "msiexec",
+      "reason": "msiexec /? opens a Windows Installer help dialog; all other modes install/modify packages. No harmless console-only invocation. Excluded by the no-GUI-dialog rule."
+    }
+  ]
+}

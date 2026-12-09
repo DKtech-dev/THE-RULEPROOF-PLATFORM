@@ -1,0 +1,1 @@
+E0-R (R-C-5 A1) run request 1 (2026-12-07T01:19:56Z); registered at 86bb2ff. Smoke test on the primary host: one rule file -> 1 record; decrypt round trip SHA-256 03aad9d5... matches; frozen src/robustness diff vs ca9d24a empty. (A first smoke on a rule file with no modelled tool gave 0 records, as expected.)

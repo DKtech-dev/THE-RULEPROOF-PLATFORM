@@ -1,0 +1,233 @@
+{
+ "history": {
+  "pairs": 39991,
+  "detection_edits": 10415,
+  "verdicts": {
+   "UNDETERMINED": 2023,
+   "CHANGED": 1699,
+   "BROADENED": 2618,
+   "EQUIVALENT": 1832,
+   "NARROWED": 2243
+  },
+  "partition": {
+   "metadata-only": 28987,
+   "detection-changed": 10415,
+   "unparsable": 589
+  },
+  "undetermined_by_class": {
+   "scope-change": 895,
+   "invalid-sigma": 510,
+   "unsupported": 242,
+   "collection-shape": 154,
+   "resource": 135,
+   "refused-by-design": 87
+  },
+  "coverage_definitions": {
+   "A. 1.0.0rc3 partition (protocol primary metric)": {
+    "decided": 8392,
+    "total": 10415
+   },
+   "B. rc2 partition: single-document edits only (multi-document files excluded)": {
+    "decided": 8221,
+    "total": 9979
+   },
+   "C. rc2 partition, definition-only logsource edits counted UNDETERMINED as rc2 did (multi-document files excluded; definition-only edits scored as in rc2)": {
+    "decided": 8221,
+    "total": 10458
+   },
+   "D. rc2 partition, definition-only edits with the current verdict (EQUIVALENT)": {
+    "decided": 8700,
+    "total": 10458
+   }
+  }
+ },
+ "checks": {
+  "z3": {
+   "confirmed": 7254,
+   "contradictions": 0,
+   "not_encodable": 1065,
+   "unknown": 62
+  },
+  "certificates": {
+   "outside": 781,
+   "verified": 5802
+  },
+  "oracle_history": {
+   "pairs": 9979,
+   "directions": {
+    "rp=UNSAT oracle=UNSAT": 9323,
+    "rp=SAT oracle=SAT": 7812,
+    "rp=UNDECIDED oracle=UNDECIDED": 1567,
+    "rp=SAT oracle=UNDECIDED": 565,
+    "rp=UNSAT oracle=UNDECIDED": 517,
+    "rp=UNDECIDED oracle=UNSAT": 108,
+    "rp=UNDECIDED oracle=SAT": 50
+   },
+   "clashes": 0,
+   "replay": {
+    "oracle_witness_in_rp: ok": 7851,
+    "oracle_witness_in_rp: undecided": 11,
+    "rp_witness_in_oracle: ok": 8173,
+    "rp_witness_in_oracle: undecided": 204
+   },
+   "replay_rejections": 0
+  },
+  "oracle_corpus": {
+   "rules": 3164,
+   "counts": {
+    "rp=SAT oracle=SAT": 3108,
+    "rp=UNDECIDED oracle=UNDECIDED": 38,
+    "rp=UNDECIDED oracle=SAT": 1,
+    "rp=SAT oracle=UNDECIDED": 17
+   },
+   "clashes": 0
+  },
+  "checker2": {
+   "sample": 1000,
+   "accepted": 981,
+   "ruleproof_accepted": 1000,
+   "forged_reordered_rejected_by_both": 733,
+   "forged_reordered": 733
+  },
+  "forged_semantic": {
+   "claim-equivalent / ruleproof": {
+    "rejected": 500
+   },
+   "claim-equivalent / checker2": {
+    "rejected": 500
+   },
+   "skipped": 0
+  },
+  "rsigma": {
+   "rsigma": "rsigma 0.28.0\nfeatures: daemon, ocsf",
+   "A_rules_with_witness": 3125,
+   "A_rsigma_fires": 3125,
+   "A_rsigma_silent": 0,
+   "A_rsigma_error": 0,
+   "B_directions": 752,
+   "B_agree": 746,
+   "B_disagree": 0,
+   "B_error": 6
+  }
+ },
+ "proxy": {
+  "decided": 8221,
+  "tables": {
+   "ratchet": {
+    "other | BROADENED": 2481,
+    "other | CHANGED": 1359,
+    "other | EQUIVALENT": 1748,
+    "other | NARROWED": 1014,
+    "relaxation | BROADENED": 50,
+    "relaxation | CHANGED": 76,
+    "relaxation | EQUIVALENT": 24,
+    "relaxation | NARROWED": 50,
+    "suppression | BROADENED": 49,
+    "suppression | CHANGED": 203,
+    "suppression | EQUIVALENT": 26,
+    "suppression | NARROWED": 1141
+   },
+   "structural": {
+    "broadened | BROADENED": 1433,
+    "broadened | CHANGED": 27,
+    "broadened | EQUIVALENT": 16,
+    "broadened | NARROWED": 124,
+    "mixed | BROADENED": 800,
+    "mixed | CHANGED": 1567,
+    "mixed | EQUIVALENT": 580,
+    "mixed | NARROWED": 607,
+    "narrowed | BROADENED": 303,
+    "narrowed | CHANGED": 43,
+    "narrowed | EQUIVALENT": 45,
+    "narrowed | NARROWED": 1425,
+    "unchanged | BROADENED": 44,
+    "unchanged | CHANGED": 1,
+    "unchanged | EQUIVALENT": 1157,
+    "unchanged | NARROWED": 49
+   },
+   "pysigma": {
+    "changed | BROADENED": 2360,
+    "changed | CHANGED": 1537,
+    "changed | EQUIVALENT": 383,
+    "changed | NARROWED": 2020,
+    "error | BROADENED": 220,
+    "error | CHANGED": 101,
+    "error | EQUIVALENT": 98,
+    "error | NARROWED": 185,
+    "no change | EQUIVALENT": 1317
+   }
+  }
+ },
+ "rsac_holdout": {
+  "ruleproof": {
+   "n": 794,
+   "definitive": 694,
+   "correct_definitive_strict": 694,
+   "incorrect": 0,
+   "correct_abstention": 62,
+   "justified_abstention": 95,
+   "unjustified_abstention": 5,
+   "witness_valid": 376,
+   "witness_required": 376
+  },
+  "always-first": {
+   "n": 794,
+   "definitive": 794,
+   "correct_definitive_strict": 208,
+   "incorrect": 493,
+   "correct_abstention": 0,
+   "justified_abstention": 0,
+   "unjustified_abstention": 0,
+   "witness_valid": 19,
+   "witness_required": 112
+  },
+  "random": {
+   "n": 794,
+   "definitive": 600,
+   "correct_definitive_strict": 101,
+   "incorrect": 413,
+   "correct_abstention": 14,
+   "justified_abstention": 36,
+   "unjustified_abstention": 158,
+   "witness_valid": 14,
+   "witness_required": 100
+  },
+  "always-unknown": {
+   "n": 794,
+   "definitive": 0,
+   "correct_definitive_strict": 0,
+   "incorrect": 0,
+   "correct_abstention": 62,
+   "justified_abstention": 160,
+   "unjustified_abstention": 634,
+   "witness_valid": 0,
+   "witness_required": 0
+  }
+ },
+ "ablation": [
+  {
+   "disabled": "none",
+   "seconds": 64.4
+  },
+  {
+   "disabled": "union",
+   "seconds": 492.2
+  },
+  {
+   "disabled": "trie",
+   "seconds": 79.1
+  },
+  {
+   "disabled": "universal",
+   "seconds": 140.5
+  },
+  {
+   "disabled": "probe",
+   "seconds": 66.7
+  },
+  {
+   "disabled": "union,trie,universal,probe",
+   "seconds": 629.2
+  }
+ ]
+}

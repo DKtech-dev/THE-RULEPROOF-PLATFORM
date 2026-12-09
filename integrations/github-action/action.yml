@@ -1,0 +1,81 @@
+name: RuleProof semantic review
+description: >-
+  Review changed Sigma rules between two commits: lost detections, dead additions and newly
+  introduced catalogued exclusion evasions, as SARIF annotations with replayed example events.
+inputs:
+  ruleproof-spec:
+    description: >-
+      pip requirement for RuleProof, for example a path to a reviewed wheel committed or cached
+      in your organisation. RuleProof is not installed from a public index by default.
+    required: true
+  base:
+    description: Base commit to compare against.
+    required: false
+    default: ${{ github.event.pull_request.base.sha }}
+  pathspec:
+    description: Git pathspec of the rule directory.
+    required: false
+    default: rules
+  config:
+    description: >-
+      Optional repository path of a YAML review policy (see docs/guides/ci.md). It is read from
+      the base commit, so a pull request cannot relax the policy that gates it.
+    required: false
+    default: ''
+  python-version:
+    required: false
+    default: '3.12'
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning (needs security-events write permission).
+    required: false
+    default: 'true'
+outputs:
+  exit-code:
+    description: 0 clean, 1 findings, 2 invalid input, 3 undetermined analysis.
+    value: ${{ steps.review.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install RuleProof
+      shell: bash
+      env:
+        RULEPROOF_SPEC: ${{ inputs.ruleproof-spec }}
+      run: python -m pip install --disable-pip-version-check "$RULEPROOF_SPEC"
+    - name: Review changed rules
+      id: review
+      shell: bash
+      env:
+        BASE_SHA: ${{ inputs.base }}
+        PATHSPEC: ${{ inputs.pathspec }}
+        POLICY: ${{ inputs.config }}
+      run: |
+        set +e
+        args=(review --base "$BASE_SHA" --pathspec "$PATHSPEC")
+        if [ -n "$POLICY" ]; then
+          # Read the policy from the base commit: a pull request must not relax its own gate.
+          policy_file="$RUNNER_TEMP/ruleproof-policy.yml"
+          if git show "$BASE_SHA:$POLICY" > "$policy_file" 2>/dev/null; then
+            args+=(--config "$policy_file")
+          else
+            echo "::warning::policy $POLICY does not exist at the base commit; using built-in defaults"
+          fi
+        fi
+        ruleproof "${args[@]}" --sarif > ruleproof.sarif
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        ruleproof "${args[@]}" --json --no-fail > ruleproof-review.json || true
+    - name: Upload SARIF
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      # Pin this action to a reviewed commit SHA in your organisation.
+      uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+      with:
+        sarif_file: ruleproof.sarif
+        category: ruleproof
+    - name: Apply the review gate
+      shell: bash
+      env:
+        CODE: ${{ steps.review.outputs.exit-code }}
+      run: exit "$CODE"

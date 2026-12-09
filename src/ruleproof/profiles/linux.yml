@@ -1,0 +1,60 @@
+# RuleProof threat profile: Linux endpoint attacker (default). Same semantics as windows.yml:
+# `levels` is a curated catalogue for witnesses, `bounds` a capability bound for refutation.
+# Bound assumptions: the attacker's own processes carry the attacker's identity in `User`,
+# which below PRIV is not exactly root or uid 0 (setuid programs run code the attacker does
+# not control); hash fields have no event model. Paths and command lines are unbounded.
+name: linux-default
+assumptions:
+  - "Lower-privilege identity bounds apply to the actor's own processes."
+  - "Integrity locks lack a concrete model for relevant hashes or signatures."
+applies_to: {product: [linux, macos]}
+fields:
+  exec:      [Image, ParentImage]
+  write:     [TargetFilename]
+  identity:  [User, ParentUser, LogonId]
+  self_identity: [User]
+  integrity: [Hashes, md5, sha256]
+sets:
+  LOLBIN_PATHS:
+    - '/usr/bin/bash'
+    - '/bin/bash'
+    - '/usr/bin/sh'
+    - '/bin/sh'
+    - '/usr/bin/dash'
+    - '/usr/bin/zsh'
+    - '/usr/bin/python*'
+    - '/usr/bin/perl'
+    - '/usr/bin/ruby'
+    - '/usr/bin/node'
+    - '/usr/bin/awk'
+    - '/usr/bin/gawk'
+    - '/usr/bin/env'
+    - '/usr/bin/curl'
+    - '/usr/bin/wget'
+    - '/usr/bin/sed'
+    - '/usr/bin/find'
+    - '/usr/bin/xargs'
+    - '/usr/bin/vi*'
+    - '/usr/bin/tar'
+    - '/usr/bin/dd'
+    - '/usr/bin/socat'
+    - '/usr/bin/nc*'
+    - '/usr/bin/busybox'
+    - '/usr/bin/gdb'
+    - '/usr/bin/php*'
+    - '/usr/bin/lua*'
+    - '/usr/bin/tee'
+    - '/usr/bin/crontab'
+    - '/usr/bin/systemctl'
+  USER_WRITABLE: ['/tmp/*', '/var/tmp/*', '/dev/shm/*', '/home/*', '/run/user/*']
+  PRIVILEGED_IDENTITIES: ['root', '0']
+levels:
+  FREE:   {exec: [LOLBIN_PATHS], write: [USER_WRITABLE], identity_not: [PRIVILEGED_IDENTITIES], integrity: locked}
+  UNPRIV: {exec: [LOLBIN_PATHS, USER_WRITABLE], write: [USER_WRITABLE], identity_not: [PRIVILEGED_IDENTITIES], integrity: locked}
+  PRIV:   {integrity: locked}
+  FORGE:  {}
+bounds:
+  FREE:   {self_identity_not: [PRIVILEGED_IDENTITIES], integrity: locked}
+  UNPRIV: {self_identity_not: [PRIVILEGED_IDENTITIES], integrity: locked}
+  PRIV:   {integrity: locked}
+  FORGE:  {}

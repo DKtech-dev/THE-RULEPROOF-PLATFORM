@@ -1,0 +1,1 @@
+E6-A2 run request 1 (2026-12-07T01:18:55Z); registered in EXPERIMENT_REGISTRY.md at 86bb2ff. Smoke test (PAIRS_LIMIT=2, the primary host): 6 records, decrypt round trip SHA-256 b60dde48... matches.

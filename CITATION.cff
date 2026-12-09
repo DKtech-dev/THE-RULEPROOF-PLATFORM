@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use RuleProof in research or in a published evaluation, please cite it as below."
+title: "RuleProof: witnessed and certified assurance for Sigma detection rules"
+type: software
+authors:
+  - given-names: "Dinesh karthick"
+    family-names: "B"
+version: "1.0.0rc3"
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM"
+keywords:
+  - sigma
+  - detection engineering
+  - formal verification
+  - security
+abstract: >-
+  RuleProof decides, for every event a Sigma rule can match under an explicit event model,
+  whether the rule can fire, whether an edit loses or adds detections, whether two rules overlap,
+  and whether an exclusion can be satisfied by a low-capability attacker. Satisfiable answers
+  carry a replayed witness event, refutations in the supported fragment can be exported as
+  certificates checked by a separate verifier, and anything else is reported as undetermined.

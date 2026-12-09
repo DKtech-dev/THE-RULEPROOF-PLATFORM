@@ -1,0 +1,143 @@
+{
+ "label": "E1 complete and E2 in progress, both on pre-R2-3 OMEGA records (v2 partial, 315 of 768 pairs)",
+ "least": {
+  "A_states": {
+   "max": 80,
+   "median": 23,
+   "min": 1,
+   "n": 11,
+   "p90": 80
+  },
+  "avoidable_expansion_witness_len": {
+   "max": 14,
+   "median": 8,
+   "min": 2,
+   "n": 7,
+   "p90": 14
+  },
+  "build_s": {
+   "max": 19.67,
+   "median": 3.24,
+   "min": 0.49,
+   "n": 11,
+   "p90": 14.72
+  },
+  "cert_bytes": {
+   "max": 15378768,
+   "median": 3978812,
+   "min": 773183,
+   "n": 11,
+   "p90": 15111660
+  },
+  "check_s": {
+   "max": 126.802,
+   "median": 18.919,
+   "min": 2.666,
+   "n": 11,
+   "p90": 60.659
+  },
+  "group_already_robust_for_tau_plus": {
+   "False": 7,
+   "True": 2
+  },
+  "groups": {
+   "INFEASIBLE": 1,
+   "VERIFIED": 11,
+   "step: hardened compared": 9,
+   "step: least checked": 2
+  },
+  "hardened_contains_least": {
+   "False": 2,
+   "True": 7
+  },
+  "hardened_contains_least_by_omega_p3": {
+   "omega_p3=False": {
+    "contains=False": 2,
+    "contains=True": 1
+   },
+   "omega_p3=True": {
+    "contains=True": 6
+   }
+  },
+  "hardened_equals_least": {
+   "False": 7,
+   "True": 2
+  },
+  "image_states": {
+   "max": 23787,
+   "median": 6215,
+   "min": 1602,
+   "n": 11,
+   "p90": 23630
+  },
+  "least_closed_under_tau_plus": {
+   "False": 1,
+   "budget exceeded": 8,
+   "refuted (certificate: VERIFIED evadable)": 1,
+   "undecided: 30 sampled words all inside": 2
+  },
+  "least_states": {
+   "max": 47576,
+   "median": 12432,
+   "min": 3206,
+   "n": 11,
+   "p90": 47262
+  },
+  "outcomes": {
+   "completed": 4,
+   "error, with completed steps": 3,
+   "error: MemoryError": 1,
+   "error: timeout": 2
+  },
+  "pairs": 7
+ },
+ "redaction_note": "unsound_keys reduced to opaque finding labels and pair counts on 2026-12-05 (an unsalted rule-name hash and the tool names were reversible); other fields unchanged",
+ "robust": {
+  "cert_bytes": {
+   "max": 17083169,
+   "median": 3104652.5,
+   "min": 514935,
+   "n": 160,
+   "p90": 17073158
+  },
+  "chain_s": {
+   "max": 61.47,
+   "median": 3.645,
+   "min": 0.21,
+   "n": 160,
+   "p90": 38.92
+  },
+  "check_s": {
+   "max": 128.517,
+   "median": 11.3205,
+   "min": 1.905,
+   "n": 160,
+   "p90": 31.709
+  },
+  "counterexample_recheck": {
+   "EXACT": 15
+  },
+  "groups": {
+   "COUNTEREXAMPLE": 15,
+   "VERIFIED": 160
+  },
+  "inv_entries": {
+   "max": 38234,
+   "median": 10049.0,
+   "min": 1574,
+   "n": 160,
+   "p90": 38195
+  },
+  "pairs": 148,
+  "unsound_keys": [
+   {
+    "finding": "F1",
+    "pairs": 15
+   }
+  ],
+  "verdicts": {
+   "CERTIFIED": 133,
+   "UNSOUND?": 15
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# Compiled ArgFuscator bundle: third-party GPL-3 code, produced by
+# gen_variants/build_bundle.sh from a local ArgFuscator checkout. Never commit it.
+gen_variants/argfuscator_bundle.js
+# Runner outputs produced on Windows
+results.csv
+run_metadata.json
+analysis.json
+case_mapping/case_results.json
+argv_echo/argv_echo.exe
+argv_echo/*.obj

@@ -1,0 +1,11 @@
+title: Example - encoded command line except the backup agent (illustrative)
+id: 00000000-0000-4000-8000-000000000003
+status: test
+logsource: {product: windows, category: process_creation}
+detection:
+    selection:
+        CommandLine|contains|windash: ' -enc '
+    filter_agent:
+        Image|endswith: '\backupagent.exe'
+    condition: selection and not filter_agent
+level: medium

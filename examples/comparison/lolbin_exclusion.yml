@@ -1,0 +1,9 @@
+title: LOLBin parent exclusion
+id: 33333333-3333-4333-8333-333333333333
+status: test
+logsource: {product: windows, category: process_creation}
+detection:
+  selection: {CommandLine|contains: ' -enc '}
+  filter: {ParentImage|endswith: '\explorer.exe'}
+  condition: selection and not filter
+level: high

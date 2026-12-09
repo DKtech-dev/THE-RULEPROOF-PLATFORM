@@ -1,0 +1,18 @@
+{
+ "summary": {
+  "old_evadable_pairs": 229,
+  "audit": {
+   "not_generated": 220,
+   "generated": 8,
+   "outside_domain": 1
+  },
+  "rules_with_a_generated_witness": 4,
+  "rules_only_not_generated": 58,
+  "not_generated_by_declared_classes": {
+   "QuoteInsertion": 213,
+   "RandomCase": 220,
+   "OptionCharSubstitution": 175,
+   "CharacterInsertion": 62
+  }
+ }
+}

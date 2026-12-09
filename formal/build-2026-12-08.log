@@ -1,0 +1,276 @@
+# Full build of formal/ at commit 03cca8b, 2026-12-08T15:09:54Z (formal/ and pcc/ copied to a scratch tree)
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.14.1
+dcad8c922984ffb0  theories/Audit.v
+e11265a61ca12a69  theories/AuditPcc.v
+e58b40d82030ca13  theories/BooleanW.v
+6f38e056191f9857  theories/BoundedW.v
+d64d5a1286d05477  theories/CaseFold.v
+5e95676483b59453  theories/CertV1.v
+0d2fb7072111dd8b  theories/CertV2.v
+18e7b7f9a4fca6e9  theories/CharStage.v
+55c34b25dcacc1d6  theories/ClassAbs.v
+4cd19c4fd432a1f8  theories/Events.v
+bf2c8609043e679f  theories/Example.v
+90a295d17a9ba7ac  theories/Glob.v
+4a0b03b2e7ccf59e  theories/InclComplete.v
+fe0a1961d677d17f  theories/Kleene.v
+7d1789da964911a9  theories/NoLeast.v
+0f6725f49d36883c  theories/NoLeastLetters.v
+a448de5c7095f703  theories/NumRep.v
+107c3be62c4422db  theories/Pcc.v
+a665d618f382dac8  theories/PccExtract.v
+e59e0659385a3420  theories/PosSet.v
+860b90bdf191b60c  theories/Robust.v
+5daf194f77bce6d2  theories/ScalarOracle.v
+85f4911774fc8993  theories/StageComplete.v
+$ make check && make all
+no Admitted/admit/Axiom/Parameter/Abort in sources
+coqc -R theories RuleProof theories/Kleene.v
+coqc -R theories RuleProof theories/Events.v
+coqc -R theories RuleProof theories/CertV2.v
+coqc -R theories RuleProof theories/Glob.v
+coqc -R theories RuleProof theories/PosSet.v
+coqc -R theories RuleProof theories/ScalarOracle.v
+coqc -R theories RuleProof theories/CertV1.v
+coqc -R theories RuleProof theories/CaseFold.v
+coqc -R theories RuleProof theories/NumRep.v
+coqc -R theories RuleProof theories/Robust.v
+coqc -R theories RuleProof theories/Example.v
+coqc -R theories RuleProof theories/Audit.v
+[eval3_sound]
+Closed under the global context
+[eval3_mono]
+Closed under the global context
+[decide_and]
+Closed under the global context
+[decide_or]
+Closed under the global context
+[three_and]
+Closed under the global context
+[of_eval_one]
+Closed under the global context
+[of_eval_all]
+Closed under the global context
+[eval3_bind]
+Closed under the global context
+[finite_witness]
+Closed under the global context
+[closed_py_iff]
+Closed under the global context
+[check_sound]
+Closed under the global context
+[v2_unsat_sound]
+Closed under the global context
+[v2_subsumes_sound]
+Closed under the global context
+[v2_equiv_sound]
+Closed under the global context
+[v2_subsumes_sound_sets]
+Closed under the global context
+[scalar_empty_sound]
+Closed under the global context
+[scalar_v2_sound]
+Closed under the global context
+[scalar_v2_subsumes]
+Closed under the global context
+[scalar_v2_unsat]
+Closed under the global context
+[scalar_v2_equiv]
+Closed under the global context
+[settled_item_py]
+Closed under the global context
+[item_val_py]
+Closed under the global context
+[check1_sound]
+Closed under the global context
+[scalar_v1_sound]
+Closed under the global context
+[indexed_v1_sound]
+Closed under the global context
+[gm_spec]
+Closed under the global context
+[small_model]
+Closed under the global context
+[small_model_pos_neg]
+Closed under the global context
+[cacc_correct]
+Closed under the global context
+[csettled_correct]
+Closed under the global context
+[macc_correct]
+Closed under the global context
+[closed_ok_empty]
+Closed under the global context
+[search_empty_sound]
+Closed under the global context
+[explore_closed]
+Closed under the global context
+[text_empty_sound_all]
+Closed under the global context
+[witness_refutes_subsumption]
+Closed under the global context
+[subsumes_iff_unsat]
+Closed under the global context
+[equiv_iff_two_unsat]
+Closed under the global context
+[redundant_iff_unsat_checks]
+Closed under the global context
+[redundant_both_irrelevant]
+Closed under the global context
+[ci_iff]
+Closed under the global context
+[ci_folded_pattern]
+Closed under the global context
+[image_iff_fixed]
+Closed under the global context
+[num_reps_complete]
+Closed under the global context
+[python_num_reps_complete]
+Closed under the global context
+[ipv4_reps_complete]
+Closed under the global context
+[python_ipv4_reps_complete]
+Closed under the global context
+[example_subsumes]
+Closed under the global context
+[example_dead]
+Closed under the global context
+[eval_subst]
+Closed under the global context
+[universal_reduction]
+Closed under the global context
+[universal_reduction_converse]
+Closed under the global context
+[universal_reduction_iff]
+Closed under the global context
+[image_cover]
+Closed under the global context
+[image_conj]
+Closed under the global context
+[closed_conj]
+Closed under the global context
+[widen_mono]
+Closed under the global context
+[hardening_p1]
+Closed under the global context
+[hardening_p3]
+Closed under the global context
+[hardening_sound]
+Closed under the global context
+coqc -R theories RuleProof theories/Pcc.v
+coqc -R theories RuleProof theories/AuditPcc.v
+[group_spec]
+Closed under the global context
+[inset_spec]
+Closed under the global context
+[incl_iv_spec]
+Closed under the global context
+[expand_spec]
+Closed under the global context
+[img_ipath]
+Closed under the global context
+[moves_sound]
+Closed under the global context
+[moves_complete]
+Closed under the global context
+[stage_ok]
+Closed under the global context
+[eclose_sound]
+Closed under the global context
+[post_sound]
+Closed under the global context
+[incl_ok]
+Closed under the global context
+[union_lang]
+Closed under the global context
+[chain_ok]
+Closed under the global context
+[robust_ok]
+Closed under the global context
+[repair_ok]
+Closed under the global context
+[least_ok]
+Closed under the global context
+[accepts_ok]
+Closed under the global context
+[reject_ok]
+Closed under the global context
+[tr_ok_sound]
+Closed under the global context
+[wchain_sound]
+Closed under the global context
+[evadable_ok]
+Closed under the global context
+[least_repair]
+Closed under the global context
+[rho_idempotent_iff]
+Closed under the global context
+[cl_least_closed]
+Closed under the global context
+[one_shot_suffices]
+Closed under the global context
+[one_shot_iff]
+Closed under the global context
+[iterated_robust_iff]
+Closed under the global context
+coqc -R theories RuleProof theories/ClassAbs.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+coqc -R theories RuleProof theories/CharStage.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+coqc -R theories RuleProof theories/PccExtract.v
+coqc -R theories RuleProof theories/NoLeast.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+coqc -R theories RuleProof theories/NoLeastLetters.v
+no_least_letters
+     : ~
+       (exists f : pb nat,
+          repair_ci nat a_ b_ caret lower (psemi nat lower f) /\
+          (forall g : pb nat,
+           repair_ci nat a_ b_ caret lower (psemi nat lower g) ->
+           forall w : list nat, psemi nat lower f w -> psemi nat lower g w))
+no_minimal_letters
+     : ~
+       (exists f : pb nat,
+          repair_ci nat a_ b_ caret lower (psemi nat lower f) /\
+          (forall g : pb nat,
+           repair_ci nat a_ b_ caret lower (psemi nat lower g) ->
+           (forall w : list nat, psemi nat lower g w -> psemi nat lower f w) ->
+           forall w : list nat, psemi nat lower f w -> psemi nat lower g w))
+not_W_letters
+     : ~
+       (exists f : pb nat,
+          forall w : list nat,
+          psemi nat lower f w <-> Rci nat a_ b_ caret lower w)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+coqc -R theories RuleProof theories/BoundedW.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+coqc -R theories RuleProof theories/BooleanW.v
+coqc -R theories RuleProof theories/InclComplete.v
+coqc -R theories RuleProof theories/StageComplete.v
+exit status: 0
+2026-12-08T15:10:46Z
+$ cmp extracted checker against the committed pcc/extracted/
+pcc_checker.ml identical
+pcc_checker.mli identical

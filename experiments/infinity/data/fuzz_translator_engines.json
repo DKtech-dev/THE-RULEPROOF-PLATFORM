@@ -1,0 +1,201 @@
+{
+ "what": "Engine fuzz of the portable regex translator: Python re.ASCII on the original versus RE2 (google-re2) and PCRE2 (pcre2 Python binding) on the translation, on boundary-rich random strings; no RuleProof parser in the oracle.",
+ "translator_version": "c1e3a16 (R4-1 fix: POSIX bracket syntax escaped in classes)",
+ "totals": {
+  "validate=True": 21656,
+  "strings compared": 1299357,
+  "refused (NotPortable)": 1429,
+  "original invalid in Python": 915,
+  "pcre2 runtime limit: match limit exceeded": 3
+ },
+ "seeds": [
+  {
+   "seed": 1,
+   "trials": 3000,
+   "counts": {
+    "validate=True": 2733,
+    "strings compared": 163980,
+    "refused (NotPortable)": 158,
+    "original invalid in Python": 109
+   }
+  },
+  {
+   "seed": 2,
+   "trials": 3000,
+   "counts": {
+    "validate=True": 2717,
+    "strings compared": 163020,
+    "original invalid in Python": 109,
+    "refused (NotPortable)": 174
+   }
+  },
+  {
+   "seed": 3,
+   "trials": 3000,
+   "counts": {
+    "validate=True": 2701,
+    "strings compared": 162060,
+    "original invalid in Python": 127,
+    "refused (NotPortable)": 172
+   }
+  },
+  {
+   "seed": 4,
+   "trials": 3000,
+   "counts": {
+    "validate=True": 2699,
+    "strings compared": 161940,
+    "refused (NotPortable)": 191,
+    "original invalid in Python": 110
+   }
+  },
+  {
+   "seed": 5,
+   "trials": 3000,
+   "counts": {
+    "validate=True": 2704,
+    "strings compared": 162237,
+    "original invalid in Python": 104,
+    "refused (NotPortable)": 192,
+    "pcre2 runtime limit: match limit exceeded": 3
+   }
+  },
+  {
+   "seed": 6,
+   "trials": 3000,
+   "counts": {
+    "refused (NotPortable)": 199,
+    "validate=True": 2698,
+    "strings compared": 161880,
+    "original invalid in Python": 103
+   }
+  },
+  {
+   "seed": 7,
+   "trials": 3000,
+   "counts": {
+    "refused (NotPortable)": 170,
+    "validate=True": 2713,
+    "strings compared": 162780,
+    "original invalid in Python": 117
+   }
+  },
+  {
+   "seed": 8,
+   "trials": 3000,
+   "counts": {
+    "original invalid in Python": 136,
+    "validate=True": 2691,
+    "strings compared": 161460,
+    "refused (NotPortable)": 173
+   }
+  }
+ ],
+ "failures": [
+  {
+   "kind": "pcre2-runtime",
+   "p": "(?:\\|\\x41(?:\\{*[^_1-b][^\\W_]\\+|\\])|(?:[^\\x20-\\x2f\\dK-c]\\)|[^k]?|S[.91-A]){1,3})*[\\]k]",
+   "q": "(?:\\|A(?:\\{*[^_1-b][^\\x00-\\/\\:-\\@\\[-\\^\\`\\{-\ud7ff\ue000-\udbff\udfff_]\\+|\\])|(?:[^\\x20-\\/0-9K-c]\\)|[^k]?|S[\\.91-A]){1,3})*[\\]k]",
+   "s": "9\u0085\tZ\u00df\u0131/^",
+   "error": "match limit exceeded",
+   "seed": 5
+  },
+  {
+   "kind": "pcre2-runtime",
+   "p": "(?:\\|\\x41(?:\\{*[^_1-b][^\\W_]\\+|\\])|(?:[^\\x20-\\x2f\\dK-c]\\)|[^k]?|S[.91-A]){1,3})*[\\]k]",
+   "q": "(?:\\|A(?:\\{*[^_1-b][^\\x00-\\/\\:-\\@\\[-\\^\\`\\{-\ud7ff\ue000-\udbff\udfff_]\\+|\\])|(?:[^\\x20-\\/0-9K-c]\\)|[^k]?|S[\\.91-A]){1,3})*[\\]k]",
+   "s": "A\u000b./s9\u0085\u0085",
+   "error": "match limit exceeded",
+   "seed": 5
+  },
+  {
+   "kind": "pcre2-runtime",
+   "p": "(?:\\|\\x41(?:\\{*[^_1-b][^\\W_]\\+|\\])|(?:[^\\x20-\\x2f\\dK-c]\\)|[^k]?|S[.91-A]){1,3})*[\\]k]",
+   "q": "(?:\\|A(?:\\{*[^_1-b][^\\x00-\\/\\:-\\@\\[-\\^\\`\\{-\ud7ff\ue000-\udbff\udfff_]\\+|\\])|(?:[^\\x20-\\/0-9K-c]\\)|[^k]?|S[\\.91-A]){1,3})*[\\]k]",
+   "s": "_z\u00a0\u00a0\u212a\u00dfA\u0131",
+   "error": "match limit exceeded",
+   "seed": 5
+  }
+ ],
+ "before_fix": {
+  "translator_version": "4801f24 (R3-1 whitelist only)",
+  "seeds": [
+   {
+    "seed": 1,
+    "trials": 600,
+    "counts": {
+     "validate=True": 526,
+     "strings compared": 31560,
+     "refused (NotPortable)": 42,
+     "original invalid in Python": 32
+    },
+    "compile_failures": []
+   },
+   {
+    "seed": 2,
+    "trials": 3000,
+    "counts": {
+     "validate=True": 2718,
+     "strings compared": 162960,
+     "original invalid in Python": 109,
+     "refused (NotPortable)": 173,
+     "translation does not compile: PatternError": 2
+    },
+    "compile_failures": [
+     {
+      "kind": "compile",
+      "p": "\\*(?:\\+\\*\\}){1,3}[.\\-.]",
+      "q": "\\*(?:\\+\\*\\}){1,3}[.\\-.]"
+     },
+     {
+      "kind": "compile",
+      "p": "[\\W](?:[^_]|sz?[\\DZ-bk]\\u2013|\\(*[90-y\\S](?:\\}*\\t[.\\D.]))",
+      "q": "[\\x00-\\/\\:-\\@\\[-\\^\\`\\{-\ud7ff\ue000-\udbff\udfff](?:[^_]|sz?[\\x00-\\/\\:-\ud7ff\ue000-\udbff\udfffZ-bk]\u2013|\\(*[90-y\\x00-\\x08\\x0e-\\x1f\\!-\ud7ff\ue000-\udbff\udfff](?:\\}*\\x09[.\\x00-\\/\\:-\ud7ff\ue000-\udbff\udfff.]))"
+     }
+    ]
+   },
+   {
+    "seed": 3,
+    "trials": 3000,
+    "counts": {
+     "validate=True": 2706,
+     "strings compared": 162240,
+     "original invalid in Python": 125,
+     "refused (NotPortable)": 169,
+     "translation does not compile: PatternError": 2
+    },
+    "compile_failures": [
+     {
+      "kind": "compile",
+      "p": "[^0-y](?:\\x2da(?:\\u00df+s[..]{0,2}[^\\u2010-\\u20151-b]|\\)\\*\\|{1,3}|[^\\da-xk][^9\\d][Z-cc-y]\\-{0,2})z{1,}|[\\d]K[\\Wk]|[\\]\\da-y]\\*)y",
+      "q": "[^0-y](?:\\-a(?:\u00df+s[..]{0,2}[^\u2010-\u20151-b]|\\)\\*\\|{1,3}|[^0-9a-xk][^90-9][Z-cc-y]\\-{0,2})z{1,}|[0-9]K[\\x00-\\/\\:-\\@\\[-\\^\\`\\{-\ud7ff\ue000-\udbff\udfffk]|[\\]0-9a-y]\\*)y"
+     },
+     {
+      "kind": "compile",
+      "p": "\\A\\)[^x-ya\\D](?:[S-z\\s]_[..]*|(?:zb)z\\\\y+|K[\\D\\s]{1,3})\\u2013",
+      "q": "^\\)[^x-ya\\x00-\\/\\:-\ud7ff\ue000-\udbff\udfff](?:[S-z\\x09-\\x0d\\x20]_[..]*|(?:zb)z\\\\y+|K[\\x00-\\/\\:-\ud7ff\ue000-\udbff\udfff\\x09-\\x0d\\x20]{1,3})\u2013"
+     }
+    ]
+   },
+   {
+    "seed": 4,
+    "trials": 3000,
+    "counts": {
+     "validate=True": 2706,
+     "strings compared": 162300,
+     "refused (NotPortable)": 186,
+     "original invalid in Python": 108,
+     "translation does not compile: PatternError": 1
+    },
+    "compile_failures": [
+     {
+      "kind": "compile",
+      "p": "[..][S-Z]?",
+      "q": "[..][S-Z]?"
+     }
+    ]
+   }
+  ],
+  "note": "seed 1 ran 600 trials; seed 5 crashed on an uncaught PCRE2 match-limit error before writing results"
+ }
+}

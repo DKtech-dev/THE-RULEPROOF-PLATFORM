@@ -1,0 +1,100 @@
+---
+title: RuleProof: semantic diff for Sigma detection rules
+description: Compare two versions of a Sigma rule over every event they could match, with a replayed example event or a checked certificate for each answer.
+path:
+nav: home
+preloads: moments
+scripts: assets/relation.js, assets/home.js
+---
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text grid hero__grid">
+    <div class="hero__text span-5">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{{h_decided_pct}} of {{h_detection_edits}} SigmaHQ rule edits decided</p>
+      <h1 id="hero-h">Semantic diff <span class="rp-h1-accent">for Sigma detection rules</span></h1>
+      <p class="hero__lead">Paste two versions of a rule. RuleProof proves whether the edit lost detections, added matches or changed nothing, and shows the event that proves it.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="playground.html">Compare two rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/DKtech-dev/RuleProof">Read the source</a></div>
+    </div>
+    {{hero_window}}
+  </div></div>
+</section>
+
+<section class="section" id="bench" aria-labelledby="bench-h">
+  <div class="wrap">
+    <div class="grid">
+      <h2 class="span-5" id="bench-h">Nine rules, analysed by the engine</h2>
+      <p class="span-6 start-7 rp-intro">Pick an edit. Its verdict, its event and its certificate come from the release wheel, computed when this page was built.</p>
+    </div>
+    {{app_frame}}
+  </div>
+</section>
+
+<section class="section" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="method-h">Three parts check every rule edit</h2><p>The tightened rule from above, through each part, with its real output.</p></div>
+    <div class="grid fill rp-steps">{{steps}}</div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head"><h2 id="features-h">Five more RuleProof reports</h2><p>The same engine answers five more questions a reviewer asks, captured from the command line. <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/reference/cli.md">Read the CLI reference</a></p></div>
+      <div class="grid">{{bento_row1}}</div>
+    </div>
+    <div class="grid">{{bento_row2}}</div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 rp-split-text">
+        <h2 id="evidence-h">7 cross-checks, no contradiction</h2>
+        <p class="t-lead">Seven checks by other code ran at one frozen commit, under a protocol written first. None contradicted an answer.</p>
+        {{counters}}
+        <a class="rp-more" href="evidence.html">See every check and its limits</a>
+      </div>
+      <div class="frame frame--split rp-frame span-6 start-7">{{ledger_panel}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare" aria-labelledby="compare-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="compare-h">RuleProof against 6 other Sigma tools</h2><p>sigma-blindspot and the validators were run on the same rules; the edit-direction signals are baselines rebuilt from each method's rule, scored against RuleProof's verdicts; the capabilities come from each tool's source or documentation. Where another tool is stronger, the table says so.</p></div>
+    <div class="grid cmp-grid">{{compare_cards}}</div>
+    {{capability_table}}
+    <p class="cmp-foot">sigma-blindspot decides Sysmon rules only. RuleProof's repair is experimental, and its certificates cover the supported fragments. Versions and sources: <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/competitive-analysis.md">Read the competitive analysis</a></p>
+  </div>
+</section>
+
+<section class="section" id="ci" aria-labelledby="ci-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 rp-split-text">
+        <h2 id="ci-h">Rule checks on every pull request</h2>
+        <p class="t-lead">RuleProof compares each changed rule with its base version and writes SARIF annotations with the example events.</p>
+        <ul class="rp-facts"><li>A GitHub Action and pre-commit hooks</li><li>Exit 1 for a finding, 3 when undecided</li><li>Python 3.10 or newer, one dependency</li></ul>
+        <a class="rp-more" href="https://github.com/DKtech-dev/RuleProof/blob/main/docs/guides/ci.md">Read the CI guide</a>
+      </div>
+      <div class="frame frame--split rp-frame span-6 start-7">{{ci_panel}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-5 rp-split-text">
+        <h2 id="faq-h">Questions about RuleProof</h2>
+        <div class="faq">
+          <div class="faq__item"><h3>Which Sigma semantics are the answers about?</h3><p>Flat events, one value per field, and modifiers as pySigma deploys them.</p></div>
+          <div class="faq__item"><h3>What does an undetermined rule edit mean?</h3><p>The edit left the decided fragment or the time budget ran out (5 seconds in the playground). RuleProof names the reason and never counts it as a pass.</p></div>
+          <div class="faq__item"><h3>Do my rules leave the browser?</h3><p>No. The playground runs the release wheel on WebAssembly, from this site alone.</p></div>
+          <div class="faq__item"><h3>Has RuleProof been reviewed externally?</h3><p>Not yet. It is a release candidate; the evidence page lists every check and its limits.</p></div>
+        </div>
+      </div>
+      <div class="span-6 start-7 rp-faq-visual">{{faq_window}}</div>
+    </div>
+  </div>
+</section>

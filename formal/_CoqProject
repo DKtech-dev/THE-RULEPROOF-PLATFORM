@@ -1,0 +1,25 @@
+-R theories RuleProof
+
+theories/Kleene.v
+theories/Events.v
+theories/CertV2.v
+theories/Glob.v
+theories/PosSet.v
+theories/ScalarOracle.v
+theories/CertV1.v
+theories/CaseFold.v
+theories/NumRep.v
+theories/Robust.v
+theories/Example.v
+theories/Audit.v
+theories/Pcc.v
+theories/AuditPcc.v
+theories/PccExtract.v
+theories/NoLeast.v
+theories/ClassAbs.v
+theories/CharStage.v
+theories/NoLeastLetters.v
+theories/BoundedW.v
+theories/BooleanW.v
+theories/InclComplete.v
+theories/StageComplete.v

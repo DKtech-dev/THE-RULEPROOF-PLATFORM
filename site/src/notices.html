@@ -1,0 +1,37 @@
+---
+title: RuleProof third-party notices
+description: Third-party software and fonts used by the RuleProof website, their licences and how the site treats your data.
+path: notices.html
+nav: notices
+sitemap: no
+---
+<section class="section">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Third-party software and privacy</h1>
+    <p>RuleProof is MIT-licensed. The site serves these third-party components from its own address and nothing from anywhere else.</p>
+  </header>
+  <div class="prose-page">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Component</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://pyodide.org/">Pyodide</a> {{pyodide_version}}</td><td>CPython compiled to WebAssembly, running the RuleProof engine in the playground</td><td>Mozilla Public License 2.0; <a href="https://github.com/pyodide/pyodide/tree/{{pyodide_version}}">source</a></td></tr>
+          <tr><td>CPython 3.12 standard library, inside Pyodide</td><td>The Python runtime</td><td><a href="https://docs.python.org/3.12/license.html">PSF</a> licence</td></tr>
+          <tr><td><a href="https://pyyaml.org/">PyYAML</a> 6.0.2, Pyodide build</td><td>Reading rule YAML</td><td>MIT; copyright 2017 to 2021 Ingy döt Net, 2006 to 2016 Kirill Simonov</td></tr>
+          <tr><td>Schibsted Grotesk, JetBrains Mono, STIX Two Math (subset)</td><td>Typefaces</td><td>SIL Open Font License 1.1; <a href="assets/fonts/OFL.txt">licence text and copyright notices</a></td></tr>
+          <tr><td>Layout and motion kit by Leonxlnx</td><td>Grid, type scale, motion and window styles, adapted and minified</td><td>MIT; <a href="assets/kit/LICENSE.txt">licence text</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">Your data</h2>
+      <p>The site sets no cookies and its content security policy forbids loading anything from other addresses. Rules you type into the playground are analysed in your browser and are not sent anywhere. The site is hosted on GitHub Pages, which keeps its own server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+    </section>
+    <section aria-labelledby="engine">
+      <h2 id="engine">The engine file</h2>
+      <p>The playground loads <code>engine/ruleproof-{{version}}-py3-none-any.whl</code>, the wheel published with the <a href="https://github.com/DKtech-dev/RuleProof/releases/tag/v{{version}}">v{{version}} release</a>, and refuses to start if its SHA-256 differs from <code>{{wheel_sha256}}</code>. The release wheel carries a GitHub build attestation: <code>gh attestation verify ruleproof-{{version}}-py3-none-any.whl --repo DKtech-dev/RuleProof</code>.</p>
+    </section>
+  </div>
+</div>
+</section>

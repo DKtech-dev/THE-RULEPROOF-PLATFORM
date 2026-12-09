@@ -1,0 +1,2 @@
+/* Adapted from the MIT-licensed layout kit by Leonxlnx; licence in assets/kit/LICENSE.txt */
+.mo-cr{display:inline-flex;align-items:baseline;white-space:pre}.mo-cr__col{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:top;font-variant-numeric:tabular-nums}.mo-cr__strip{display:block;will-change:transform}.mo-cr__strip span{display:block;height:1em;line-height:1}.mo-cr__ch{display:inline-block;line-height:1;white-space:pre;font-variant-numeric:normal}

@@ -1,0 +1,1061 @@
+{
+  "description": "BMP code points whose JS String.prototype.toUpperCase/toLowerCase expands to more than one UTF-16 code unit (ArgFuscator RandomCase, Limitation L25).",
+  "node_version": "v22.23.5",
+  "unicode_note": "Reflects the ICU/Unicode version built into this Node runtime; the exact set can shift very slightly between Node/ICU versions. Recompute with the Node you ship.",
+  "toUpperCase": {
+    "count": 102,
+    "chars": [
+      {
+        "cp": "U+00DF",
+        "char": "ß",
+        "maps_to": "SS",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0053",
+          "U+0053"
+        ]
+      },
+      {
+        "cp": "U+0149",
+        "char": "ŉ",
+        "maps_to": "ʼN",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+02BC",
+          "U+004E"
+        ]
+      },
+      {
+        "cp": "U+01F0",
+        "char": "ǰ",
+        "maps_to": "J̌",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+004A",
+          "U+030C"
+        ]
+      },
+      {
+        "cp": "U+0390",
+        "char": "ΐ",
+        "maps_to": "Ϊ́",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0399",
+          "U+0308",
+          "U+0301"
+        ]
+      },
+      {
+        "cp": "U+03B0",
+        "char": "ΰ",
+        "maps_to": "Ϋ́",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0308",
+          "U+0301"
+        ]
+      },
+      {
+        "cp": "U+0587",
+        "char": "և",
+        "maps_to": "ԵՒ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0535",
+          "U+0552"
+        ]
+      },
+      {
+        "cp": "U+1E96",
+        "char": "ẖ",
+        "maps_to": "H̱",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0048",
+          "U+0331"
+        ]
+      },
+      {
+        "cp": "U+1E97",
+        "char": "ẗ",
+        "maps_to": "T̈",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0054",
+          "U+0308"
+        ]
+      },
+      {
+        "cp": "U+1E98",
+        "char": "ẘ",
+        "maps_to": "W̊",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0057",
+          "U+030A"
+        ]
+      },
+      {
+        "cp": "U+1E99",
+        "char": "ẙ",
+        "maps_to": "Y̊",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0059",
+          "U+030A"
+        ]
+      },
+      {
+        "cp": "U+1E9A",
+        "char": "ẚ",
+        "maps_to": "Aʾ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0041",
+          "U+02BE"
+        ]
+      },
+      {
+        "cp": "U+1F50",
+        "char": "ὐ",
+        "maps_to": "Υ̓",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0313"
+        ]
+      },
+      {
+        "cp": "U+1F52",
+        "char": "ὒ",
+        "maps_to": "Υ̓̀",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0313",
+          "U+0300"
+        ]
+      },
+      {
+        "cp": "U+1F54",
+        "char": "ὔ",
+        "maps_to": "Υ̓́",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0313",
+          "U+0301"
+        ]
+      },
+      {
+        "cp": "U+1F56",
+        "char": "ὖ",
+        "maps_to": "Υ̓͂",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0313",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1F80",
+        "char": "ᾀ",
+        "maps_to": "ἈΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F08",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F81",
+        "char": "ᾁ",
+        "maps_to": "ἉΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F09",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F82",
+        "char": "ᾂ",
+        "maps_to": "ἊΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F83",
+        "char": "ᾃ",
+        "maps_to": "ἋΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F84",
+        "char": "ᾄ",
+        "maps_to": "ἌΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F85",
+        "char": "ᾅ",
+        "maps_to": "ἍΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F86",
+        "char": "ᾆ",
+        "maps_to": "ἎΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F87",
+        "char": "ᾇ",
+        "maps_to": "ἏΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F88",
+        "char": "ᾈ",
+        "maps_to": "ἈΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F08",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F89",
+        "char": "ᾉ",
+        "maps_to": "ἉΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F09",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8A",
+        "char": "ᾊ",
+        "maps_to": "ἊΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8B",
+        "char": "ᾋ",
+        "maps_to": "ἋΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8C",
+        "char": "ᾌ",
+        "maps_to": "ἌΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8D",
+        "char": "ᾍ",
+        "maps_to": "ἍΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8E",
+        "char": "ᾎ",
+        "maps_to": "ἎΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F8F",
+        "char": "ᾏ",
+        "maps_to": "ἏΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F0F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F90",
+        "char": "ᾐ",
+        "maps_to": "ἨΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F28",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F91",
+        "char": "ᾑ",
+        "maps_to": "ἩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F29",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F92",
+        "char": "ᾒ",
+        "maps_to": "ἪΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F93",
+        "char": "ᾓ",
+        "maps_to": "ἫΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F94",
+        "char": "ᾔ",
+        "maps_to": "ἬΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F95",
+        "char": "ᾕ",
+        "maps_to": "ἭΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F96",
+        "char": "ᾖ",
+        "maps_to": "ἮΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F97",
+        "char": "ᾗ",
+        "maps_to": "ἯΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F98",
+        "char": "ᾘ",
+        "maps_to": "ἨΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F28",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F99",
+        "char": "ᾙ",
+        "maps_to": "ἩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F29",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9A",
+        "char": "ᾚ",
+        "maps_to": "ἪΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9B",
+        "char": "ᾛ",
+        "maps_to": "ἫΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9C",
+        "char": "ᾜ",
+        "maps_to": "ἬΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9D",
+        "char": "ᾝ",
+        "maps_to": "ἭΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9E",
+        "char": "ᾞ",
+        "maps_to": "ἮΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1F9F",
+        "char": "ᾟ",
+        "maps_to": "ἯΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F2F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA0",
+        "char": "ᾠ",
+        "maps_to": "ὨΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F68",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA1",
+        "char": "ᾡ",
+        "maps_to": "ὩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F69",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA2",
+        "char": "ᾢ",
+        "maps_to": "ὪΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA3",
+        "char": "ᾣ",
+        "maps_to": "ὫΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA4",
+        "char": "ᾤ",
+        "maps_to": "ὬΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA5",
+        "char": "ᾥ",
+        "maps_to": "ὭΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA6",
+        "char": "ᾦ",
+        "maps_to": "ὮΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA7",
+        "char": "ᾧ",
+        "maps_to": "ὯΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA8",
+        "char": "ᾨ",
+        "maps_to": "ὨΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F68",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FA9",
+        "char": "ᾩ",
+        "maps_to": "ὩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F69",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAA",
+        "char": "ᾪ",
+        "maps_to": "ὪΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6A",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAB",
+        "char": "ᾫ",
+        "maps_to": "ὫΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6B",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAC",
+        "char": "ᾬ",
+        "maps_to": "ὬΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6C",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAD",
+        "char": "ᾭ",
+        "maps_to": "ὭΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6D",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAE",
+        "char": "ᾮ",
+        "maps_to": "ὮΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6E",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FAF",
+        "char": "ᾯ",
+        "maps_to": "ὯΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1F6F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FB2",
+        "char": "ᾲ",
+        "maps_to": "ᾺΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1FBA",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FB3",
+        "char": "ᾳ",
+        "maps_to": "ΑΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0391",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FB4",
+        "char": "ᾴ",
+        "maps_to": "ΆΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0386",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FB6",
+        "char": "ᾶ",
+        "maps_to": "Α͂",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0391",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FB7",
+        "char": "ᾷ",
+        "maps_to": "Α͂Ι",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0391",
+          "U+0342",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FBC",
+        "char": "ᾼ",
+        "maps_to": "ΑΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0391",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FC2",
+        "char": "ῂ",
+        "maps_to": "ῊΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1FCA",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FC3",
+        "char": "ῃ",
+        "maps_to": "ΗΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0397",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FC4",
+        "char": "ῄ",
+        "maps_to": "ΉΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0389",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FC6",
+        "char": "ῆ",
+        "maps_to": "Η͂",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0397",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FC7",
+        "char": "ῇ",
+        "maps_to": "Η͂Ι",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0397",
+          "U+0342",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FCC",
+        "char": "ῌ",
+        "maps_to": "ΗΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0397",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FD2",
+        "char": "ῒ",
+        "maps_to": "Ϊ̀",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0399",
+          "U+0308",
+          "U+0300"
+        ]
+      },
+      {
+        "cp": "U+1FD3",
+        "char": "ΐ",
+        "maps_to": "Ϊ́",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0399",
+          "U+0308",
+          "U+0301"
+        ]
+      },
+      {
+        "cp": "U+1FD6",
+        "char": "ῖ",
+        "maps_to": "Ι͂",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0399",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FD7",
+        "char": "ῗ",
+        "maps_to": "Ϊ͂",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0399",
+          "U+0308",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FE2",
+        "char": "ῢ",
+        "maps_to": "Ϋ̀",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0308",
+          "U+0300"
+        ]
+      },
+      {
+        "cp": "U+1FE3",
+        "char": "ΰ",
+        "maps_to": "Ϋ́",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0308",
+          "U+0301"
+        ]
+      },
+      {
+        "cp": "U+1FE4",
+        "char": "ῤ",
+        "maps_to": "Ρ̓",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A1",
+          "U+0313"
+        ]
+      },
+      {
+        "cp": "U+1FE6",
+        "char": "ῦ",
+        "maps_to": "Υ͂",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FE7",
+        "char": "ῧ",
+        "maps_to": "Ϋ͂",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A5",
+          "U+0308",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FF2",
+        "char": "ῲ",
+        "maps_to": "ῺΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+1FFA",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FF3",
+        "char": "ῳ",
+        "maps_to": "ΩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A9",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FF4",
+        "char": "ῴ",
+        "maps_to": "ΏΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+038F",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FF6",
+        "char": "ῶ",
+        "maps_to": "Ω͂",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A9",
+          "U+0342"
+        ]
+      },
+      {
+        "cp": "U+1FF7",
+        "char": "ῷ",
+        "maps_to": "Ω͂Ι",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+03A9",
+          "U+0342",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+1FFC",
+        "char": "ῼ",
+        "maps_to": "ΩΙ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+03A9",
+          "U+0399"
+        ]
+      },
+      {
+        "cp": "U+FB00",
+        "char": "ﬀ",
+        "maps_to": "FF",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0046",
+          "U+0046"
+        ]
+      },
+      {
+        "cp": "U+FB01",
+        "char": "ﬁ",
+        "maps_to": "FI",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0046",
+          "U+0049"
+        ]
+      },
+      {
+        "cp": "U+FB02",
+        "char": "ﬂ",
+        "maps_to": "FL",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0046",
+          "U+004C"
+        ]
+      },
+      {
+        "cp": "U+FB03",
+        "char": "ﬃ",
+        "maps_to": "FFI",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0046",
+          "U+0046",
+          "U+0049"
+        ]
+      },
+      {
+        "cp": "U+FB04",
+        "char": "ﬄ",
+        "maps_to": "FFL",
+        "out_len": 3,
+        "maps_to_cps": [
+          "U+0046",
+          "U+0046",
+          "U+004C"
+        ]
+      },
+      {
+        "cp": "U+FB05",
+        "char": "ﬅ",
+        "maps_to": "ST",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0053",
+          "U+0054"
+        ]
+      },
+      {
+        "cp": "U+FB06",
+        "char": "ﬆ",
+        "maps_to": "ST",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0053",
+          "U+0054"
+        ]
+      },
+      {
+        "cp": "U+FB13",
+        "char": "ﬓ",
+        "maps_to": "ՄՆ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0544",
+          "U+0546"
+        ]
+      },
+      {
+        "cp": "U+FB14",
+        "char": "ﬔ",
+        "maps_to": "ՄԵ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0544",
+          "U+0535"
+        ]
+      },
+      {
+        "cp": "U+FB15",
+        "char": "ﬕ",
+        "maps_to": "ՄԻ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0544",
+          "U+053B"
+        ]
+      },
+      {
+        "cp": "U+FB16",
+        "char": "ﬖ",
+        "maps_to": "ՎՆ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+054E",
+          "U+0546"
+        ]
+      },
+      {
+        "cp": "U+FB17",
+        "char": "ﬗ",
+        "maps_to": "ՄԽ",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0544",
+          "U+053D"
+        ]
+      }
+    ]
+  },
+  "toLowerCase": {
+    "count": 1,
+    "chars": [
+      {
+        "cp": "U+0130",
+        "char": "İ",
+        "maps_to": "i̇",
+        "out_len": 2,
+        "maps_to_cps": [
+          "U+0069",
+          "U+0307"
+        ]
+      }
+    ]
+  }
+}

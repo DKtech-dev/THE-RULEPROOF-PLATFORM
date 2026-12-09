@@ -1,0 +1,3 @@
+{"Image": "C:\\Program Files\\Contoso\\Backup\\backupagent.exe", "CommandLine": "backupagent.exe -enc QQBCAEMA", "User": "NT AUTHORITY\\SYSTEM"}
+{"Image": "C:\\Program Files\\Contoso\\Backup\\backupagent.exe", "CommandLine": "backupagent.exe /enc QQBCAEMA", "User": "NT AUTHORITY\\SYSTEM"}
+{"Image": "C:\\Windows\\System32\\notepad.exe", "CommandLine": "notepad.exe C:\\notes.txt", "User": "CONTOSO\\alice"}

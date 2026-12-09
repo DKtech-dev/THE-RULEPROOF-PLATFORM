@@ -1,0 +1,8 @@
+{
+ "checked": 140,
+ "over_violations": 0,
+ "local_violations": 0,
+ "errors": 0,
+ "seconds": 140,
+ "what": "After the R2-3 fix: for random command lines 'tool <fragments>' (fragments include multi-character-flip, dotless/dotted i, long s, Kelvin sign, paths, URLs, IP-like and option characters), up to 2 profiles x 2 commands per tool, every tool: exact chain image is included in the over-approximated chain image and in the LocalModel image. Script: experiments/infinity/scripts/diff_over.py (seed 11)."
+}

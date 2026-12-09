@@ -1,0 +1,52 @@
+[
+ {
+  "fixture": "dead_rule.yml",
+  "pysigma_validators": 32,
+  "pysigma_issues": [],
+  "pysigma_sqlite": "SELECT * FROM logs WHERE Image LIKE '%\\\\cmd.exe' ESCAPE '\\' AND Image LIKE '%\\\\powershell.exe' ESCAPE '\\'",
+  "ruleproof_satisfiable": "UNSAT",
+  "ruleproof_exclusions": "NO_EXCLUSIONS",
+  "ruleproof_witness": null,
+  "ruleproof_unsupported": []
+ },
+ {
+  "fixture": "inert_selection.yml",
+  "pysigma_validators": 32,
+  "pysigma_issues": [],
+  "pysigma_sqlite": "SELECT * FROM logs WHERE CommandLine LIKE '% -enc %' ESCAPE '\\' AND (NOT COALESCE((CommandLine LIKE '%enc%' ESCAPE '\\'), 0))",
+  "ruleproof_satisfiable": "UNSAT",
+  "ruleproof_exclusions": "EVADABLE_FREE",
+  "ruleproof_witness": {
+   "CommandLine": "enc -enc ",
+   "ParentImage": "c:\\windows\\explorer.exe",
+   "Image": "c:\\windows\\explorer.exe"
+  },
+  "ruleproof_unsupported": []
+ },
+ {
+  "fixture": "lolbin_exclusion.yml",
+  "pysigma_validators": 32,
+  "pysigma_issues": [],
+  "pysigma_sqlite": "SELECT * FROM logs WHERE CommandLine LIKE '% -enc %' ESCAPE '\\' AND (NOT COALESCE((ParentImage LIKE '%\\\\explorer.exe' ESCAPE '\\'), 0))",
+  "ruleproof_satisfiable": "SAT",
+  "ruleproof_exclusions": "EVADABLE_FREE",
+  "ruleproof_witness": {
+   "CommandLine": " -enc ",
+   "ParentImage": "c:\\windows\\explorer.exe",
+   "Image": "c:\\windows\\explorer.exe"
+  },
+  "ruleproof_unsupported": []
+ },
+ {
+  "fixture": "yaml_leading_zero.yml",
+  "pysigma_validators": 32,
+  "pysigma_issues": [],
+  "pysigma_sqlite": "SELECT * FROM logs WHERE Details=279",
+  "ruleproof_satisfiable": "UNKNOWN",
+  "ruleproof_exclusions": "NO_EXCLUSIONS",
+  "ruleproof_witness": null,
+  "ruleproof_unsupported": [
+   "plain YAML scalar '0427' reads as '0427' here and as 279 under YAML 1.1, which pySigma deploys; the analysed and deployed rules would differ"
+  ]
+ }
+]

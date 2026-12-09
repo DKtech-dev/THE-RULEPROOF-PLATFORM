@@ -1,0 +1,24 @@
+{
+  "elapsed_s": 101.2,
+  "argfuscator_models": 125,
+  "layer_A_attack_seeded": {
+    "pairs_total": 529,
+    "pairs_with_model": 405,
+    "verdicts": {
+      "EVADABLE": 229,
+      "ROBUST": 151,
+      "UNDETERMINED": 25
+    },
+    "unique_rules_evadable": 63,
+    "unique_attacks_evadable": 166
+  },
+  "layer_B_target_seeded": {
+    "rules_cmdline_dependent_named_tool": 319,
+    "verdicts": {
+      "ROBUST": 191,
+      "EVADABLE": 126,
+      "UNDETERMINED": 2
+    },
+    "no_model": 510
+  }
+}

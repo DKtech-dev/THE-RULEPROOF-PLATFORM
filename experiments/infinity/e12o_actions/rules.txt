@@ -1,0 +1,10 @@
+# E12-O amendment A1: the 7 rule files (SigmaHQ 9688134) that hold the 53 E12-O units
+# (v3 ROBUST units with a CommandLine atom, scope (i); V4-R STILL_ROBUST, scope (ii)).
+# Rule names only; the runner rebuilds and decides every unit of these rules itself.
+proc_creation_win_arcsoc_susp_child_process.yml
+proc_creation_win_mssql_susp_child_process.yml
+proc_creation_win_renamed_schtasks_execution.yml
+proc_creation_win_susp_abusing_debug_privilege.yml
+proc_creation_win_susp_cli_obfuscation_unicode_img.yml
+proc_creation_win_susp_execution_from_public_folder_as_parent.yml
+proc_creation_win_vscode_child_processes_anomalies.yml

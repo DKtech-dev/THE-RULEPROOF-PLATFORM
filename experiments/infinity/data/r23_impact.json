@@ -1,0 +1,7 @@
+{
+ "label": "R2-3 impact: OMEGA verdicts on the v2 partial records (unsound multi-flip gadget) against v3 (fixed), on the cells both contain. Counts only; rule identities are withheld (F1 pending a disclosure decision). Computed 2026-12-08 with scripts/compare_v2_v3.py; the full output, with rule names, is kept in the private evidence repository.",
+ "cells_v2": 694, "cells_v3": 1626, "common_cells": 694, "common_pairs": 315,
+ "verdict_transitions": {"EVADABLE -> EVADABLE": 370, "EVADABLE -> TIMEOUT": 6, "ROBUST -> EVADABLE": 16, "ROBUST -> ROBUST": 266, "ROBUST -> TIMEOUT": 2, "ROBUST -> UNDETERMINED": 12, "TIMEOUT -> TIMEOUT": 2, "UNDETERMINED -> TIMEOUT": 7, "UNDETERMINED -> UNDETERMINED": 13},
+ "finding_F1_rule": {"pairs": 13, "cells": 30, "transitions": {"ROBUST -> EVADABLE": 16, "ROBUST -> UNDETERMINED": 12, "ROBUST -> TIMEOUT": 2}, "pairs_with_ROBUST_to_EVADABLE": 8, "hardening_p3_transitions": {"None -> False": 8, "None -> None": 5}},
+ "other_rules": {"rules": 158, "pairs": 302, "cells": 664, "decided_verdict_changes": 0, "transitions_to_TIMEOUT": {"EVADABLE -> TIMEOUT": 6, "UNDETERMINED -> TIMEOUT": 7}, "hardening_p3_changed_pairs": 10, "hardening_p3_transitions_changed": {"None -> False": 3, "True -> None": 3, "False -> None": 3, "None -> True": 1}, "hardening_p3_true_false_flips": 0}
+}

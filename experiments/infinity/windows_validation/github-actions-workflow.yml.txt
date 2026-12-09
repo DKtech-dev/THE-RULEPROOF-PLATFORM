@@ -1,0 +1,83 @@
+# ============================================================================
+# INACTIVE GitHub Actions workflow for RuleProof INFINITY Windows validation.
+#
+# This file is intentionally saved as `.yml.txt` and NOT under .github/workflows/.
+# It does nothing until the project author reviews it and deliberately activates it
+# by moving it to .github/workflows/windows-validation.yml. Until then it cannot run.
+#
+# It runs the HARMLESS validation only (read-only / help / dry-run invocations and
+# fixture operations in a temp dir; loopback only). A hosted GitHub Windows runner is
+# a shared, non-isolated environment: do NOT extend this to anything that is not in
+# harmless_commands.json, and never run the models' example (attack) commands here.
+#
+# The compiled ArgFuscator bundle (GPL-3) is NOT committed; the workflow regenerates
+# it from a local/clonable ArgFuscator checkout via gen_variants/build_bundle.sh.
+# Set ARGFUSCATOR_SRC to a checkout of ArgFuscator's `src` directory (e.g. a submodule
+# or a clone step you add), compatible with its GPL-3 license.
+# ============================================================================
+name: windows-validation (inactive)
+
+on:
+  workflow_dispatch:        # manual only; never on push/PR
+    inputs:
+      max_per_scenario:
+        description: "Variants per (tool,scenario) to run (0 = all)"
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Provide ArgFuscator source WITHOUT committing it here. Replace this step with a
+      # clone/submodule of ArgFuscator (GPL-3) and point ARGFUSCATOR_SRC at its src dir.
+      - name: Obtain ArgFuscator source (author-provided)
+        shell: bash
+        run: |
+          echo "Set up ArgFuscator src checkout here and export ARGFUSCATOR_SRC."
+          echo "This placeholder intentionally fails so the workflow is not silently a no-op."
+          exit 1
+
+      - name: Install TypeScript (local)
+        shell: bash
+        run: npm i -g typescript@latest
+
+      - name: Build bundle + generate variants
+        shell: bash
+        working-directory: experiments/infinity/windows_validation
+        run: |
+          export TSC="$(npm root -g)/typescript/bin/tsc"
+          bash gen_variants/build_bundle.sh "$ARGFUSCATOR_SRC" "$PWD/gen_variants/argfuscator_bundle.js"
+          node gen_variants/run_harness.js \
+            --bundle "$PWD/gen_variants/argfuscator_bundle.js" \
+            --models "$ARGFUSCATOR_SRC/../models" \
+            --harmless harmless_commands.json --out gen_variants
+
+      - name: Run validation (harmless only)
+        shell: pwsh
+        working-directory: experiments/infinity/windows_validation
+        run: |
+          ./run_validation.ps1 -IUnderstandIsolated `
+            -MaxPerScenario ([int]'${{ inputs.max_per_scenario }}') -SkipAdmin
+
+      - name: Analyse
+        shell: bash
+        working-directory: experiments/infinity/windows_validation
+        run: python analyze.py results.csv --out analysis.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-validation-results
+          path: |
+            experiments/infinity/windows_validation/results.csv
+            experiments/infinity/windows_validation/run_metadata.json
+            experiments/infinity/windows_validation/analysis.json
