@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E2 (v3): tallies of the merged record set (merge_e2_shards.py output).
 
-Unit classes use the pre-registered `unit_class` of e2v4_actions/analyse.py (CERTIFIED with
+Unit classes use the specified `unit_class` of e2v4_actions/analyse.py (CERTIFIED with
 ALREADY_ROBUST / REPAIRED, NO_FEASIBLE_GROUP, RESOURCE_LIMITED, OTHER_ERROR, NOT_RUN). Reported:
 - unit classes, overall and by shard; the certified-within-budget share with its upper bound
   (certified + resource-limited), per the censoring clarification;

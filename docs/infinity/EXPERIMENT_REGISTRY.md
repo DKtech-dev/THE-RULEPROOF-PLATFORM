@@ -1,9 +1,13 @@
 # Experiment registry (RULEPROOF INFINITY)
 
-Each experiment is registered before it runs, with its denominators. Results are filled in
-only from the output files named, never estimated. Outputs that contain third-party data
+Each experiment is specified with its denominators, and later changes are recorded as numbered
+amendments. Results are filled in only from the output files named, never estimated. Outputs that contain third-party data
 (SigmaHQ rule text, AMIDES commands, ArgFuscator models) stay out of the repository; only
 summaries are committed.
+
+**History.** The public repository is published as a single snapshot. Commit identifiers, dates
+and times quoted in this file refer to the development history, which is not part of the public
+repository; they are kept as records and cannot be checked against the public history.
 
 **Raw outputs.** Some entries below name the branches `results/t25` and `results/winval` as the
 location of raw run outputs. Those branches are not part of the public repository. The committed
@@ -363,7 +367,7 @@ pipeline (3 groups, all VERIFIED robust_c) is not part of the denominators.
   `676715f6…`, B2 `9beac632…`, C1 `31f539d4…`, C2 `61164464…`). 457 of 457 units merged, 0 not
   run, 0 overrun records, 0 problems. Merged file (private) SHA-256
   `96834b867082fbc774a5280650d98992332251c2a29d715a56162ddd42f7f7b7`.
-- **Unit classes** (`experiments/infinity/e2_tally.py`, using the pre-registered `unit_class` of
+- **Unit classes** (`experiments/infinity/e2_tally.py`, using the specified `unit_class` of
   E2-v4; estimand "certified within the registered budget", per the censoring clarification):
 
   | Class | Units | Note |
@@ -961,7 +965,7 @@ above).**
   counted separately.
 - *Prediction.* Most least repairs are too large to deploy as a single regex. A 2 MB cap is far
   above what real back-ends accept.
-- *Pre-registration tests (not in any denominator).*
+- *Preliminary tests (not in any denominator).*
   - Two such groups gave the universal regex, with 892 sampled words and 0 mismatches.
   - A third group passed 200,000 DFA states, and its NFA elimination passed 2 MB with 314
     states left.
@@ -1290,7 +1294,7 @@ run 1's numbers stand as the registered result.
 - **Status.** Complete. Scope (ii) is the paper's primary attacker scope. Next: re-certify
   scope (ii) (E1-ii).
 
-## E10-X: cross-check of scope-(ii) ROBUST verdicts (registered before the fresh-seed run)
+## E10-X: cross-check of scope-(ii) ROBUST verdicts
 
 - **(a) Re-reading the existing v3 cross-check (no new samples).** Its records were restricted
   to the 470 units (237 trimmed, 233 all) that E10 found STILL_ROBUST:
@@ -1316,7 +1320,7 @@ run 1's numbers stand as the registered result.
     independent seed sets, no scope-(ii) ROBUST verdict is contradicted. This is evidence, not
     proof: the cross-check samples.
 
-## E11: hardening P1/P3 under attacker scope (ii) (registered before the full run)
+## E11: hardening P1/P3 under attacker scope (ii)
 
 - **Question.** OMEGA proved P3 for its hardened rules under scope (i): every generator output
   of an event the original rule matches is matched by the hardened rule, provided the first
@@ -1371,7 +1375,7 @@ run 1's numbers stand as the registered result.
 
 The first two least-mode smoke tasks (addinutil and powershell rules) timed out at 400 s.
 
-## E1-ii: certificates under attacker scope (ii), arbitrary first token (registered before the full run)
+## E1-ii: certificates under attacker scope (ii), arbitrary first token
 
 - **Question.** Which of the 257 trimmed-domain units that E1 certified under scope (i) can be
   certified when the first token is unrestricted?
@@ -1796,7 +1800,7 @@ decrypted on A's host; analysed with `e2v4_actions/analyse.py` unchanged; summar
   - The registration listed the measure. Its absence is a defect of the run script, not a
     result.
 
-**E2-v4 amendment A2: H4 under v4 on A's host** (registered before the run, this commit).
+**E2-v4 amendment A2: H4 under v4 on A's host.**
 - *Units:* the 250 REPAIRED units of run 2 (all VERIFIED groups). Hardened rules come from A's
   canonical v3 E0 records (`a2c61b3a…`, same SigmaHQ pin `9688134`, same frozen code, run
   with benign events). 185 of the 250 have a hardened YAML. The other 65 have no hardened rule
@@ -1990,7 +1994,7 @@ into a private directory with `actions_decrypt_all.sh`, analysed with `e12o_acti
 - 55 runner records are outside the E12-O units. Most are scope-(ii) decisions of units that
   V4-R does not hold ROBUST. They are reported apart and not counted.
 
-**F-ORD amendment A4 (registered before the runs, this commit).** Per F-ORD item 3, the
+**F-ORD amendment A4.** Per F-ORD item 3, the
 UNDECIDED E12-O units are re-decided under v6 to give their default-order verdict:
 - 37 scope-(i) decisions (20 trimmed, 17 all) and 6 scope-(ii) decisions;
 - `exp_redecide_v6.py`, 900 s, 3 GiB, on A's host, two processes (scope (i) and scope (ii));
@@ -2381,7 +2385,7 @@ written before any record was decrypted; only A holds the key), run unchanged; s
   - Expectation, stated for transparency and not a criterion: most witnesses use at most one
     modifier (E13 capture, trimmed: 417 of 456). Those replay in any order whenever the other
     modifiers can leave the token unchanged.
-- **Amendment A2: item 2 settings (registered before the run, this commit).**
+- **Amendment A2: item 2 settings.**
   - S and S4 run on runners: `.github/workflows/e12v6.yml`, triggered by
     `experiments/infinity/e12v6/RUN_REQUEST`.
   - The inputs, bundle and seeds are E12's. Only the default-order scenario is generated
@@ -2488,7 +2492,7 @@ written before any record was decrypted; only A holds the key), run unchanged; s
     stand.**
   - The 14 that are not are in reg (13) and msiexec (1); their witnesses depend on the
     alphabetical order.
-- **Amendment A3 (registered before the re-decision runs, this commit).** The 86 non-replayed
+- **Amendment A3.** The 86 non-replayed
   decisions (45 trimmed, 41 all) are re-decided under v6 on A's host rather than on runners,
   because the set is small and the pool is busy. Settings: `exp_redecide_v6.py`, scope (i)
   as E0, 900 s, 3 GiB, one process. A v6 EVADABLE on a shifty profile counts only if v4's
@@ -2697,7 +2701,7 @@ rerun at the pin `9688134` gives identical outcomes and is the result.
     so no EVADABLE claim changes.
   - The papers' domain statement adds ẞ to the excluded characters.
 
-**V5 amendment A1 (registered before check 2 runs; time = this commit's time).**
+**V5 amendment A1.**
 - *Implementation, disclosed against the registration.*
   - v5 adds its stage to the model's stage list (`GlobalModelV5`, after the last Sed stage) and
     applies the same stage in the per-command semantics (`closure5`). It does not wrap
@@ -3017,7 +3021,7 @@ aggregates in `experiments/infinity/data/e16_summary.json`).
   branch `results/winval` under `winval/e17-<date>/`.
 - *Limits stated in advance.* One client build; harmless arguments, not witnesses.
 
-## PH-1: post-hoc descriptive counts for the article (registered 2026-12-08 by C, before computing; not pre-registered analyses)
+## PH-1: post-hoc descriptive counts for the article (specified before computing; post-hoc analyses)
 
 - **Why.** Internal reviews asked for rule-level counts beside unit counts for the E2-v4 census
   (B's final review, row 2.8) and for the selection profile of the certified E2 subset.

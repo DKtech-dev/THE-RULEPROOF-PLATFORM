@@ -417,8 +417,8 @@ alone evades 361 units.
 </table>
 
 Start here: [reproduction guide](docs/infinity/REPRODUCTION_GUIDE.md) ·
-[experiment registry](docs/infinity/EXPERIMENT_REGISTRY.md) (every experiment registered before
-it ran) · [formal contract](docs/infinity/FORMAL_CONTRACT.md) ·
+[experiment registry](docs/infinity/EXPERIMENT_REGISTRY.md) (each experiment's specification,
+amendments and result) · [formal contract](docs/infinity/FORMAL_CONTRACT.md) ·
 [theorems](docs/infinity/THEOREM_LEDGER.md) · [limitations](docs/infinity/LIMITATIONS_REGISTER.md) ·
 [Coq development](formal/). This repository publishes aggregates only: it names no evadable rule
 and contains no evasion witness.
