@@ -42,8 +42,9 @@ jobs:
         run: |
           version=$(python -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('src/ruleproof/__init__.py').read()).group(1))")
           mkdir -p release
-          gh release download "v$version" -R "$GITHUB_REPOSITORY" -D release -p "ruleproof-$version-py3-none-any.whl" -p SHA256SUMS
-          (cd release && sha256sum -c --ignore-missing SHA256SUMS)
+          gh release download "v$version" -R "$GITHUB_REPOSITORY" -D release -p "ruleproof-$version-py3-none-any.whl" -p 'SHA256SUMS*'
+          # the checksum list may be published as SHA256SUMS or SHA256SUMS.txt
+          (cd release && sha256sum -c --ignore-missing SHA256SUMS*)
           echo "WHEEL=release/ruleproof-$version-py3-none-any.whl" >> "$GITHUB_ENV"
       - name: Build the site (the home page's examples are computed by the release wheel)
         run: |

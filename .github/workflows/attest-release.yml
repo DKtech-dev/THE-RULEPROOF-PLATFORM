@@ -47,8 +47,8 @@ jobs:
       - name: Compare with the published assets
         run: |
           mkdir published
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D published -p '*.whl' -p '*.tar.gz' -p SHA256SUMS
-          (cd published && sha256sum -c --ignore-missing SHA256SUMS)
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D published -p '*.whl' -p '*.tar.gz' -p 'SHA256SUMS*'
+          (cd published && sha256sum -c --ignore-missing SHA256SUMS*)
           status=0
           for f in published/*.whl published/ruleproof-*.tar.gz; do
             name=$(basename "$f")
