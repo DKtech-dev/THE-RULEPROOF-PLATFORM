@@ -22,7 +22,6 @@ scripts: assets/evidence.js, assets/toc.js
       <a href="#browser">Browser engine</a>
       <a href="#cost">Optimisations</a>
       <a href="#limits">Limits</a>
-      <a href="#reproduce">Reproduce</a>
     </nav>
 
     <div>
@@ -106,22 +105,6 @@ scripts: assets/evidence.js, assets/toc.js
           <li>All runs were on one laptop, so the times are indicative only.</li>
           <li>The <a href="https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM/blob/main/docs/concepts/limitations.md">limitations page</a> lists every refused construct and known gap.</li>
         </ul>
-      </section>
-
-      <section class="report-section" id="reproduce" aria-labelledby="h-reproduce">
-        <header>
-          <h2 id="h-reproduce">Regenerate the report yourself</h2>
-          <p>The release carries every result file. From a checkout of the tag, the validation report rebuilds from them byte for byte.</p>
-        </header>
-        <div class="codeblock">
-          <p class="codeblock-name">Terminal</p>
-          <pre><code>git clone --branch v{{version}} https://github.com/DKtech-dev/THE-RULEPROOF-PLATFORM &amp;&amp; cd THE-RULEPROOF-PLATFORM
-gh release download v{{version}} -p 'ruleproof-{{version}}-evidence.tar.xz' -p 'SHA256SUMS*'
-sha256sum -c --ignore-missing SHA256SUMS*
-tar -xf ruleproof-{{version}}-evidence.tar.xz
-python scripts/summarize_confirmatory.py ruleproof-{{version}}-evidence --out regenerated.md
-diff regenerated.md docs/validation-confirmatory.md &amp;&amp; echo identical</code></pre>
-        </div>
       </section>
     </div>
   </div>
